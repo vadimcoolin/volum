@@ -21,42 +21,47 @@ const telegramUrl = '#';
           class="h-6 w-auto md:h-7"
         />
       </a>
-      <span class="text-[14px] font-medium md:text-[16px]">
+      <span class="text-[16px] font-medium md:text-[18px]">
         Synergy Orchestration
       </span>
     </header>
 
     <!-- ============================== Hero ============================== -->
     <main
-      class="flex flex-1 flex-col items-center justify-center gap-8 px-[var(--spacing-page)] py-16 text-center md:gap-10"
+      class="flex flex-1 flex-col items-start justify-center gap-8 px-[var(--spacing-page)] py-16 text-left md:gap-10"
     >
       <!-- Sub-slogan -->
-      <p class="text-[14px] font-normal md:text-[18px]">
-        Your Partner in Deals and Business Change
+      <p class="text-[28px] font-normal md:text-[36px]">
+        Your partner in deals and business change
       </p>
 
-      <!-- H1 — oversize, caps -->
+      <!-- H1 — oversize, caps, variable font: Weight 700, Width 125 (max)
+           font-size fits the longest line (12.42em) into content width → exactly 3 lines -->
       <h1
-        class="text-[max(2rem,9vw)] font-semibold uppercase leading-[0.92] tracking-tight"
+        class="text-[max(2rem,calc((100vw_-_var(--spacing-page)*2)/12.6))] font-bold uppercase leading-[0.92] tracking-tight [font-stretch:125%]"
       >
         Right connections.<br />
         Real roles.<br />
         Results delivered.
       </h1>
 
-      <!-- CTA buttons -->
-      <div class="flex flex-wrap items-center justify-center gap-4">
+      <!-- CTA buttons — hover animation after studiomorf.nl (arrow swap) -->
+      <div class="flex flex-wrap items-center gap-4">
         <a
           href={whatsappUrl}
-          class="flex h-12 items-center rounded-full bg-[var(--color-black)] px-8 text-[16px] font-medium text-[var(--color-fg)] transition-opacity hover:opacity-90 md:h-14 md:px-10 md:text-[18px]"
+          class="cta flex h-12 items-center rounded-full bg-[var(--color-black)] px-8 text-[16px] font-medium text-[var(--color-fg)] md:h-14 md:px-10 md:text-[18px]"
         >
-          Message on WhatsApp →
+          <span class="cta-label">Message on WhatsApp</span>
+          <img src={`${base}arrow.svg`} alt="" aria-hidden="true" class="cta-arrow cta-arrow-left" />
+          <img src={`${base}arrow.svg`} alt="" aria-hidden="true" class="cta-arrow cta-arrow-right" />
         </a>
         <a
           href={telegramUrl}
-          class="flex h-12 items-center rounded-full border border-white px-8 text-[16px] font-medium text-[var(--color-fg)] transition-colors hover:bg-white/10 md:h-14 md:px-10 md:text-[18px]"
+          class="cta flex h-12 items-center rounded-full border border-white px-8 text-[16px] font-medium text-[var(--color-fg)] transition-colors hover:bg-white/10 md:h-14 md:px-10 md:text-[18px]"
         >
-          Message on Telegram →
+          <span class="cta-label">Message on Telegram</span>
+          <img src={`${base}arrow.svg`} alt="" aria-hidden="true" class="cta-arrow cta-arrow-left" />
+          <img src={`${base}arrow.svg`} alt="" aria-hidden="true" class="cta-arrow cta-arrow-right" />
         </a>
       </div>
 
@@ -71,7 +76,7 @@ const telegramUrl = '#';
     <footer class="px-[var(--spacing-page)] pb-[var(--spacing-page)]">
       <div class="border-t border-white pt-4">
         <div
-          class="flex flex-col justify-between gap-3 text-[12px] md:flex-row md:items-center md:text-[14px]"
+          class="flex flex-col justify-between gap-3 text-[14px] md:flex-row md:items-center md:text-[16px]"
         >
           <div class="flex flex-wrap gap-x-8 gap-y-1">
             <span>Transformation & Strategic Execution</span>
@@ -79,8 +84,10 @@ const telegramUrl = '#';
             <span>Volum Network</span>
           </div>
           <div class="flex flex-wrap gap-x-8 gap-y-1">
-            <a href="mailto:hello@volum.partners" class="hover:underline">
+            <!-- Email with sweep underline animation (after tubikstudio.com) -->
+            <a href="mailto:hello@volum.partners" class="email-link">
               hello@volum.partners
+              <span class="email-link-line" aria-hidden="true"></span>
             </a>
             <span>© Volum Partners</span>
           </div>
