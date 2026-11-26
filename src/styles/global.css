@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Volum design tokens (PLACEHOLDER — replace when design system lands)
+   --------------------------------------------------------------- */
+@theme {
+  /* Colors — temporary neutral tokens */
+  --color-bg: #f5f4f0;
+  --color-fg: #1a1a1a;
+  --color-muted: #8a8a8a;
+
+  /* Font — temporary system stack, will be replaced with the real font */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------------------------------------------------------------
+   Base
+   --------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+}
