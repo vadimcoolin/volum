@@ -1,9 +1,43 @@
 ## Project: Volum
 
 Static website. Astro + Tailwind CSS v4 + Lenis. Language: English only.
-Placeholder skeleton based on the same engine/stack as `plusthreeeightzero`,
-but design, design system, information structure and block count will be
-completely different.
+Built on the same engine/stack as `plusthreeeightzero`, but with its own
+design, design system, information structure and block count.
+
+## Design System
+
+### Colors
+
+| Token | Hex | Usage |
+|-------|-----|-------|
+| `--color-bg` | `#F92524` | Page background (red) |
+| `--color-fg` | `#E1E1D5` | ALL objects & text (light) |
+| `--color-black` | `#0F0F0E` | Black (primary button) |
+| white | `#FFFFFF` | Secondary button border, footer line |
+
+### Font
+
+- **Pliant** (Google Fonts, weights 100–900), loaded in `BaseLayout.astro`
+- Fallback: system sans stack
+
+### Current Screen (1 viewport, fullpage)
+
+```
+Header:    logo-primary.svg (left) · "Synergy Orchestration" (right)
+Center:    sub-slogan "Your Partner in Deals and Business Change"
+           H1 (oversize, caps): Right connections. / Real roles. / Results delivered.
+           [ Message on WhatsApp → ] (black primary) · [ Message on Telegram → ] (outline)
+           ← TODO: graphic element slot (надам пізніше) — between buttons and footer
+Footer:    white line (content width, NOT full-bleed)
+           left: Transformation & Strategic Execution · M&A & Investments · Volum Network
+           right: hello@volum.partners · © Volum Partners
+```
+
+### Assets (public/)
+
+- `logo-primary.svg` — main logo (532×108, fill `#E1E1D5`) — header
+- `logo-sign.svg` — sign mark only (172×108, original proportions, fill `#E1E1D5`)
+- `favicon.svg` — sign on red `#F92524` background, STATIC (no theme-dependent recoloring for now)
 
 ## URLs
 
@@ -35,14 +69,16 @@ Output goes to `dist/` (this folder is gitignored and never edited manually).
 volum/
 ├── .github/workflows/deploy.yml   ← GitHub Actions (auto-deploy on push to main)
 ├── public/
-│   └── favicon.svg                 ← placeholder favicon
+│   ├── favicon.svg                 ← sign on red bg (static, no theme switch)
+│   ├── logo-primary.svg            ← main logo (header)
+│   └── logo-sign.svg               ← sign mark (172×108)
 ├── src/
 │   ├── pages/
-│   │   └── index.astro             ← single placeholder screen (1 screen)
+│   │   └── index.astro             ← single fullpage screen (1 viewport)
 │   ├── layouts/
-│   │   └── BaseLayout.astro        ← main HTML layout (meta, OG tags, Lenis smooth scroll)
+│   │   └── BaseLayout.astro        ← main HTML layout (meta, OG, Pliant font, Lenis)
 │   └── styles/
-│       └── global.css              ← Tailwind import + placeholder design tokens
+│       └── global.css              ← Tailwind import + design tokens
 ├── astro.config.mjs                ← Astro config (Tailwind v4 plugin, base path)
 ├── package.json
 └── dist/                           ← generated build output (NEVER edit manually)
@@ -57,9 +93,11 @@ volum/
 - Do NOT edit `node_modules/`
 - Styles use Tailwind v4 utility classes — no SCSS
 - All pages must wrap content in `BaseLayout.astro`
-- Design tokens in `src/styles/global.css` (`@theme`) are PLACEHOLDERS —
-  will be replaced entirely when the new design system arrives
-- Font is a temporary system stack — will be replaced with the real font
+- Design tokens live in `src/styles/global.css` (`@theme`) — update them there
+- Background `#F92524`, all objects/text `#E1E1D5`, black `#0F0F0E`
+- Font: Pliant (Google Fonts) — do not add other fonts without asking
+- CTA button links (WhatsApp/Telegram) are `#` placeholders — real URLs pending
+- Graphic element slot is planned between hero buttons and footer — pending asset
 
 ## Engine (same as plusthreeeightzero)
 

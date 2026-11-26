@@ -1,13 +1,91 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+// TODO: replace with real links (надам пізніше)
+const whatsappUrl = '#';
+const telegramUrl = '#';
 ---
 
-<BaseLayout title="Volum" description="Volum — coming soon.">
-  <main class="flex min-h-screen flex-col items-center justify-center gap-6 px-[var(--spacing-page,24px)] text-center">
-    <p class="text-sm uppercase tracking-widest text-[var(--color-muted)]">Placeholder — 1 screen</p>
-    <h1 class="text-[clamp(3rem,12vw,9rem)] font-semibold leading-none tracking-tight">Volum</h1>
-    <p class="max-w-md text-lg text-[var(--color-muted)]">
-      Astro + Tailwind CSS v4 + Lenis. Design, structure and content — coming next.
-    </p>
-  </main>
+<BaseLayout title="Volum — Your Partner in Deals and Business Change" description="Right connections. Real roles. Results delivered.">
+  <div class="flex min-h-[100svh] flex-col">
+    <!-- ============================= Header ============================= -->
+    <header
+      class="flex items-center justify-between px-[var(--spacing-page)] pt-[var(--spacing-page)]"
+    >
+      <a href={base} aria-label="Volum — home">
+        <img
+          src={`${base}logo-primary.svg`}
+          alt="Volum"
+          class="h-6 w-auto md:h-7"
+        />
+      </a>
+      <span class="text-[14px] font-medium md:text-[16px]">
+        Synergy Orchestration
+      </span>
+    </header>
+
+    <!-- ============================== Hero ============================== -->
+    <main
+      class="flex flex-1 flex-col items-center justify-center gap-8 px-[var(--spacing-page)] py-16 text-center md:gap-10"
+    >
+      <!-- Sub-slogan -->
+      <p class="text-[14px] font-normal md:text-[18px]">
+        Your Partner in Deals and Business Change
+      </p>
+
+      <!-- H1 — oversize, caps -->
+      <h1
+        class="text-[max(2rem,9vw)] font-semibold uppercase leading-[0.92] tracking-tight"
+      >
+        Right connections.<br />
+        Real roles.<br />
+        Results delivered.
+      </h1>
+
+      <!-- CTA buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={whatsappUrl}
+          class="flex h-12 items-center rounded-full bg-[var(--color-black)] px-8 text-[16px] font-medium text-[var(--color-fg)] transition-opacity hover:opacity-90 md:h-14 md:px-10 md:text-[18px]"
+        >
+          Message on WhatsApp →
+        </a>
+        <a
+          href={telegramUrl}
+          class="flex h-12 items-center rounded-full border border-white px-8 text-[16px] font-medium text-[var(--color-fg)] transition-colors hover:bg-white/10 md:h-14 md:px-10 md:text-[18px]"
+        >
+          Message on Telegram →
+        </a>
+      </div>
+
+      <!--
+        TODO: Graphic element slot (надам пізніше)
+        Розташування: між кнопками та футером, по центру.
+        Додамо секцію тут, коли надасте елемент.
+      -->
+    </main>
+
+    <!-- ============================= Footer ============================= -->
+    <footer class="px-[var(--spacing-page)] pb-[var(--spacing-page)]">
+      <div class="border-t border-white pt-4">
+        <div
+          class="flex flex-col justify-between gap-3 text-[12px] md:flex-row md:items-center md:text-[14px]"
+        >
+          <div class="flex flex-wrap gap-x-8 gap-y-1">
+            <span>Transformation & Strategic Execution</span>
+            <span>M&A & Investments</span>
+            <span>Volum Network</span>
+          </div>
+          <div class="flex flex-wrap gap-x-8 gap-y-1">
+            <a href="mailto:hello@volum.partners" class="hover:underline">
+              hello@volum.partners
+            </a>
+            <span>© Volum Partners</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
 </BaseLayout>

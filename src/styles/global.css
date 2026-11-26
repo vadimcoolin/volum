@@ -1,17 +1,24 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------
-   Volum design tokens (PLACEHOLDER — replace when design system lands)
+   Volum design tokens
    --------------------------------------------------------------- */
 @theme {
-  /* Colors — temporary neutral tokens */
-  --color-bg: #f5f4f0;
-  --color-fg: #1a1a1a;
-  --color-muted: #8a8a8a;
+  /* Colors */
+  --color-bg: #f92524;        /* background — red */
+  --color-fg: #e1e1d5;        /* all objects & text — light */
+  --color-black: #0f0f0e;      /* black (overrides Tailwind default black) */
 
-  /* Font — temporary system stack, will be replaced with the real font */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  /* Font — Pliant (Google Fonts, weights 100–900) */
+  --font-sans: "Pliant", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------------------------------------------------------------
+   Spacing
+   --------------------------------------------------------------- */
+:root {
+  --spacing-page: 24px; /* left/right padding (content from edges) */
 }
 
 /* ---------------------------------------------------------------
