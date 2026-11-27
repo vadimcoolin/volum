@@ -46,10 +46,12 @@ Footer:    white line (content width, NOT full-bleed)
 - Repo: `volum` on GitHub (will be handed over to the client later)
 - Mirror for the custom domain: `volumpartners/volumpartners.github.io`
   (serves https://volumpartners.com/, DNS pending). Same code — `base` and
-  `site` are overridden by Actions variables `SITE_BASE=/` and
-  `SITE_URL=https://volumpartners.com/` set in that repo's settings.
+  `site` come from Actions variables `SITE_BASE` / `SITE_URL` (passed to the
+  build step in deploy.yml): set to `/` and `https://volumpartners.com/` in
+  that repo's Settings → Actions → Variables; in vadimcoolin/volum the
+  variables are unset, so astro.config defaults (`/volum/`, coolin.cc) apply.
   To sync: push the same commits to both remotes (the mirror needs
-  `git push --force` since it started as a manual upload with unrelated history).
+  `git push --force` only if its history diverges — currently identical).
 - Contact email: hello@volumpartners.com
 
 ## Development
