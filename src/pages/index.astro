@@ -14,16 +14,31 @@ const telegramUrl = '#';
     <header
       class="flex items-center justify-between px-[var(--spacing-page)] pt-[var(--spacing-page)]"
     >
-      <a href={base} aria-label="Volum — home">
-        <img
-          src={`${base}logo-primary.svg`}
-          alt="Volum"
-          class="h-6 w-auto md:h-7"
-        />
+      <a
+        href={base}
+        aria-label="Volum — home"
+        class="logo mask-icon block h-6 aspect-[532/108] md:h-7"
+        style={`--icon: url(${base}logo-primary.svg)`}
+      >
       </a>
-      <span class="text-[16px] font-medium md:text-[18px]">
-        Synergy Orchestration
-      </span>
+      <div class="flex items-center gap-3 md:gap-4">
+        <span class="text-[16px] font-medium md:text-[18px]">
+          Synergy Orchestration
+        </span>
+        <!-- Theme switcher: cycles color schemes 1 → 2 → 3 → 1 -->
+        <button
+          type="button"
+          class="theme-switch"
+          aria-label="Switch color scheme"
+          title="Switch color scheme"
+        >
+          <span
+            class="mask-icon block h-[1em] w-[1em]"
+            style={`--icon: url(${base}asterisk.svg)`}
+            aria-hidden="true"
+          ></span>
+        </button>
+      </div>
     </header>
 
     <!-- ============================== Hero ============================== -->
@@ -52,16 +67,16 @@ const telegramUrl = '#';
           class="cta flex h-12 items-center rounded-full bg-[var(--color-black)] px-8 text-[16px] font-medium text-[var(--color-fg)] md:h-14 md:px-10 md:text-[18px]"
         >
           <span class="cta-label">Message on WhatsApp</span>
-          <img src={`${base}arrow.svg`} alt="" aria-hidden="true" class="cta-arrow cta-arrow-left" />
-          <img src={`${base}arrow.svg`} alt="" aria-hidden="true" class="cta-arrow cta-arrow-right" />
+          <span class="cta-arrow cta-arrow-left mask-icon" style={`--icon: url(${base}arrow.svg)`} aria-hidden="true"></span>
+          <span class="cta-arrow cta-arrow-right mask-icon" style={`--icon: url(${base}arrow.svg)`} aria-hidden="true"></span>
         </a>
         <a
           href={telegramUrl}
-          class="cta flex h-12 items-center rounded-full border border-white px-8 text-[16px] font-medium text-[var(--color-fg)] transition-colors hover:bg-white/10 md:h-14 md:px-10 md:text-[18px]"
+          class="cta cta-secondary flex h-12 items-center rounded-full border border-[var(--color-white)] px-8 text-[16px] font-medium text-[var(--color-fg)] md:h-14 md:px-10 md:text-[18px]"
         >
           <span class="cta-label">Message on Telegram</span>
-          <img src={`${base}arrow.svg`} alt="" aria-hidden="true" class="cta-arrow cta-arrow-left" />
-          <img src={`${base}arrow.svg`} alt="" aria-hidden="true" class="cta-arrow cta-arrow-right" />
+          <span class="cta-arrow cta-arrow-left mask-icon" style={`--icon: url(${base}arrow.svg)`} aria-hidden="true"></span>
+          <span class="cta-arrow cta-arrow-right mask-icon" style={`--icon: url(${base}arrow.svg)`} aria-hidden="true"></span>
         </a>
       </div>
 
@@ -74,7 +89,7 @@ const telegramUrl = '#';
 
     <!-- ============================= Footer ============================= -->
     <footer class="px-[var(--spacing-page)] pb-[var(--spacing-page)]">
-      <div class="border-t border-white pt-4">
+      <div class="border-t border-[var(--color-white)] pt-4">
         <div
           class="flex flex-col justify-between gap-3 text-[14px] md:flex-row md:items-center md:text-[16px]"
         >
@@ -85,8 +100,8 @@ const telegramUrl = '#';
           </div>
           <div class="flex flex-wrap gap-x-8 gap-y-1">
             <!-- Email with sweep underline animation (after tubikstudio.com) -->
-            <a href="mailto:hello@volum.partners" class="email-link">
-              hello@volum.partners
+            <a href="mailto:hello@volumpartners.com" class="email-link">
+              hello@volumpartners.com
               <span class="email-link-line" aria-hidden="true"></span>
             </a>
             <span>© Volum Partners</span>
@@ -96,3 +111,14 @@ const telegramUrl = '#';
     </footer>
   </div>
 </BaseLayout>
+
+<script>
+  // Color scheme switcher: 1 → 2 → 3 → 1 (persisted in localStorage)
+  const btn = document.querySelector<HTMLButtonElement>('.theme-switch');
+  btn?.addEventListener('click', () => {
+    const current = document.documentElement.dataset.theme || '1';
+    const next = current === '1' ? '2' : current === '2' ? '3' : '1';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('volum-theme', next);
+  });
+</script>

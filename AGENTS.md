@@ -30,7 +30,7 @@ Center:    sub-slogan "Your Partner in Deals and Business Change"
            ← TODO: graphic element slot (надам пізніше) — between buttons and footer
 Footer:    white line (content width, NOT full-bleed)
            left: Transformation & Strategic Execution · M&A & Investments · Volum Network
-           right: hello@volum.partners · © Volum Partners
+           right: hello@volumpartners.com · © Volum Partners
 ```
 
 ### Assets (public/)
@@ -43,7 +43,14 @@ Footer:    white line (content width, NOT full-bleed)
 
 - Site is served from `/volum/` subpath — `base: '/volum/'` in astro.config.mjs
 - GitHub Pages deploy: `.github/workflows/deploy.yml` (auto-deploy on push to main)
-- Repo: to be created as `volum` on GitHub (will be handed over to the client later)
+- Repo: `volum` on GitHub (will be handed over to the client later)
+- Mirror for the custom domain: `volumpartners/volumpartners.github.io`
+  (serves https://volumpartners.com/, DNS pending). Same code — `base` and
+  `site` are overridden by Actions variables `SITE_BASE=/` and
+  `SITE_URL=https://volumpartners.com/` set in that repo's settings.
+  To sync: push the same commits to both remotes (the mirror needs
+  `git push --force` since it started as a manual upload with unrelated history).
+- Contact email: hello@volumpartners.com
 
 ## Development
 
