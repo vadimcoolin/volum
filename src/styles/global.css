@@ -3,30 +3,32 @@
 /* ---------------------------------------------------------------
    Design tokens — 3 color schemes (theme switcher in header)
    Default (no data-theme) = scheme 1
+   Palette is EXACTLY 3 colors total: red / black / light (#e1e1d5).
+   The "white" role (borders, lines) = our light — no pure #ffffff.
    --------------------------------------------------------------- */
 @theme {
   /* Scheme 1 (default) — red */
   --color-bg: #f92524;        /* background — red */
   --color-fg: #e1e1d5;        /* all objects & text (light) */
   --color-black: #0f0f0e;     /* black role (primary button) */
-  --color-white: #ffffff;     /* white role (borders, lines) */
+  --color-white: #e1e1d5;     /* white role (borders, lines) = our light */
 
   /* Font — Pliant (Google Fonts, weights 100–900) */
   --font-sans: "Pliant", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Scheme 2: red → black, black → red, white unchanged */
+/* Scheme 2: red → black, black → red, light unchanged */
 html[data-theme="2"] {
   --color-bg: #0f0f0e;
   --color-fg: #e1e1d5;
   --color-black: #f92524;
-  --color-white: #ffffff;
+  --color-white: #e1e1d5;
 }
 
-/* Scheme 3: black ↔ white swap of scheme 2, red unchanged */
+/* Scheme 3: black bg → our light, light → black, red unchanged */
 html[data-theme="3"] {
-  --color-bg: #ffffff;
+  --color-bg: #e1e1d5;
   --color-fg: #0f0f0e;
   --color-black: #f92524;
   --color-white: #0f0f0e;

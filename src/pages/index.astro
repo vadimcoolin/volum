@@ -11,34 +11,35 @@ const telegramUrl = '#';
 <BaseLayout title="Volum — Your Partner in Deals and Business Change" description="Right connections. Real roles. Results delivered.">
   <div class="flex min-h-[100svh] flex-col">
     <!-- ============================= Header ============================= -->
+    <!-- Header: 1 row from 500px (logo left, text + switcher right);
+         2 rows below 500px — row 1: logo left / switcher right,
+         row 2: "Synergy Orchestration" under the logo -->
     <header
-      class="flex items-center justify-between px-[var(--spacing-page)] pt-[var(--spacing-page)]"
+      class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-[var(--spacing-page)] pt-[var(--spacing-page)]"
     >
       <a
         href={base}
         aria-label="Volum — home"
-        class="logo mask-icon block h-6 aspect-[532/108] md:h-7"
+        class="logo mask-icon order-1 block h-6 aspect-[532/108] md:h-7"
         style={`--icon: url(${base}logo-primary.svg)`}
       >
       </a>
-      <div class="flex items-center gap-3 md:gap-4">
-        <span class="text-[16px] font-medium md:text-[18px]">
-          Synergy Orchestration
-        </span>
-        <!-- Theme switcher: cycles color schemes 1 → 2 → 3 → 1 -->
-        <button
-          type="button"
-          class="theme-switch"
-          aria-label="Switch color scheme"
-          title="Switch color scheme"
-        >
-          <span
-            class="mask-icon block h-[1em] w-[1em]"
-            style={`--icon: url(${base}asterisk.svg)`}
-            aria-hidden="true"
-          ></span>
-        </button>
-      </div>
+      <span class="order-3 basis-full text-[16px] font-medium min-[500px]:order-2 min-[500px]:ml-auto min-[500px]:basis-auto md:text-[18px]">
+        Synergy Orchestration
+      </span>
+      <!-- Theme switcher: cycles color schemes 1 → 2 → 3 → 1 -->
+      <button
+        type="button"
+        class="theme-switch order-2 min-[500px]:order-3"
+        aria-label="Switch color scheme"
+        title="Switch color scheme"
+      >
+        <span
+          class="mask-icon block h-[1em] w-[1em]"
+          style={`--icon: url(${base}asterisk.svg)`}
+          aria-hidden="true"
+        ></span>
+      </button>
     </header>
 
     <!-- ============================== Hero ============================== -->
@@ -46,14 +47,23 @@ const telegramUrl = '#';
       class="flex flex-1 flex-col items-start justify-center gap-8 px-[var(--spacing-page)] py-16 text-left md:gap-10"
     >
       <!-- Sub-slogan -->
-      <p class="text-[28px] font-normal md:text-[36px]">
+      <!-- Sub-slogan: small on mobile (just above the 16px header line),
+           28px from 500px, 36px at md -->
+      <p
+        class="text-[20px] font-normal leading-[1.2] min-[500px]:text-[28px] md:text-[36px]"
+      >
         Your partner in deals and business change
       </p>
 
       <!-- H1 — oversize, caps, variable font: Weight 700, Width 125 (max)
-           font-size fits the longest line (12.42em) into content width → exactly 3 lines -->
+           font-size = max(floor, 3-line fit):
+           · floor = clamp(1.8rem, word-fit, 2.75rem): H1 stays clearly larger
+             than the sub-slogan at every width; longest word (8.73em) never
+             breaks and never overflows the viewport;
+           · 3-line fit = (100vw − 18px scrollbar − page padding) / 12.45:
+             longest line (12.42em) fits content width → exactly 3 lines. -->
       <h1
-        class="text-[max(2rem,calc((100vw_-_var(--spacing-page)*2)/12.6))] font-bold uppercase leading-[0.92] tracking-tight [font-stretch:125%]"
+        class="text-[max(clamp(1.8rem,(100vw_-_40px)/8.8,2.75rem),calc((100vw_-_18px_-_var(--spacing-page)*2)/12.45))] font-bold uppercase leading-[0.92] tracking-tight [font-stretch:125%]"
       >
         Right connections.<br />
         Real roles.<br />
