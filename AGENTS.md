@@ -41,6 +41,9 @@ Footer:    white line (content width, NOT full-bleed)
 - `logo-primary.svg` — main logo (532×108, fill `#E1E1D5`) — header
 - `logo-sign.svg` — sign mark only (172×108, original proportions, fill `#E1E1D5`)
 - `favicon.svg` — sign on red `#F92524` background, STATIC (no theme-dependent recoloring for now)
+- `opengraph.png` — OG image 1200×630 (red bg, headline + VOLUM wave) — used by
+  og:image / twitter:image in BaseLayout (absolute URL via `site` + `base`);
+  do NOT add a .webp variant — WhatsApp/Facebook don't reliably render WebP OG
 
 ## URLs
 
