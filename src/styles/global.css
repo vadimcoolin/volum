@@ -73,6 +73,17 @@ footer * {
   background-color: color-mix(in srgb, var(--color-white) 10%, transparent);
 }
 
+/* Footer "copy" button — same outline hover as the secondary CTA */
+.email-copy {
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.email-copy:hover {
+  background-color: color-mix(in srgb, var(--color-white) 10%, transparent);
+}
+
 /* Theme switcher icon */
 .theme-switch {
   display: inline-flex;

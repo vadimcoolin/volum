@@ -3,9 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const base = import.meta.env.BASE_URL;
 
-// TODO: replace with real links (надам пізніше)
-const whatsappUrl = '#';
-const telegramUrl = '#';
+// TODO: replace with real links if these change later
+const whatsappUrl = 'https://wa.me/48537188239';
+const telegramUrl = 'https://t.me/+380674132020';
+const contactEmail = 'irina@volumpartners.com';
 ---
 
 <BaseLayout title="Volum — Your Partner in Deals and Business Change" description="Right connections. Real roles. Results delivered.">
@@ -108,12 +109,22 @@ const telegramUrl = '#';
             <span>M&A & Investments</span>
             <span>Volum Network</span>
           </div>
-          <div class="flex flex-wrap gap-x-8 gap-y-1">
-            <!-- Email with sweep underline animation (after tubikstudio.com) -->
-            <a href="mailto:hello@volumpartners.com" class="email-link">
-              hello@volumpartners.com
-              <span class="email-link-line" aria-hidden="true"></span>
-            </a>
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-1">
+            <span class="flex items-center gap-3">
+              <!-- Email with sweep underline animation (after tubikstudio.com) -->
+              <a href={`mailto:${contactEmail}`} class="email-link">
+                {contactEmail}
+                <span class="email-link-line" aria-hidden="true"></span>
+              </a>
+              <!-- Copy email to clipboard: copy → copied → copy -->
+              <button
+                type="button"
+                class="email-copy flex h-[24px] items-center rounded-full border border-[var(--color-white)] px-3 text-[12px] leading-none font-medium md:h-[26px] md:text-[13px]"
+                aria-label="Copy email address"
+              >
+                copy
+              </button>
+            </span>
             <span>© Volum Partners</span>
           </div>
         </div>
@@ -130,5 +141,43 @@ const telegramUrl = '#';
     const next = current === '1' ? '2' : current === '2' ? '3' : '1';
     document.documentElement.dataset.theme = next;
     localStorage.setItem('volum-theme', next);
+  });
+
+  // Copy email: label swaps copy → copied → copy
+  const copyBtn = document.querySelector<HTMLButtonElement>('.email-copy');
+  const EMAIL = 'irina@volumpartners.com';
+  let copyTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const legacyCopy = (text: string): boolean => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    ta.remove();
+    return ok;
+  };
+
+  copyBtn?.addEventListener('click', async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      ok = true;
+    } catch {
+      ok = legacyCopy(EMAIL);
+    }
+    if (!ok) return; // clipboard unavailable — keep the label
+    copyBtn.textContent = 'copied';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copyBtn.textContent = 'copy';
+    }, 1600);
   });
 </script>

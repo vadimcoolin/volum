@@ -24,13 +24,16 @@ design, design system, information structure and block count.
 
 ```
 Header:    logo-primary.svg (left) · "Synergy Orchestration" (right)
+           Below 500px: 2 rows — logo + theme switcher on row 1,
+           "Synergy Orchestration" under the logo on row 2
 Center:    sub-slogan "Your Partner in Deals and Business Change"
+           (20px <500px, 28px from 500px, 36px at md)
            H1 (oversize, caps): Right connections. / Real roles. / Results delivered.
            [ Message on WhatsApp → ] (black primary) · [ Message on Telegram → ] (outline)
            ← TODO: graphic element slot (надам пізніше) — between buttons and footer
 Footer:    white line (content width, NOT full-bleed)
            left: Transformation & Strategic Execution · M&A & Investments · Volum Network
-           right: hello@volumpartners.com · © Volum Partners
+           right: irina@volumpartners.com [+ "copy" button → "copied"] · © Volum Partners
 ```
 
 ### Assets (public/)
@@ -52,7 +55,7 @@ Footer:    white line (content width, NOT full-bleed)
   variables are unset, so astro.config defaults (`/volum/`, coolin.cc) apply.
   To sync: push the same commits to both remotes (the mirror needs
   `git push --force` only if its history diverges — currently identical).
-- Contact email: hello@volumpartners.com
+- Contact email: irina@volumpartners.com (mailto in footer + copy-to-clipboard button)
 
 ## Development
 
@@ -105,7 +108,7 @@ volum/
 - Design tokens live in `src/styles/global.css` (`@theme`) — update them there
 - Background `#F92524`, all objects/text `#E1E1D5`, black `#0F0F0E`
 - Font: Pliant (Google Fonts) — do not add other fonts without asking
-- CTA button links (WhatsApp/Telegram) are `#` placeholders — real URLs pending
+- CTA links: WhatsApp `https://wa.me/48537188239`, Telegram `https://t.me/+380674132020`
 - Graphic element slot is planned between hero buttons and footer — pending asset
 
 ## Engine (same as plusthreeeightzero)
