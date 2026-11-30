@@ -28,7 +28,7 @@ const contactEmail = 'irina@volumpartners.com';
       <span class="order-3 basis-full text-[16px] font-medium min-[500px]:order-2 min-[500px]:ml-auto min-[500px]:basis-auto md:text-[18px]">
         Synergy Orchestration
       </span>
-      <!-- Theme switcher: cycles color schemes 1 → 2 → 3 → 1 -->
+      <!-- Theme switcher: cycles color schemes black → red → white → black -->
       <button
         type="button"
         class="theme-switch order-2 min-[500px]:order-3"
@@ -134,7 +134,8 @@ const contactEmail = 'irina@volumpartners.com';
 </BaseLayout>
 
 <script>
-  // Color scheme switcher: 1 → 2 → 3 → 1 (persisted in localStorage)
+  // Color scheme switcher: black (1) → red (2) → white (3) → black (1)
+  // (persisted in localStorage; no data-theme = black = default)
   const btn = document.querySelector<HTMLButtonElement>('.theme-switch');
   btn?.addEventListener('click', () => {
     const current = document.documentElement.dataset.theme || '1';
