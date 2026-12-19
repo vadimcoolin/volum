@@ -1,0 +1,35 @@
+---
+import { contactEmail } from '../lib/contact';
+---
+<footer class="px-[var(--spacing-page)] pb-[var(--spacing-page)]">
+  <div class="border-t border-[var(--color-line)] pt-4">
+    <div
+      class="flex flex-col justify-between gap-3 text-[14px] md:flex-row md:items-center md:text-[16px]"
+    >
+      <div class="flex flex-wrap gap-x-8 gap-y-1">
+        <span>Transformation & Strategic Execution</span>
+        <span>M&A & Investments</span>
+        <span>Volum Network</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-1">
+        <span class="flex items-center gap-3">
+          <!-- Email with sweep underline animation (after tubikstudio.com) -->
+          <a href={`mailto:${contactEmail}`} class="email-link">
+            {contactEmail}
+            <span class="email-link-line" aria-hidden="true"></span>
+          </a>
+          <!-- Copy email to clipboard: copy → copied → copy -->
+          <button
+            type="button"
+            class="email-copy flex h-[24px] items-center rounded-full border border-[var(--color-line)] px-3 text-[12px] leading-none font-medium md:h-[26px] md:text-[13px]"
+            aria-label="Copy email address"
+            data-copy-email
+          >
+            <span data-copy-label aria-live="polite">copy</span>
+          </button>
+        </span>
+        <span>© Volum Partners</span>
+      </div>
+    </div>
+  </div>
+</footer>

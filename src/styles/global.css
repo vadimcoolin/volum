@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Design tokens — 3 color schemes (theme switcher in header)
+   Order: black (default) → red → white → back to black
+   Default (no data-theme) = black scheme, same as data-theme="1"
+   Palette is EXACTLY 3 colors total: red / black / light (#e1e1d5).
+   The "white" role (borders, lines) = our light — no pure #ffffff.
+   --------------------------------------------------------------- */
+@theme {
+  /* Default / scheme 1 — black */
+  --color-bg: #0f0f0e;        /* background — black */
+  --color-fg: #e1e1d5;        /* all objects & text (light) */
+  --color-action: #f92524;     /* black role (primary button) — red accent */
+  --color-line: #e1e1d5;     /* white role (borders, lines) = our light */
+
+  /* Font — Pliant (Google Fonts, weights 100–900) */
+  --font-sans: "Pliant", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Scheme 1 = default (black) — persisted state only, no visual change */
+html[data-theme="1"] {
+  --color-bg: #0f0f0e;
+  --color-fg: #e1e1d5;
+  --color-action: #f92524;
+  --color-line: #e1e1d5;
+}
+
+/* Scheme 2: red */
+html[data-theme="2"] {
+  --color-bg: #f92524;
+  --color-fg: #e1e1d5;
+  --color-action: #0f0f0e;
+  --color-line: #e1e1d5;
+}
+
+/* Scheme 3: our light (white) */
+html[data-theme="3"] {
+  --color-bg: #e1e1d5;
+  --color-fg: #0f0f0e;
+  --color-action: #f92524;
+  --color-line: #0f0f0e;
+}
+
+/* ---------------------------------------------------------------
+   Spacing
+   --------------------------------------------------------------- */
+:root {
+  --spacing-page: 24px; /* left/right padding (content from edges) */
+}
+
+/* ---------------------------------------------------------------
+   Base
+   --------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Smooth theme switching for themed surfaces */
+.cta,
+.email-link-line,
+.border-\[var\(--color-line\)\],
+header,
+header *,
+footer,
+footer * {
+  transition: background-color 0.4s ease, border-color 0.4s ease,
+    color 0.4s ease;
+}
+
+/* Secondary CTA hover (white role) */
+.cta-secondary:hover {
+  background-color: color-mix(in srgb, var(--color-line) 10%, transparent);
+}
+
+/* Footer "copy" button — same outline hover as the secondary CTA */
+.email-copy {
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.email-copy:hover {
+  background-color: color-mix(in srgb, var(--color-line) 10%, transparent);
+}
+
+/* Theme switcher icon */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--color-fg);
+  transition: transform 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.theme-switch:hover {
+  transform: rotate(90deg);
+}
+
+/* ---------------------------------------------------------------
+   Masked icons — recolored via currentColor so they follow
+   the active color scheme (logo, arrows, asterisk switcher)
+   --------------------------------------------------------------- */
+.mask-icon {
+  background-color: currentColor;
+  -webkit-mask: var(--icon) no-repeat center / contain;
+  mask: var(--icon) no-repeat center / contain;
+}
+
+/* Logo exception: red on black (default/1) and light (3) backgrounds;
+   light (fg) logo on red (2) background */
+html:not([data-theme="2"]) .logo {
+  color: #f92524;
+}
+
+html[data-theme="2"] .logo {
+  color: var(--color-fg);
+}
+
+/* ---------------------------------------------------------------
+   CTA buttons — hover animation (arrow swap, after studiomorf.nl)
+   Right arrow exits right, label shifts right, left arrow enters from left.
+   --------------------------------------------------------------- */
+.cta {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cta-label {
+  translate: -0.5em 0;
+  transition: translate 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.cta:hover .cta-label {
+  translate: 0.5em 0;
+}
+
+.cta-arrow {
+  position: absolute;
+  top: 50%;
+  height: 1em; /* arrow height = font size (proportional) */
+  width: 1em;
+  transition: translate 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.cta-arrow-left {
+  left: 0;
+  translate: -2.5em -50%;
+}
+
+.cta:hover .cta-arrow-left {
+  translate: 1em -50%; /* gap label↔arrow equals the resting gap (padding − 1.5em) */
+}
+
+.cta-arrow-right {
+  right: 0;
+  translate: -1em -50%;
+}
+
+.cta:hover .cta-arrow-right {
+  translate: 1.25em -50%;
+}
+
+/* ---------------------------------------------------------------
+   Footer email — sweep underline animation (after tubikstudio.com)
+   Line slides out right (300ms inCubic), jumps to -100% hidden,
+   slides back in from left (300ms outCubic).
+   --------------------------------------------------------------- */
+.email-link {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.email-link-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-line);
+  opacity: 0.5;
+  translate: 0 0;
+}
+
+.email-link:hover .email-link-line {
+  animation: email-line-sweep 600ms both;
+}
+
+@keyframes email-line-sweep {
+  0% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19); /* inCubic */
+  }
+  50% {
+    translate: 101% 0;
+  }
+  50.01% {
+    translate: -100% 0;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); /* outCubic */
+  }
+  50.02% {
+    opacity: 0.5;
+  }
+  100% {
+    translate: 0 0;
+    opacity: 0.5;
+  }
+}
+
+.eyebrow {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hero-description {
+  max-width: 56ch;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+button.cta {
+  cursor: pointer;
+}
+
+@media (width >= 48rem) {
+  .eyebrow {
+    font-size: 18px;
+  }
+
+  .hero-description {
+    font-size: 24px;
+  }
+}
+
+.cta-copy-label {
+  display: inline-block;
+  min-inline-size: 7.5em;
+  text-align: center;
+}
