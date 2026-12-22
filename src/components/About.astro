@@ -11,7 +11,9 @@ import ContentSection from './ContentSection.astro';
   </div>
   <figure slot="feature" class="mission">
     <figcaption class="type-label type-editorial-label">Our mission</figcaption>
-    <blockquote>We bring businesses, people and capital together to turn promised value into results.</blockquote>
+    <blockquote>
+      <span class="mission-muted">We bring</span> businesses, people and capital{' '}<span class="mission-muted">together to turn</span> promised value into results.
+    </blockquote>
   </figure>
 </ContentSection>
 
@@ -20,16 +22,11 @@ import ContentSection from './ContentSection.astro';
     display: grid;
     gap: var(--spacing-small);
   }
-  .copy p {
-    max-inline-size: var(--reading-width);
-    text-wrap: pretty;
-  }
+  .copy p { text-wrap: pretty; }
+  .copy .type-body-m { max-inline-size: var(--reading-width); }
   .secondary-copy { color: var(--color-editorial-secondary); }
   .mission {
-    --mission-offset: 0px;
-    inline-size: min(calc(100% - var(--mission-offset)), 70rem);
     margin-block-start: var(--spacing-content);
-    margin-inline-start: var(--mission-offset);
     padding-block-start: var(--spacing-small);
     border-block-start: 1px solid var(--color-editorial-rule);
   }
@@ -42,7 +39,9 @@ import ContentSection from './ContentSection.astro';
     text-indent: clamp(1.5rem, 13vw, 11rem);
     text-wrap: pretty;
   }
-  @media (width >= 64rem) {
-    .mission { --mission-offset: min(8vw, 8rem); }
+  .mission-muted { color: color-mix(in srgb, currentColor 56%, var(--color-bg)); }
+  :global(html[data-theme="2"]) blockquote { color: var(--color-action); }
+  :global(html[data-theme="2"]) .mission-muted {
+    color: color-mix(in srgb, var(--color-action) 68%, var(--color-bg));
   }
 </style>

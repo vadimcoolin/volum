@@ -1,20 +1,176 @@
 ---
 import ContactLink from './ContactLink.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
+
 const base = import.meta.env.BASE_URL;
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#why', label: 'Why Volum' },
+  { href: '#practices', label: 'Practices' },
+];
 ---
-<header
-  class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-[var(--spacing-page)] pt-[var(--spacing-page)]"
->
+<header class="site-header">
   <a
     href={base}
     aria-label="Volum — home"
     class="logo mask-icon block h-6 aspect-[532/108] md:h-7"
     style={`--icon: url(${base}logo-primary.svg)`}
-  >
-  </a>
-  <div class="ml-auto flex items-center gap-2 min-[500px]:gap-4">
+  ></a>
+  <button class="menu-toggle type-nav" type="button" aria-controls="site-navigation" aria-expanded="false">
+    Menu
+  </button>
+  <nav id="site-navigation" class="site-navigation" aria-label="Main navigation">
+    <ul class="section-links type-nav">
+      {links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
     <ContactLink compact>Let's connect</ContactLink>
-    <ThemeSwitch />
-  </div>
+  </nav>
+  <div class="theme-control"><ThemeSwitch /></div>
 </header>
+
+<style>
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--spacing-gutter);
+    padding: var(--spacing-page) var(--spacing-page) clamp(10px, 1vw, 16px);
+    background-color: var(--color-bg);
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), background-color 400ms ease;
+  }
+  .logo { align-self: start; }
+  .site-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-gutter);
+  }
+  .section-links {
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 2rem);
+    margin-inline: auto;
+  }
+  .section-links a {
+    display: block;
+    white-space: nowrap;
+    text-decoration-color: var(--color-fg);
+    text-underline-offset: 0.25em;
+  }
+  .section-links a:hover,
+  .section-links a:focus-visible { text-decoration-line: underline; }
+  .menu-toggle { display: none; cursor: pointer; min-block-size: 36px; }
+  .theme-control { display: flex; align-items: center; min-block-size: 36px; }
+  .site-header[data-scroll-hidden]:not(:has(:focus-visible)) {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+  .site-header:has(:focus-visible) { transition-duration: 0s, 400ms; }
+
+  @media (width >= 48rem) {
+    .site-header { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .theme-control { min-block-size: 40px; }
+  }
+  @media (width < 48rem) {
+    .theme-control { grid-column: 3; grid-row: 1; }
+    .site-navigation {
+      grid-column: 1 / -1;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .section-links {
+      margin: 0;
+      inline-size: 100%;
+      flex-direction: column;
+      gap: 0;
+    }
+    .section-links a {
+      padding-block: 0.65em;
+      border-block-start: 1px solid var(--color-editorial-rule);
+    }
+    .site-header[data-menu-ready] .menu-toggle { display: block; }
+    .site-header[data-menu-ready] .site-navigation {
+      position: absolute;
+      grid-column: auto;
+      inset: 100% 0 auto;
+      max-block-size: calc(100dvh - var(--site-header-height, 0px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0 var(--spacing-page) var(--spacing-gutter);
+      background-color: var(--color-bg);
+    }
+    .site-header[data-menu-ready]:not([data-menu-open]) .site-navigation { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header { transition-duration: 0s, 400ms; }
+  }
+</style>
+
+<script>
+  function setupHeader(header: HTMLElement) {
+    const menuToggle = header.querySelector<HTMLButtonElement>('.menu-toggle');
+    const mobile = matchMedia('(width < 48rem)');
+    const directionThreshold = 8;
+    let scrollOrigin = Math.max(0, window.scrollY);
+    let headerHeight = 0;
+
+    function measureHeader() {
+      headerHeight = header.offsetHeight;
+      document.documentElement.style.setProperty('--site-header-height', headerHeight + 'px');
+    }
+
+    function updateHeader() {
+      const current = Math.max(0, window.scrollY);
+      if (current <= Math.max(80, headerHeight) || header.hasAttribute('data-menu-open') || header.querySelector(':focus-visible')) {
+        header.removeAttribute('data-scroll-hidden');
+        scrollOrigin = current;
+        return;
+      }
+      const hidden = header.hasAttribute('data-scroll-hidden');
+      scrollOrigin = hidden ? Math.max(scrollOrigin, current) : Math.min(scrollOrigin, current);
+      if (hidden ? scrollOrigin - current >= directionThreshold : current - scrollOrigin >= directionThreshold) {
+        header.toggleAttribute('data-scroll-hidden', !hidden);
+        scrollOrigin = current;
+      }
+    }
+
+    function setMenu(open: boolean) {
+      header.toggleAttribute('data-menu-open', open);
+      menuToggle?.setAttribute('aria-expanded', String(open));
+      updateHeader();
+    }
+
+    if (menuToggle) {
+      header.setAttribute('data-menu-ready', '');
+      menuToggle.addEventListener('click', () => setMenu(!header.hasAttribute('data-menu-open')));
+      header.querySelectorAll('.section-links a').forEach(link => {
+        link.addEventListener('click', () => setMenu(false));
+      });
+      header.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && header.hasAttribute('data-menu-open')) {
+          setMenu(false);
+          menuToggle.focus({ preventScroll: true });
+        }
+      });
+      document.addEventListener('click', event => {
+        if (header.hasAttribute('data-menu-open') && event.target instanceof Node && !header.contains(event.target)) {
+          setMenu(false);
+        }
+      });
+      mobile.addEventListener('change', event => {
+        if (!event.matches) setMenu(false);
+      });
+    }
+
+    measureHeader();
+    new ResizeObserver(measureHeader).observe(header);
+    header.toggleAttribute('data-scroll-hidden', scrollOrigin > Math.max(80, headerHeight));
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    header.addEventListener('focusin', updateHeader);
+  }
+
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (header) setupHeader(header);
+</script>

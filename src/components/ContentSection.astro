@@ -7,7 +7,7 @@ interface Props {
 }
 const { id, label, title, intro } = Astro.props;
 ---
-<section id={id} aria-labelledby={id + '-title'}>
+<section id={id} aria-labelledby={id + '-title'} tabindex="-1">
   <p class="type-label type-editorial-label section-label">{label}</p>
   <h2 id={id + '-title'} class="type-heading-l">{title}</h2>
   <div class="section-content">
@@ -24,6 +24,7 @@ const { id, label, title, intro } = Astro.props;
     display: grid;
     gap: var(--spacing-small) var(--spacing-content);
     margin-inline: var(--spacing-page);
+    scroll-margin-block-start: var(--site-header-height, 0px);
     padding-block: calc(var(--spacing-section) / 3) calc(var(--spacing-section) / 2);
     overflow-wrap: anywhere;
   }

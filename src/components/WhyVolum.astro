@@ -35,8 +35,7 @@ const reasons = [
       <article>
         <div class="reason-heading">
           <p class="reason-label type-label type-editorial-label">
-            <span class="mask-icon" style={`--icon: url(${base}asterisk.svg)`} aria-hidden="true"></span>
-            {label}
+            <span class="mask-icon" style={`--icon: url(${base}asterisk.svg)`} aria-hidden="true"></span>{label}
           </p>
           <h3 class="type-heading-s">{title}</h3>
         </div>
@@ -63,15 +62,12 @@ const reasons = [
     display: grid;
     gap: 0.4em;
   }
-  .reason-label {
-    display: flex;
-    align-items: center;
-    gap: 0.65em;
-  }
   .reason-label .mask-icon {
-    flex: none;
+    display: inline-block;
     inline-size: 0.78em;
     block-size: 0.78em;
+    margin-inline-end: 0.65em;
+    vertical-align: calc((1cap - 0.78em) / 2);
     color: var(--color-action);
   }
   h3 {

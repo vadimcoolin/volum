@@ -9,9 +9,9 @@ import Footer from '../components/Footer.astro';
 ---
 
 <BaseLayout title="Volum — Your Partner in Deals and Business Change" description="Right connections. Real roles. Results delivered.">
+  <Header />
   <main>
-    <div class="flex min-h-[100svh] flex-col">
-      <Header />
+    <div class="hero-viewport flex flex-col">
       <Hero />
     </div>
     <About />
@@ -20,3 +20,13 @@ import Footer from '../components/Footer.astro';
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .hero-viewport {
+    --header-controls-height: 36px;
+    min-block-size: calc(100svh - var(--site-header-height, calc(var(--header-controls-height) + var(--spacing-page) + clamp(10px, 1vw, 16px))));
+  }
+  @media (width >= 48rem) {
+    .hero-viewport { --header-controls-height: 40px; }
+  }
+</style>
