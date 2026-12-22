@@ -67,16 +67,16 @@ const practices = [
 >
   {practices.map(({ name, summary, groups, action }, i) => (
     <article>
-      <span class="number type-statement">{i + 1}</span>
+      <span class="number type-label">{i + 1}</span>
       <div class="details">
         <h3 class="type-heading-m">{name}</h3>
         <p class="type-body-l">{summary}</p>
         {groups.length > 0 && (
-          <div class="services">
+          <div class:list={['services', { 'single-group': groups.length === 1 }]}>
             {groups.map(({ title, items }) => (
               <div>
                 {title && <h4 class="type-label">{title}</h4>}
-                <ul class="type-body-m">
+                <ul class="type-body-m" role="list">
                   {items.map(item => <li>{item}</li>)}
                 </ul>
               </div>
@@ -95,15 +95,15 @@ const practices = [
 <style>
   article {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-small) var(--spacing-gutter);
-    padding-block: calc(var(--spacing-content) * 0.75);
-    border-top: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+    grid-template-columns: 2ch minmax(0, 1fr);
+    gap: var(--spacing-gutter);
+    align-items: start;
+    container: practice / inline-size;
   }
+  article + article { margin-block-start: var(--spacing-content); }
   .number {
-    color: var(--color-action);
-    font-weight: 300;
-    line-height: 0.9;
+    padding-block-start: 0.4em;
+    font-variant-numeric: tabular-nums;
   }
   .details {
     display: grid;
@@ -111,39 +111,35 @@ const practices = [
     justify-items: start;
     gap: var(--spacing-small);
   }
-  h3 { text-wrap: balance; }
+  h3 { text-wrap: pretty; }
   p {
-    max-width: var(--reading-width);
+    max-inline-size: var(--reading-width);
     text-wrap: pretty;
   }
   .services {
     display: grid;
-    width: 100%;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: var(--spacing-content) var(--spacing-gutter);
-    margin-top: var(--spacing-small);
+    inline-size: 100%;
+    gap: var(--spacing-small) var(--spacing-gutter);
   }
-  h4 { margin-bottom: var(--spacing-small); }
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em;
+  h4 {
+    margin-block-end: 0.55em;
+    font-weight: 500;
   }
   li {
-    padding: 0.4em 0.9em;
-    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
-    border-radius: 2em;
-    line-height: 1.25;
-    text-wrap: balance;
+    break-inside: avoid;
+    padding-block: 0.14em;
   }
-  .discuss {
-    display: flex;
-    border-top: 1px solid color-mix(in srgb, currentColor 50%, transparent);
-    padding-top: calc(var(--spacing-content) * 0.75);
-  }
+  .discuss { margin-block-start: var(--spacing-content); }
   .discuss :global(.cta-copy-label) { min-inline-size: 11em; }
-  @media (width >= 42rem) {
-    article { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-    .details { grid-column: 2 / -1; }
+  @container practice (width >= 37rem) {
+    .services:not(.single-group) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .single-group ul {
+      columns: 2;
+      column-gap: var(--spacing-gutter);
+    }
+  }
+  @media (width < 36rem) {
+    article { grid-template-columns: minmax(0, 1fr); gap: 0.35em; }
+    .number { padding-block-start: 0; }
   }
 </style>

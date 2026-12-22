@@ -40,7 +40,7 @@ Page margins scale with viewport width between 12px and 40px. The other spacing 
 | --spacing-content | 32 | 40 | 64 | 80 |
 | --spacing-small | 12 | 16 | 20 | 24 |
 
-ContentSection uses a small inset for the eyebrow, the content gap before and after the heading, and half the section gap at the bottom. Vertical spacing separates sections. Hero has its own limits of 40–64px for vertical padding and 32–40px for the content gap. CTA gap 16px. Standard and compact heights change from 48/36px to 56/40px at 768px. Header wraps when the logo and controls no longer fit.
+ContentSection uses a shared title column from 64rem and stacks the heading and content below it. Section spacing provides separation across the shared page background. Hero has its own limits of 40–64px for vertical padding and 32–40px for the content gap. CTA gap 16px. Standard and compact heights change from 48/36px to 56/40px at 768px. Header wraps when the logo and controls no longer fit.
 
 ## Typography and layout review
 
@@ -56,9 +56,9 @@ Hero + About, Why Volum and Practices reuse the home page components and display
 
 | Block | Content and behavior to review |
 | --- | --- |
-| Hero + About | Preserve the fitted Hero. About uses a 54ch limit, with the mission alongside the text from 52rem and below it on narrower screens. |
-| Why Volum | Four framed reasons use one column, two from 42rem and four from 80rem. Each row aligns its labels, headings and paragraphs. |
-| Practices | Three numbered entries, with a separate number column from 42rem. The 8 + 4 service groups share a row when both fit at 20rem each. Let service names wrap inside their outlines. |
+| Hero + About | Preserve the fitted Hero. About uses a 54ch limit for copy and places the mission beneath it in the reading column. |
+| Why Volum | Four open rows pair each reason with its explanation. A row splits when its container has at least 37rem. |
+| Practices | Three numbered entries use plain service lists. At a container width of 37rem, the two M&A groups sit beside each other and the Transformation list flows into two columns. |
 | How we work | Keep three models together across three columns from 66rem (1056px). Stack them below this width to avoid a single trailing item. |
 | Testimonials | Seven quotes range from 36 to 135 words. Compare the shortest in Quote at up to 44ch with the longest in Body L at up to 54ch. Keep natural heights and check the attributions. |
 | Membership | Five benefits and four terms can sit side by side when each has 20rem. Allow each item to wrap independently. |

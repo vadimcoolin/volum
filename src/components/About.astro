@@ -6,7 +6,7 @@ import ContentSection from './ContentSection.astro';
     <div class="copy">
       <p class="type-body-l">Volum Partners works with founders, owners and investors of European mid-market companies. We find the right deal partners and take key roles in M&A deals, integration and internal change. Across teams, countries and cultures, we stay until agreed results are delivered.</p>
       <p class="type-body-m">We work through a network of experienced partners and bring together the right team for each engagement.</p>
-      <p class="type-body-s">M&A advisory and investments, post-merger integration and business transformation for mid-market companies in Europe.</p>
+      <p class="type-body-m">M&A advisory and investments, post-merger integration and business transformation for mid-market companies in Europe.</p>
     </div>
     <figure>
       <figcaption class="type-label">Our mission</figcaption>
@@ -16,26 +16,17 @@ import ContentSection from './ContentSection.astro';
 </ContentSection>
 
 <style>
-  .about {
-    display: grid;
-    gap: var(--spacing-content) var(--spacing-gutter);
-    align-items: start;
-  }
-  .copy, figure {
+  .about, .copy, figure {
     display: grid;
     gap: var(--spacing-small);
+  }
+  .about { gap: var(--spacing-content); }
+  .copy p {
+    max-inline-size: var(--reading-width);
     text-wrap: pretty;
   }
-  .copy p { max-width: var(--reading-width); }
-  figure { max-width: 34rem; }
-  blockquote { text-wrap: balance; }
-  @media (width >= 52rem) {
-    .about { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-    .copy { grid-column: 1 / 7; }
-    figure {
-      grid-column: 8 / -1;
-      padding-bottom: var(--spacing-small);
-      border-bottom: 1px solid currentColor;
-    }
+  blockquote {
+    max-inline-size: 29ch;
+    text-wrap: balance;
   }
 </style>

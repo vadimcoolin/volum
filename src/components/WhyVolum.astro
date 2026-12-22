@@ -1,6 +1,5 @@
 ---
 import ContentSection from './ContentSection.astro';
-const base = import.meta.env.BASE_URL;
 const reasons = [
   {
     label: 'Continuity',
@@ -33,11 +32,10 @@ const reasons = [
   <div class="reasons">
     {reasons.map(({ label, title, body }) => (
       <article>
-        <div class="marker">
-          <span class="mask-icon" style={`--icon: url(${base}asterisk.svg)`} aria-hidden="true"></span>
-          <span class="type-label">{label}</span>
+        <div class="reason-heading">
+          <p class="type-label">{label}</p>
+          <h3 class="type-heading-s">{title}</h3>
         </div>
-        <h3 class="type-heading-s">{title}</h3>
         <p class="type-body-m">{body}</p>
       </article>
     ))}
@@ -47,34 +45,28 @@ const reasons = [
 <style>
   .reasons {
     display: grid;
-    gap: var(--spacing-gutter);
-    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-content);
+    container: reasons / inline-size;
   }
   article {
     display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: var(--spacing-small);
-    padding: var(--spacing-gutter);
-    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    gap: var(--spacing-small) var(--spacing-gutter);
+    align-items: start;
   }
-  .marker {
-    display: flex;
-    align-items: center;
-    gap: 0.75em;
-    padding-bottom: calc(var(--spacing-content) / 2);
+  .reason-heading {
+    display: grid;
+    gap: 0.4em;
   }
-  .mask-icon {
-    width: clamp(1.5rem, 2.3vw, 2.25rem);
-    aspect-ratio: 1;
-    color: var(--color-action);
+  h3 {
+    max-inline-size: 22ch;
+    text-wrap: pretty;
   }
-  h3 { text-wrap: balance; }
-  p { text-wrap: pretty; }
-  @media (width >= 42rem) {
-    .reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  article > p {
+    max-inline-size: var(--reading-width);
+    text-wrap: pretty;
   }
-  @media (width >= 80rem) {
-    .reasons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @container reasons (width >= 37rem) {
+    article { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    article > p { margin-block-start: calc(1.3em + 0.4em); }
   }
 </style>

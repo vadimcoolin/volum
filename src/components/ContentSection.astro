@@ -9,32 +9,38 @@ const { id, label, title, intro } = Astro.props;
 ---
 <section id={id} aria-labelledby={id + '-title'}>
   <p class="eyebrow">{label}</p>
-  <div class:list={['section-heading', { split: intro }]}>
-    <h2 id={id + '-title'} class="type-heading-l">{title}</h2>
-    {intro && <p class="type-body-l">{intro}</p>}
+  <h2 id={id + '-title'} class="type-heading-l">{title}</h2>
+  <div class="section-content">
+    {intro && <p class="section-intro type-body-l">{intro}</p>}
+    <slot />
   </div>
-  <slot />
 </section>
 
 <style>
   section {
+    display: grid;
+    gap: var(--spacing-small) var(--spacing-content);
     margin-inline: var(--spacing-page);
-    padding-block: var(--spacing-small) calc(var(--spacing-section) / 2);
+    padding-block: calc(var(--spacing-section) / 3) calc(var(--spacing-section) / 2);
     overflow-wrap: anywhere;
   }
-  .section-heading {
-    margin-block: var(--spacing-content);
-    display: grid;
-    gap: var(--spacing-small) var(--spacing-gutter);
-    align-items: start;
-  }
   h2 { text-wrap: balance; }
-  .type-body-l {
-    max-width: var(--reading-width);
+  .section-content {
+    min-inline-size: 0;
+    margin-block-start: var(--spacing-small);
+  }
+  .section-intro {
+    max-inline-size: var(--reading-width);
+    margin-block-end: var(--spacing-content);
     text-wrap: pretty;
   }
-  @media (width >= 52rem) {
-    .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .split h2 { max-width: 15ch; }
+  @media (width >= 64rem) {
+    section {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+    }
+    .eyebrow { grid-column: 1 / -1; }
+    h2 { max-inline-size: 12ch; }
+    .section-content { margin-block-start: 0; }
   }
 </style>
