@@ -34,6 +34,7 @@ html[data-theme="2"] {
   --color-fg: #e1e1d5;
   --color-action: #0f0f0e;
   --color-line: #e1e1d5;
+  --color-editorial-secondary: var(--color-fg);
 }
 
 /* Scheme 3: our light (white) */
@@ -42,6 +43,12 @@ html[data-theme="3"] {
   --color-fg: #0f0f0e;
   --color-action: #f92524;
   --color-line: #0f0f0e;
+}
+
+/* Editorial hierarchy follows the active palette. */
+:root {
+  --color-editorial-secondary: color-mix(in srgb, var(--color-fg) 78%, var(--color-bg));
+  --color-editorial-rule: color-mix(in srgb, var(--color-fg) 34%, transparent);
 }
 
 /* ---------------------------------------------------------------

@@ -1,5 +1,6 @@
 ---
 import ContentSection from './ContentSection.astro';
+const base = import.meta.env.BASE_URL;
 const reasons = [
   {
     label: 'Continuity',
@@ -33,7 +34,10 @@ const reasons = [
     {reasons.map(({ label, title, body }) => (
       <article>
         <div class="reason-heading">
-          <p class="type-label">{label}</p>
+          <p class="reason-label type-label type-editorial-label">
+            <span class="mask-icon" style={`--icon: url(${base}asterisk.svg)`} aria-hidden="true"></span>
+            {label}
+          </p>
           <h3 class="type-heading-s">{title}</h3>
         </div>
         <p class="type-body-m">{body}</p>
@@ -45,17 +49,30 @@ const reasons = [
 <style>
   .reasons {
     display: grid;
-    gap: var(--spacing-content);
+    gap: calc(var(--spacing-content) * 0.65);
     container: reasons / inline-size;
   }
   article {
     display: grid;
     gap: var(--spacing-small) var(--spacing-gutter);
     align-items: start;
+    padding-block-start: var(--spacing-small);
+    border-block-start: 1px solid var(--color-editorial-rule);
   }
   .reason-heading {
     display: grid;
     gap: 0.4em;
+  }
+  .reason-label {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+  }
+  .reason-label .mask-icon {
+    flex: none;
+    inline-size: 0.78em;
+    block-size: 0.78em;
+    color: var(--color-action);
   }
   h3 {
     max-inline-size: 22ch;

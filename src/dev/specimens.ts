@@ -5,7 +5,7 @@ export const groups = [
     samples: [
       ['Display', 'Right connections.\nReal roles.\nResults delivered.', 'type-display'],
       ['Heading XL', 'Relationships before transactions.', 'type-heading-xl'],
-      ['Heading L', 'Why clients choose Volum', 'type-heading-l'],
+      ['Heading L', 'About Volum', 'type-heading-l'],
       ['Heading M', 'Transformation & Strategic Execution', 'type-heading-m'],
       ['Heading S', 'The same partner before and after closing.', 'type-heading-s'],
     ],
@@ -26,6 +26,7 @@ export const groups = [
       ['Navigation', 'Practices    Why Volum    Partners    Volum Network    Contact', 'type-nav'],
       ['Button', "Let's connect", 'type-button'],
       ['Label', 'Before and during the deal', 'type-label'],
+      ['Editorial label', 'Our mission', 'type-label type-editorial-label'],
       ['Micro', 'copy', 'type-micro'],
     ],
   },

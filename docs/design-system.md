@@ -20,13 +20,13 @@ Open /design-system#compare. Original uses the approved lighter Pliant weights. 
 
 | Role | Weight | Size in px | Scaling |
 | --- | --- | --- | --- |
-| Heading XL / L / M / S | 650 / 600 / 550 / 550 | 34–80 / 30–60 / 24–40 / 20–28 | Fluid, 390–1440 |
+| Heading XL / L / M / S | 650 / 570 / 550 / 550 | 34–80 / 30–60 / 24–40 / 20–28 | Fluid, 390–1440 |
 | Body L / M / S | 350 / 360 / 380 | 20–24 / 16–18 / 14–16 | Fluid, 390–1190 |
 | Quote / Statement | 350 / 420 | 22–36 / 32–84 | Fluid, 390–1440 |
 | Eyebrow / Navigation / Button | 420 / 420 / 450 | 16 to 18 | Step at 768 |
 | Caption / Label / Micro | 380 / 420 / 450 | 13 to 14 / 14 to 16 / 12 to 13 | Step at 768 |
 
-Reserve Display for the current Hero phrase. Its uppercase lines use weight 700, width 125%, leading 0.92 and tracking -0.025em. Its size depends on the longest word and line. Recheck when editing the headline. Other sections use the shared heading scale.
+Reserve Display for the current Hero phrase. Its uppercase lines use weight 700, width 125%, leading 0.92 and tracking -0.025em. Its size depends on the longest word and line. Recheck when editing the headline. Other sections use the shared heading scale. Heading L uses 108% Width and a weight of 570.
 
 ## Spacing
 
@@ -40,7 +40,7 @@ Page margins scale with viewport width between 12px and 40px. The other spacing 
 | --spacing-content | 32 | 40 | 64 | 80 |
 | --spacing-small | 12 | 16 | 20 | 24 |
 
-ContentSection uses a shared title column from 64rem and stacks the heading and content below it. Section spacing provides separation across the shared page background. Hero has its own limits of 40–64px for vertical padding and 32–40px for the content gap. CTA gap 16px. Standard and compact heights change from 48/36px to 56/40px at 768px. Header wraps when the logo and controls no longer fit.
+ContentSection uses a shared title column from 64rem and stacks the heading and content below it. Its optional feature spans the section. Section spacing provides separation across the shared page background. Thin rules group content inside sections. Editorial labels use uppercase and reduced emphasis on Ink and Light. Red keeps the theme foreground at full strength. Hero has its own limits of 40–64px for vertical padding and 32–40px for the content gap. CTA gap 16px. Standard and compact heights change from 48/36px to 56/40px at 768px. Header wraps when the logo and controls no longer fit.
 
 ## Typography and layout review
 
@@ -56,9 +56,9 @@ Hero + About, Why Volum and Practices reuse the home page components and display
 
 | Block | Content and behavior to review |
 | --- | --- |
-| Hero + About | Preserve the fitted Hero. About uses a 54ch limit for copy and places the mission beneath it in the reading column. |
-| Why Volum | Four open rows pair each reason with its explanation. A row splits when its container has at least 37rem. |
-| Practices | Three numbered entries use plain service lists. At a container width of 37rem, the two M&A groups sit beside each other and the Transformation list flows into two columns. |
+| Hero + About | Preserve the fitted Hero. About uses a 54ch limit for copy. The mission spans the two-column layout and uses an indented first line to break from the reading column. |
+| Why Volum | Four open rows pair each reason with its explanation. Small brand asterisks mark the labels and thin rules separate the rows. A row splits when its container has at least 37rem. |
+| Practices | Three entries use large numbers and ruled rows with dash markers in the service lists. On desktop the numbers stay in view until their entries scroll past. Mobile and reduced-motion use static numbers. At a container width of 37rem, the two M&A groups sit beside each other and the Transformation list flows into two columns. |
 | How we work | Keep three models together across three columns from 66rem (1056px). Stack them below this width to avoid a single trailing item. |
 | Testimonials | Seven quotes range from 36 to 135 words. Compare the shortest in Quote at up to 44ch with the longest in Body L at up to 54ch. Keep natural heights and check the attributions. |
 | Membership | Five benefits and four terms can sit side by side when each has 20rem. Allow each item to wrap independently. |

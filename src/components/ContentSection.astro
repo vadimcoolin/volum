@@ -8,12 +8,15 @@ interface Props {
 const { id, label, title, intro } = Astro.props;
 ---
 <section id={id} aria-labelledby={id + '-title'}>
-  <p class="eyebrow">{label}</p>
+  <p class="type-label type-editorial-label section-label">{label}</p>
   <h2 id={id + '-title'} class="type-heading-l">{title}</h2>
   <div class="section-content">
     {intro && <p class="section-intro type-body-l">{intro}</p>}
     <slot />
   </div>
+  {Astro.slots.has('feature') && (
+    <div class="section-feature"><slot name="feature" /></div>
+  )}
 </section>
 
 <style>
@@ -29,6 +32,7 @@ const { id, label, title, intro } = Astro.props;
     min-inline-size: 0;
     margin-block-start: var(--spacing-small);
   }
+  .section-feature { min-inline-size: 0; }
   .section-intro {
     max-inline-size: var(--reading-width);
     margin-block-end: var(--spacing-content);
@@ -39,7 +43,7 @@ const { id, label, title, intro } = Astro.props;
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
       align-items: start;
     }
-    .eyebrow { grid-column: 1 / -1; }
+    .section-label, .section-feature { grid-column: 1 / -1; }
     h2 { max-inline-size: 12ch; }
     .section-content { margin-block-start: 0; }
   }

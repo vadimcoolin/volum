@@ -67,7 +67,7 @@ const practices = [
 >
   {practices.map(({ name, summary, groups, action }, i) => (
     <article>
-      <span class="number type-label">{i + 1}</span>
+      <span class="number">{i + 1}</span>
       <div class="details">
         <h3 class="type-heading-m">{name}</h3>
         <p class="type-body-l">{summary}</p>
@@ -75,7 +75,7 @@ const practices = [
           <div class:list={['services', { 'single-group': groups.length === 1 }]}>
             {groups.map(({ title, items }) => (
               <div>
-                {title && <h4 class="type-label">{title}</h4>}
+                {title && <h4 class="type-label type-editorial-label">{title}</h4>}
                 <ul class="type-body-m" role="list">
                   {items.map(item => <li>{item}</li>)}
                 </ul>
@@ -95,16 +95,24 @@ const practices = [
 <style>
   article {
     display: grid;
-    grid-template-columns: 2ch minmax(0, 1fr);
+    grid-template-columns: var(--number-column) minmax(0, 1fr);
+    --number-size: clamp(1.75rem, 0.9rem + 3.1vw, 4.5rem);
+    --number-column: calc(var(--number-size) * 1.32);
     gap: var(--spacing-gutter);
     align-items: start;
     container: practice / inline-size;
+    padding-block-start: var(--spacing-small);
+    border-block-start: 1px solid var(--color-editorial-rule);
   }
   article + article { margin-block-start: var(--spacing-content); }
   .number {
-    padding-block-start: 0.4em;
+    font-size: var(--number-size);
+    font-weight: 360;
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    line-height: 1;
   }
+  .number::before { content: "0" / ""; }
   .details {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -126,8 +134,19 @@ const practices = [
     font-weight: 500;
   }
   li {
+    position: relative;
     break-inside: avoid;
     padding-block: 0.14em;
+    padding-inline-start: 1.05em;
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.88em;
+    inset-inline-start: 0;
+    inline-size: 0.5em;
+    block-size: 1px;
+    background: color-mix(in srgb, currentColor 55%, transparent);
   }
   .discuss { margin-block-start: var(--spacing-content); }
   .discuss :global(.cta-copy-label) { min-inline-size: 11em; }
@@ -138,8 +157,16 @@ const practices = [
       column-gap: var(--spacing-gutter);
     }
   }
+  @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+    .number {
+      position: sticky;
+      inset-block-start: clamp(5rem, 19svh, 12rem);
+    }
+  }
   @media (width < 36rem) {
-    article { grid-template-columns: minmax(0, 1fr); gap: 0.35em; }
-    .number { padding-block-start: 0; }
+    article {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5em;
+    }
   }
 </style>
