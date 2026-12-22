@@ -1,6 +1,8 @@
 # Volum design system
 
-The current reference is the original splash. Keep the viewport minimum on the page wrapper. Header and Footer sit outside Hero so more sections can follow.
+Open /design-system in Astro dev to review the live typography, edit samples, toggle the grid and switch themes. Edits to the samples are temporary. The route is registered only during development.
+
+Header and Hero share a minimum height of 100svh. About, Why Volum and Practices follow the first viewport, then Footer. All sections inherit the same global background.
 
 ## Theme roles
 
@@ -14,16 +16,66 @@ Ink #0F0F0E, Light #E1E1D5, Red #F92524. Use --color-bg, --color-fg, --color-lin
 
 ## Pliant and layout
 
-| Role | <500px | 500–767px | 768px+ |
-| --- | --- | --- | --- |
-| Header and CTA, 500 | 16 | 16 | 18 |
-| Intro, 400, leading 1.2 | 20 | 28 | 36 |
-| Footer | 14 | 14 | 16 |
-| Copy, 500 | 12 | 12 | 13 |
-| CTA height | 48 | 48 | 56 |
-| Hero gap | 32 | 32 | 40 |
+Open /design-system#compare. Original uses the approved lighter Pliant weights. Bolder restores the earlier weights for comparison and leaves the headings unchanged. Scale and Spacing both default to Fluid. Scale and Weight affect the specimens and preview. Spacing affects only the preview. Choose a Block and drag Width to inspect wrapping between the presets.
 
-Page inset 24px. Hero vertical padding 64px. CTA gap 16px. Header wraps below 500px. Display uses uppercase, 700, width 125%, leading 0.92 and tight tracking. Its fluid size depends on the longest word and line. Recheck when editing the headline.
+| Role | Weight | Size in px | Scaling |
+| --- | --- | --- | --- |
+| Heading XL / L / M / S | 650 / 600 / 550 / 550 | 34–80 / 30–60 / 24–40 / 20–28 | Fluid, 390–1440 |
+| Body L / M / S | 350 / 360 / 380 | 20–24 / 16–18 / 14–16 | Fluid, 390–1190 |
+| Quote / Statement | 350 / 420 | 22–36 / 32–84 | Fluid, 390–1440 |
+| Eyebrow / Navigation / Button | 420 / 420 / 450 | 16 to 18 | Step at 768 |
+| Caption / Label / Micro | 380 / 420 / 450 | 13 to 14 / 14 to 16 / 12 to 13 | Step at 768 |
+
+Reserve Display for the current Hero phrase. Its uppercase lines use weight 700, width 125%, leading 0.92 and tracking -0.025em. Its size depends on the longest word and line. Recheck when editing the headline. Other sections use the shared heading scale.
+
+## Spacing
+
+Page margins scale with viewport width between 12px and 40px. The other spacing tokens interpolate between the listed widths and hold at their outer limits. Values are in px and rounded for display.
+
+| Token | 390 | 768 | 1440 | 1920 |
+| --- | ---: | ---: | ---: | ---: |
+| --spacing-page | 12 | 16 | 30 | 40 |
+| --spacing-gutter | 12 | 16 | 24 | 32 |
+| --spacing-section | 80 | 112 | 160 | 208 |
+| --spacing-content | 32 | 40 | 64 | 80 |
+| --spacing-small | 12 | 16 | 20 | 24 |
+
+ContentSection uses a small inset for the eyebrow, the content gap before and after the heading, and half the section gap at the bottom. Vertical spacing separates sections. Hero has its own limits of 40–64px for vertical padding and 32–40px for the content gap. CTA gap 16px. Standard and compact heights change from 48/36px to 56/40px at 768px. Header wraps when the logo and controls no longer fit.
+
+## Typography and layout review
+
+Use src/styles/typography.css for shared Pliant styles. Review line breaks, text width and spacing together during continuous resizing. Use [Tubik](https://tubikstudio.com/) and [Motto](https://wearemotto.com/) as primary references for responsive composition. Choose semantic heading levels according to content hierarchy.
+
+The guide previews 4 columns below 768px, 8 from 768px and 12 from 1024px with fluid gutters. Each block can switch columns at its own threshold.
+
+[Tubik Services](https://tubikstudio.com/services) and [Motto About](https://wearemotto.com/about) show how grouped content changes as the window narrows. At a 768px viewport, sampled paragraphs measured about 9.6px and 10.8px respectively. Volum keeps primary reading text at 16–18px and changes the column count to accommodate it.
+
+### Content tests in Compare
+
+Hero + About, Why Volum and Practices reuse the home page components and display all copy for those sections. The other options are partial experiments. Keep the copy and sequence intact when testing alternative layouts.
+
+| Block | Content and behavior to review |
+| --- | --- |
+| Hero + About | Preserve the fitted Hero. About uses a 54ch limit, with the mission alongside the text from 52rem and below it on narrower screens. |
+| Why Volum | Four framed reasons use one column, two from 42rem and four from 80rem. Each row aligns its labels, headings and paragraphs. |
+| Practices | Three numbered entries, with a separate number column from 42rem. The 8 + 4 service groups share a row when both fit at 20rem each. Let service names wrap inside their outlines. |
+| How we work | Keep three models together across three columns from 66rem (1056px). Stack them below this width to avoid a single trailing item. |
+| Testimonials | Seven quotes range from 36 to 135 words. Compare the shortest in Quote at up to 44ch with the longest in Body L at up to 54ch. Keep natural heights and check the attributions. |
+| Membership | Five benefits and four terms can sit side by side when each has 20rem. Allow each item to wrap independently. |
+
+Until #network and #contact exist, Explore the Network is disabled and Discuss your project copies the contact email. Wire both actions to the matching sections when they are added.
+
+### Remaining sections
+
+| Block | Next check with complete content |
+| --- | --- |
+| Partners | Check the four profiles with real names, roles, expertise tags and photos. Review the application form separately. |
+| Selected experience | Check the four cases with real context, role and result copy. Let company names wrap. |
+| Volum Network | Use the About reading width for the introduction. Check both audience descriptions together and stacked. |
+| Events | If retained, test the four entries as short text groups. The footer link option remains open. |
+| Tagline | Test Statement with natural line breaks. Keep the fitted Display exclusive to Hero. |
+| Contact | Test the five fields in one column first. Check labels, validation messages, keyboard focus and actions at narrow widths. |
+| Header and Footer | Check the future navigation and longest links against the available space in all themes. |
 
 ## Motion and review
 

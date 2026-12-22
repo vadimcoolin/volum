@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./typography.css";
 
 /* ---------------------------------------------------------------
    Design tokens — 3 color schemes (theme switcher in header)
@@ -47,7 +48,19 @@ html[data-theme="3"] {
    Spacing
    --------------------------------------------------------------- */
 :root {
-  --spacing-page: 24px; /* left/right padding (content from edges) */
+  /* Each ramp contributes 0 to 1px between adjacent widths.
+     390 → 768 → 1440 → 1920. Values stay bounded outside this range. */
+  --ramp-sm: clamp(0px, (100vw - 390px) / 378, 1px);
+  --ramp-md: clamp(0px, (100vw - 768px) / 672, 1px);
+  --ramp-lg: clamp(0px, (100vw - 1440px) / 480, 1px);
+  --spacing-page: clamp(12px, 100vw / 48, 40px); /* 30px at 1440px */
+  --spacing-gutter: calc(12px + 4 * var(--ramp-sm) + 8 * var(--ramp-md) + 8 * var(--ramp-lg));
+  --spacing-section: calc(80px + 32 * var(--ramp-sm) + 48 * var(--ramp-md) + 48 * var(--ramp-lg));
+  --spacing-content: calc(32px + 8 * var(--ramp-sm) + 24 * var(--ramp-md) + 16 * var(--ramp-lg));
+  --spacing-small: calc(12px + 4 * var(--ramp-sm) + 4 * var(--ramp-md) + 4 * var(--ramp-lg));
+  --hero-gap: min(var(--spacing-content), 40px);
+  --hero-inset: min(var(--spacing-section) / 2, 64px);
+  --reading-width: 54ch;
 }
 
 /* ---------------------------------------------------------------
@@ -78,7 +91,7 @@ footer * {
 }
 
 /* Secondary CTA hover (white role) */
-.cta-secondary:hover {
+.cta-secondary:not(:disabled):hover {
   background-color: color-mix(in srgb, var(--color-line) 10%, transparent);
 }
 
@@ -144,7 +157,7 @@ html[data-theme="2"] .logo {
   transition: translate 0.5s cubic-bezier(0.86, 0, 0.07, 1);
 }
 
-.cta:hover .cta-label {
+.cta:not(:disabled):hover .cta-label {
   translate: 0.5em 0;
 }
 
@@ -161,7 +174,7 @@ html[data-theme="2"] .logo {
   translate: -2.5em -50%;
 }
 
-.cta:hover .cta-arrow-left {
+.cta:not(:disabled):hover .cta-arrow-left {
   translate: 1em -50%; /* gap label↔arrow equals the resting gap (padding − 1.5em) */
 }
 
@@ -170,7 +183,7 @@ html[data-theme="2"] .logo {
   translate: -1em -50%;
 }
 
-.cta:hover .cta-arrow-right {
+.cta:not(:disabled):hover .cta-arrow-right {
   translate: 1.25em -50%;
 }
 
@@ -222,33 +235,26 @@ html[data-theme="2"] .logo {
   }
 }
 
-.eyebrow {
-  font-size: 16px;
-  font-weight: 500;
-}
-
 .hero-description {
   max-width: 56ch;
-  font-size: 20px;
-  line-height: 1.3;
 }
 
-button.cta {
+button.cta:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+button.cta:not(:disabled) {
   cursor: pointer;
-}
-
-@media (width >= 48rem) {
-  .eyebrow {
-    font-size: 18px;
-  }
-
-  .hero-description {
-    font-size: 24px;
-  }
 }
 
 .cta-copy-label {
   display: inline-block;
   min-inline-size: 7.5em;
   text-align: center;
+}
+
+/* Keep the entering arrow clear of the label with compact padding. */
+.cta-compact:hover .cta-arrow-left {
+  translate: 0.5em -50%;
 }

@@ -1,0 +1,48 @@
+{
+  "models": [
+    {
+      "role": "Advisory",
+      "title": "Clear direction",
+      "description": "Senior advisers help owners and boards choose the deal, the partner or the change, and plan how to get there.",
+      "fit": "Best for: deciding before you commit."
+    },
+    {
+      "role": "Embedded roles",
+      "title": "Named roles inside your business",
+      "description": "Our senior people join your team in a defined role, such as deal lead, integration lead or programme director, with clear responsibility and authority.",
+      "fit": "Best for: a deal or change that needs one accountable lead."
+    },
+    {
+      "role": "Embedded teams",
+      "title": "A small team working towards your goals",
+      "description": "For larger deals and changes, a team of our partners works inside your organisation alongside your people until the agreed results are in place.",
+      "fit": "Best for: complex integration or transformation across countries."
+    }
+  ],
+  "longQuote": {
+    "quote": "I had the pleasure of working with Iryna on two events, and I genuinely loved the experience. She is incredibly professional, organized, and attentive to every detail. From the initial planning and logistics to speaker coordination, promotion, and follow-up, everything was handled smoothly, with excellent communication and support throughout. What makes her stand out is not just her ability to organize great events, but also her network and the way she builds relationships. She seems to know everyone and can connect the right people, open doors, and create opportunities. And she does it all with genuine kindness, empathy, and respect. It's rare to find someone who combines such strong organizational skills and connections with such a human approach. I would be very happy to work with her again and highly recommend her as a partner!",
+    "name": "Anna Magiera",
+    "role": "Managing Director, ICLUB"
+  },
+  "membership": [
+    {
+      "title": "What members get",
+      "items": [
+        "Introductions to relevant founders, investors and dealmakers, made personally by Volum partners",
+        "Closed round tables and M&A Talks on growth, investment and exit",
+        "Practical advice from people who have raised capital, sold or bought companies",
+        "An early view of partnership and investment opportunities inside the network",
+        "Priority access to Volum events"
+      ]
+    },
+    {
+      "title": "Membership",
+      "items": [
+        "Membership is by application and approval",
+        "Free for approved members until 31 December 2027",
+        "From 2028, paid membership from €500 per person per year",
+        "Terms are shared in advance, with no automatic paid renewal"
+      ]
+    }
+  ]
+}

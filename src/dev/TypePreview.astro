@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import WhyVolum from '../components/WhyVolum.astro';
+import Practices from '../components/Practices.astro';
+import { groups } from './specimens';
+import { models, longQuote, membership } from './preview-content.json';
+import './type-options.css';
+
+const editorial = groups.find(group => group.name === 'Editorial')!.samples;
+---
+<BaseLayout title="Volum — Layout preview">
+  <main data-lenis-prevent>
+    <div data-example="intro">
+      <Hero />
+      <About />
+    </div>
+    <div data-example="why" hidden><WhyVolum /></div>
+    <div data-example="practices" hidden><Practices /></div>
+
+    <section data-example="how" hidden>
+      <h2 class="type-heading-l">How we work</h2>
+      <div class="models">
+        {models.map(model => (
+          <article class="stack">
+            <span class="eyebrow">{model.role}</span>
+            <h3 class="type-heading-s">{model.title}</h3>
+            <p class="type-body-m">{model.description}</p>
+            <p class="type-body-s">{model.fit}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section data-example="quotes" hidden>
+      <h2 class="type-heading-l">What clients and partners say</h2>
+      <figure class="stack">
+        <blockquote class="type-quote">{editorial[0][1]}</blockquote>
+        <figcaption class="type-caption">Andrew Kuzmych, Co-Founder and CTO, TechMagic</figcaption>
+      </figure>
+      <figure class="stack">
+        <blockquote class="type-body-l">“{longQuote.quote}”</blockquote>
+        <figcaption class="type-caption">{longQuote.name}, {longQuote.role}</figcaption>
+      </figure>
+    </section>
+
+    <section data-example="membership" hidden>
+      <h2 class="type-heading-l">Volum Network</h2>
+      <div class="benefits">
+        {membership.map(group => (
+          <div class="stack">
+            <h3 class="type-heading-s">{group.title}</h3>
+            <ul class="type-body-m">{group.items.map(item => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  [hidden] { display: none; }
+  section {
+    margin-inline: var(--spacing-page);
+    padding-block: calc(var(--spacing-section) / 2);
+    overflow-wrap: anywhere;
+  }
+  section, .stack, .models, .benefits {
+    display: grid;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-content) var(--spacing-gutter);
+  }
+  .stack { row-gap: var(--spacing-small); }
+  p, li, .type-body-l { max-width: var(--reading-width); }
+  .type-quote { max-width: 44ch; }
+  h2, h3 { text-wrap: balance; }
+  p, blockquote { text-wrap: pretty; }
+  li {
+    padding-block: 0.5em;
+    border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  }
+  .models article { border-top: 1px solid; padding-top: var(--spacing-small); }
+  .benefits {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  @media (width >= 66rem) {
+    .models { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (width < 66rem) {
+    .models article { max-width: 42rem; }
+  }
+</style>

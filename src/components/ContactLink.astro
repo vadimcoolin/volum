@@ -1,23 +1,27 @@
 ---
-interface Props { href?: string; secondary?: boolean }
-const { href, secondary = false } = Astro.props;
+interface Props { href?: string; secondary?: boolean; compact?: boolean; disabled?: boolean }
+const { href, secondary = false, compact = false, disabled = false } = Astro.props;
 const Tag = href ? 'a' : 'button';
+const copiesEmail = !href && !disabled;
 const copiedText = 'Email copied';
 const base = import.meta.env.BASE_URL;
 ---
 <Tag
   href={href}
   type={href ? undefined : 'button'}
-  data-copy-email={href ? undefined : ''}
+  disabled={disabled}
+  data-copy-email={copiesEmail ? '' : undefined}
   class:list={[
-  'cta flex h-12 items-center rounded-full px-8 text-[16px] font-medium text-[var(--color-fg)] md:h-14 md:px-10 md:text-[18px]',
-  secondary ? 'cta-secondary border border-[var(--color-line)]' : 'bg-[var(--color-action)]'
-]}>
+    'cta type-button flex items-center rounded-full text-[var(--color-fg)]',
+    compact ? 'cta-compact h-9 px-5 md:h-10 md:px-6' : 'h-12 px-8 md:h-14 md:px-10',
+    secondary ? 'cta-secondary border border-[var(--color-line)]' : 'bg-[var(--color-action)]'
+  ]}
+>
   <span
-    class:list={['cta-label', { 'cta-copy-label': !href }]}
-    data-copy-label={href ? undefined : ''}
-    data-copied-text={href ? undefined : copiedText}
-    aria-live={href ? undefined : 'polite'}
+    class:list={['cta-label', { 'cta-copy-label': copiesEmail }]}
+    data-copy-label={copiesEmail ? '' : undefined}
+    data-copied-text={copiesEmail ? copiedText : undefined}
+    aria-live={copiesEmail ? 'polite' : undefined}
   ><slot /></span>
   <span class="cta-arrow cta-arrow-left mask-icon" style={`--icon: url(${base}arrow.svg)`} aria-hidden="true"></span>
   <span class="cta-arrow cta-arrow-right mask-icon" style={`--icon: url(${base}arrow.svg)`} aria-hidden="true"></span>

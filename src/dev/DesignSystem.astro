@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
+import ContactLink from '../components/ContactLink.astro';
+import { groups } from './specimens';
+import './guide.css';
+import './type-options.css';
+
+const base = import.meta.env.BASE_URL;
+const palette = [['Ink', '#0F0F0E'], ['Red', '#F92524'], ['Light', '#E1E1D5']];
+const themeRoles = ['bg', 'fg', 'action', 'line'];
+const columns = Array.from({ length: 12 });
+---
+<BaseLayout title="Volum — Design System" description="Local design review">
+  <div class="guide">
+    <header class="guide-bar">
+      <a class="logo mask-icon" href={base} aria-label="Volum home" style={`--icon: url(${base}logo-primary.svg)`}></a>
+      <span class="type-label guide-name">Design System</span>
+      <nav aria-label="Design System">
+        <a href="#typography">Typography</a>
+        <a href="#layout">Layout</a>
+        <a href="#colors">Colors</a>
+        <a href="#components">Components</a>
+      </nav>
+      <button class="grid-toggle" type="button" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="1" y="1" width="14" height="14"/><path d="M5 1v14M11 1v14"/>
+        </svg>
+        Grid
+      </button>
+      <ThemeSwitch />
+    </header>
+    <div hidden class="guide-grid overlay" aria-hidden="true">{columns.map(() => <i />)}</div>
+    <main>
+      <section id="typography">
+        <div class="guide-title">
+          <h1 class="type-heading-l">Typography</h1>
+          <div class="font-info"><strong>Pliant</strong><span>100–900 wght</span><span>100–125 wdth</span></div>
+        </div>
+        <div class="sample-tools">
+          <div class="filters" role="group" aria-label="Type styles">
+            {['All', ...groups.map(group => group.name)].map((name, index) =>
+              <button type="button" data-filter={name} aria-pressed={index === 0 ? 'true' : 'false'}>{name}</button>
+            )}
+          </div>
+          <a class="compare-link" href="#compare">Compare ↓</a>
+          <button class="reset-samples" type="button" disabled>Reset text</button>
+        </div>
+        {groups.map(group =>
+          <div data-category={group.name}>
+            {group.samples.map(([role, sample, style]) =>
+              <article class:list={['sample-row', { 'display-row': style === 'type-display' }]}>
+                <div class="sample-meta">
+                  <h2 class="type-label">{role}</h2>
+                  <span class="metrics type-caption"></span>
+                </div>
+                <p class:list={['specimen', style]} contenteditable="plaintext-only" role="textbox"
+                  aria-multiline="true" aria-label={role + ' sample'} spellcheck="false">{sample}</p>
+              </article>
+            )}
+          </div>
+        )}
+      </section>
+      <section id="compare" aria-labelledby="compare-title">
+        <div class="guide-title">
+          <h2 id="compare-title" class="type-heading-l">Type & spacing</h2>
+          <a href="#typography">Back to samples ↑</a>
+        </div>
+        <div class="type-controls">
+          <div role="group" aria-label="Weight" data-setting="weight">
+            <span>Weight</span>
+            <button type="button" data-value="original" aria-pressed="true">Original</button>
+            <button type="button" data-value="bolder" aria-pressed="false">Bolder</button>
+          </div>
+          <div role="group" aria-label="Scale" data-setting="scale">
+            <span>Scale</span>
+            <button type="button" data-value="previous" aria-pressed="false">Previous</button>
+            <button type="button" data-value="fluid" aria-pressed="true">Fluid</button>
+          </div>
+          <div role="group" aria-label="Spacing" data-setting="spacing">
+            <span>Spacing</span>
+            <button type="button" data-value="fixed" aria-pressed="false">Fixed</button>
+            <button type="button" data-value="fluid" aria-pressed="true">Fluid</button>
+          </div>
+          <label>Block
+            <select id="preview-block">
+              <option value="intro">Hero + About</option>
+              <option value="why">Why Volum</option>
+              <option value="practices">Practices</option>
+              <option value="how">How we work</option>
+              <option value="quotes">Testimonials</option>
+              <option value="membership">Membership</option>
+              <option value="all">All blocks</option>
+            </select>
+          </label>
+          <div class="width-controls">
+            <label for="preview-width">Width</label>
+            <input aria-label="Preview width in pixels" type="range" id="width-range" min="320" max="1920" value="390" />
+            <select id="preview-width">
+              <option hidden value="custom">Custom</option>
+              <option value="0">Full width</option>
+              {[320, 390, 600, 767, 768, 1024, 1440, 1920].map(width =>
+                <option value={width} selected={width === 390}>{width}px</option>
+              )}
+            </select>
+          </div>
+        </div>
+        <div class="type-stage">
+          <iframe src={`${base}type-preview`} title="Responsive type and spacing preview" width="390" height="1450"></iframe>
+        </div>
+      </section>
+      <section id="layout">
+        <div class="guide-title"><h2 class="type-heading-l">Layout</h2><span class="type-label" id="grid-values"></span></div>
+        <div class="guide-grid ruler">{columns.map((_, i) => <i>{i + 1}</i>)}</div>
+        <h3 class="type-heading-s">Fluid spacing</h3>
+        <div class="space-roles">
+          {['page', 'gutter', 'section', 'content', 'small'].map(role =>
+            <div>
+              <span class="type-label">{role}</span>
+              <i style={`width:var(--spacing-${role})`}></i>
+              <span class="type-caption"></span>
+            </div>
+          )}
+        </div>
+        <h3 class="type-heading-s">Fixed spacing</h3>
+        <div class="spacing-scale">
+          {[4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 128].map(size =>
+            <div><span class="type-caption">{size}px</span><i style={`height:${size}px`} /></div>
+          )}
+        </div>
+      </section>
+      <section id="colors">
+        <div class="guide-title"><h2 class="type-heading-l">Colors</h2><span class="type-label">Global theme</span></div>
+        <div class="swatches">
+          {palette.map(([name, hex]) => <div>
+            <i style={`background-color:${hex}`}></i><div class="swatch-name"><strong>{name}</strong><span>{hex}</span></div>
+          </div>)}
+        </div>
+        <div class="roles">
+          {themeRoles.map(role => <div><i style={`background-color:var(--color-${role})`}></i>--color-{role}</div>)}
+        </div>
+      </section>
+      <section id="components">
+        <div class="guide-title"><h2 class="type-heading-l">Components</h2></div>
+        <div class="button-set">
+          <div><h3 class="type-label">Primary</h3><ContactLink>Let's connect</ContactLink></div>
+          <div><h3 class="type-label">Compact</h3><ContactLink compact>Let's connect</ContactLink></div>
+          <div><h3 class="type-label">Secondary</h3><ContactLink href="https://t.me/+380674132020" secondary>Message on Telegram</ContactLink></div>
+        </div>
+      </section>
+    </main>
+    <footer class="guide-end"><a href={base}>Volum home</a><a href="#typography">Back to top ↑</a></footer>
+  </div>
+  <script>
+    import './guide';
+  </script>
+</BaseLayout>

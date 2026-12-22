@@ -6,7 +6,7 @@
 
 ## Project workflow
 - Preserve the existing brand identity, typography, colors, design tokens, and project configuration.
-- Use .input/ wireframes for information only. Never copy their styles, layout, or visual decisions.
+- Preserve the exact English copy and section order from .input/ wireframes. Start with the indicated block types and content grouping. Build the styling with Volum tokens. Alternative compositions can be explored after reviewing the first version.
 - Do not redesign elements or invent visual directions without approval.
 - Prefer simple, reusable Astro components and maintainable code.
 - Use the versions in package.json and package-lock.json. Upgrade only on request.
@@ -24,5 +24,13 @@
 
 ## Local review and release
 - Batch edits locally for review on localhost. Local commits are checkpoints only.
+- Keep screenshot sets under .review/<variant>--<short-sha>/. Capture 1440, 768 and 390px at matching viewport sizes and theme for comparisons. Include <variant> in the commit subject and screenshot names. .review/ stays out of Git.
 - Never push, publish, change remote settings or trigger deployment without explicit user approval for that specific reviewed batch. Approval expires after release. Further changes require fresh approval.
 - Before release check git status, outgoing changes, build, site and base path. Verify the published URL afterwards.
+
+## Design system
+- Use one global theme. Header, all sections and Footer share the same page background and switch together. Keep this direction until the designer requests a change.
+- Use src/styles/typography.css for type roles. Preview proposed styles at /design-system in Astro dev only. Keep preview content out of production builds.
+- Original is the approved lighter weight set. Bolder restores the earlier weights for comparison in the guide only. Use Fluid for both type and spacing. Reserve .type-display for the current Hero headline. Use the general heading scale for other sections.
+- Use Tubik and Motto as the main references for responsive composition. Assess the visual result while resizing, including intermediate widths.
+- For text-heavy sections keep Body M at 16–18px, limit reading width and adapt columns to the content. See docs/design-system.md for preview tests and decisions still open.

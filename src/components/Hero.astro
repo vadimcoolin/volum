@@ -3,20 +3,11 @@ import ContactLink from './ContactLink.astro';
 const telegramUrl = 'https://t.me/+380674132020';
 ---
 <section aria-labelledby="hero-title"
-  class="flex flex-1 flex-col items-start justify-center gap-8 px-[var(--spacing-page)] py-16 text-left md:gap-10"
+  class="flex flex-1 flex-col items-start justify-center gap-[var(--hero-gap)] px-[var(--spacing-page)] py-[var(--hero-inset)] text-left"
 >
   <p class="eyebrow">Synergy Orchestration</p>
 
-  <!-- H1 — oversize, caps, variable font: Weight 700, Width 125 (max)
-       font-size = max(floor, 3-line fit):
-       · floor = clamp(1.8rem, word-fit, 2.75rem): H1 stays clearly larger
-         than the sub-slogan at every width; longest word (8.73em) never
-         breaks and never overflows the viewport;
-       · 3-line fit = (100vw − 18px scrollbar − page padding) / 12.45:
-         longest line (12.42em) fits content width → exactly 3 lines. -->
-  <h1 id="hero-title"
-    class="text-[max(clamp(1.8rem,(100vw_-_40px)/8.8,2.75rem),calc((100vw_-_18px_-_var(--spacing-page)*2)/12.45))] font-bold uppercase leading-[0.92] tracking-tight [font-stretch:125%]"
-  >
+  <h1 id="hero-title" class="type-display">
     Right connections.<br />
     Real roles.<br />
     Results delivered.

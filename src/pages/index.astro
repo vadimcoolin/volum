@@ -2,15 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import WhyVolum from '../components/WhyVolum.astro';
+import Practices from '../components/Practices.astro';
 import Footer from '../components/Footer.astro';
 ---
 
 <BaseLayout title="Volum — Your Partner in Deals and Business Change" description="Right connections. Real roles. Results delivered.">
-  <div class="flex min-h-[100svh] flex-col">
-    <Header />
-    <main class="flex flex-1 flex-col">
+  <main>
+    <div class="flex min-h-[100svh] flex-col">
+      <Header />
       <Hero />
-    </main>
-    <Footer />
-  </div>
+    </div>
+    <About />
+    <WhyVolum />
+    <Practices />
+  </main>
+  <Footer />
 </BaseLayout>

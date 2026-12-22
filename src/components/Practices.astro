@@ -1,0 +1,149 @@
+---
+import ContactLink from './ContactLink.astro';
+import ContentSection from './ContentSection.astro';
+
+const practices = [
+  {
+    name: 'M&A & Investments',
+    summary: 'Buyers, sellers and investors matched on strategy and fit, with clear terms and an integration that delivers value after closing.',
+    groups: [
+      {
+        title: 'Before and during the deal',
+        items: [
+          'Buy-side target search',
+          'Sell-side buyer and investor search',
+          'Investment readiness',
+          'Capital raising support',
+          'Deal origination and matching',
+          'Transaction coordination',
+          'Negotiation support',
+          'Integration readiness',
+        ],
+      },
+      {
+        title: 'After the deal',
+        items: [
+          'Day 1 and Day 100 planning',
+          'Post-merger integration (PMI)',
+          'Carve-outs and separations',
+          'IMO / PMO leadership',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Transformation & Strategic Execution',
+    summary: 'Senior people take real roles in complex internal change until teams know who owns the decisions and new processes and systems work day to day.',
+    groups: [
+      {
+        title: '',
+        items: [
+          'Business transformation and optimisation',
+          'Operating model transformation',
+          'Process improvement',
+          'Complex programme management',
+          'PMO and governance',
+          'Organisational change',
+          'Strategic execution',
+          'Change management',
+          'Business mediation',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Volum Network',
+    summary: 'A carefully selected network where members find relevant people and prepare for growth, investment or exit, before any deal is needed.',
+    groups: [],
+    action: 'Explore the Network',
+  },
+];
+---
+<ContentSection
+  id="practices"
+  label="04 — Practices"
+  title="Our practices"
+  intro="Three practices, one partner. Each can stand alone or connect with the others when a deal or change needs it."
+>
+  {practices.map(({ name, summary, groups, action }, i) => (
+    <article>
+      <span class="number type-statement">{i + 1}</span>
+      <div class="details">
+        <h3 class="type-heading-m">{name}</h3>
+        <p class="type-body-l">{summary}</p>
+        {groups.length > 0 && (
+          <div class="services">
+            {groups.map(({ title, items }) => (
+              <div>
+                {title && <h4 class="type-label">{title}</h4>}
+                <ul class="type-body-m">
+                  {items.map(item => <li>{item}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+        {action && <ContactLink secondary disabled>{action}</ContactLink>}
+      </div>
+    </article>
+  ))}
+  <div class="discuss">
+    <ContactLink>Discuss your project</ContactLink>
+  </div>
+</ContentSection>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-small) var(--spacing-gutter);
+    padding-block: calc(var(--spacing-content) * 0.75);
+    border-top: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+  }
+  .number {
+    color: var(--color-action);
+    font-weight: 300;
+    line-height: 0.9;
+  }
+  .details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--spacing-small);
+  }
+  h3 { text-wrap: balance; }
+  p {
+    max-width: var(--reading-width);
+    text-wrap: pretty;
+  }
+  .services {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--spacing-content) var(--spacing-gutter);
+    margin-top: var(--spacing-small);
+  }
+  h4 { margin-bottom: var(--spacing-small); }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+  }
+  li {
+    padding: 0.4em 0.9em;
+    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    border-radius: 2em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .discuss {
+    display: flex;
+    border-top: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+    padding-top: calc(var(--spacing-content) * 0.75);
+  }
+  .discuss :global(.cta-copy-label) { min-inline-size: 11em; }
+  @media (width >= 42rem) {
+    article { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .details { grid-column: 2 / -1; }
+  }
+</style>

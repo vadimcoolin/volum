@@ -1,0 +1,40 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  title: string;
+  intro?: string;
+}
+const { id, label, title, intro } = Astro.props;
+---
+<section id={id} aria-labelledby={id + '-title'}>
+  <p class="eyebrow">{label}</p>
+  <div class:list={['section-heading', { split: intro }]}>
+    <h2 id={id + '-title'} class="type-heading-l">{title}</h2>
+    {intro && <p class="type-body-l">{intro}</p>}
+  </div>
+  <slot />
+</section>
+
+<style>
+  section {
+    margin-inline: var(--spacing-page);
+    padding-block: var(--spacing-small) calc(var(--spacing-section) / 2);
+    overflow-wrap: anywhere;
+  }
+  .section-heading {
+    margin-block: var(--spacing-content);
+    display: grid;
+    gap: var(--spacing-small) var(--spacing-gutter);
+    align-items: start;
+  }
+  h2 { text-wrap: balance; }
+  .type-body-l {
+    max-width: var(--reading-width);
+    text-wrap: pretty;
+  }
+  @media (width >= 52rem) {
+    .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split h2 { max-width: 15ch; }
+  }
+</style>

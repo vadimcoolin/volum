@@ -1,0 +1,80 @@
+---
+import ContentSection from './ContentSection.astro';
+const base = import.meta.env.BASE_URL;
+const reasons = [
+  {
+    label: 'Continuity',
+    title: 'The same partner before and after closing.',
+    body: 'The people who helped choose the buyer, target or investor stay after closing. Nothing gets lost between the people who made the deal and the people who make it work.',
+  },
+  {
+    label: 'Involvement',
+    title: 'Senior people. Plans put into practice.',
+    body: 'Our senior people take key roles inside your business. They stay responsible until the agreed changes are in place and working.',
+  },
+  {
+    label: 'People',
+    title: 'Different teams. One clear direction.',
+    body: 'We lead difficult conversations across teams, countries and cultures, using negotiation and mediation where needed. People understand what has been agreed, what will change and what to expect next.',
+  },
+  {
+    label: 'Network',
+    title: 'Relationships before transactions.',
+    body: 'Volum Network connects founders and owners with carefully selected buyers, investors, dealmakers and experts. Members build relationships and find knowledge or partners for growth, investment or exit, whether or not a deal is under discussion.',
+  },
+];
+---
+<ContentSection
+  id="why"
+  label="03 — Why Volum"
+  title="Why clients choose Volum"
+  intro="Some advisers focus on closing the deal. Integrators focus on what comes after. Volum takes key roles inside both, from the first match through integration where needed. We bring the same hands-on approach to complex internal change, turning agreed decisions into work that gets done."
+>
+  <div class="reasons">
+    {reasons.map(({ label, title, body }) => (
+      <article>
+        <div class="marker">
+          <span class="mask-icon" style={`--icon: url(${base}asterisk.svg)`} aria-hidden="true"></span>
+          <span class="type-label">{label}</span>
+        </div>
+        <h3 class="type-heading-s">{title}</h3>
+        <p class="type-body-m">{body}</p>
+      </article>
+    ))}
+  </div>
+</ContentSection>
+
+<style>
+  .reasons {
+    display: grid;
+    gap: var(--spacing-gutter);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  article {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: var(--spacing-small);
+    padding: var(--spacing-gutter);
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  }
+  .marker {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    padding-bottom: calc(var(--spacing-content) / 2);
+  }
+  .mask-icon {
+    width: clamp(1.5rem, 2.3vw, 2.25rem);
+    aspect-ratio: 1;
+    color: var(--color-action);
+  }
+  h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  @media (width >= 42rem) {
+    .reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (width >= 80rem) {
+    .reasons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>
