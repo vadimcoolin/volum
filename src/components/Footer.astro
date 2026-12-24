@@ -1,35 +1,99 @@
 ---
 import { contactEmail } from '../lib/contact';
+const base = import.meta.env.BASE_URL;
+const practices = [
+  { label: 'M&A & Investments', anchor: 'ma-investments' },
+  { label: 'Transformation & Strategic Execution', anchor: 'transformation' },
+  { label: 'Volum Network', anchor: 'volum-network-practice' },
+];
 ---
-<footer class="px-[var(--spacing-page)] pb-[var(--spacing-page)]">
-  <div class="pt-4">
-    <div
-      class="flex flex-col justify-between gap-3 type-body-s md:flex-row md:items-center"
-    >
-      <div class="flex flex-wrap gap-x-8 gap-y-1">
-        <span>Transformation & Strategic Execution</span>
-        <span>M&A & Investments</span>
-        <span>Volum Network</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-x-8 gap-y-1">
-        <span class="flex items-center gap-3">
-          <!-- Email with sweep underline animation (after tubikstudio.com) -->
-          <a href={`mailto:${contactEmail}`} class="email-link">
-            {contactEmail}
-            <span class="email-link-line" aria-hidden="true"></span>
-          </a>
-          <!-- Copy email to clipboard: copy → copied → copy -->
-          <button
-            type="button"
-            class="email-copy flex h-[24px] items-center rounded-full border border-[var(--color-line)] px-3 type-micro md:h-[26px]"
-            aria-label="Copy email address"
-            data-copy-email
-          >
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href={base} aria-label="Volum — home" class="logo mask-icon" style={`--icon: url(${base}logo-primary.svg)`}></a>
+      <p class="type-label type-editorial-label">Synergy Orchestration</p>
+    </div>
+    <nav class="footer-group" aria-labelledby="footer-practices">
+      <h2 class="type-label type-editorial-label" id="footer-practices">Practices</h2>
+      <ul class="type-body-m">
+        {practices.map(({ label, anchor }) => <li><a class="link-sweep" href={`${base}#${anchor}`}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="footer-group">
+      <h2 class="type-label type-editorial-label">More</h2>
+      <ul class="type-body-m upcoming">
+        <li>Partners</li>
+        <li>Become an Associate Partner</li>
+        <li>Events</li>
+      </ul>
+    </div>
+    <div class="footer-group">
+      <h2 class="type-label type-editorial-label">Contact</h2>
+      <p class="type-body-m">Irina Rudenko, Founder &amp; CEO</p>
+      <ul class="type-body-m">
+        <li><a class="link-sweep" href="https://t.me/+380674132020">Telegram +38 067 413 2020</a></li>
+        <li><a class="link-sweep" href="https://wa.me/48537188239">WhatsApp +48 537 188 239</a></li>
+        <li><a class="link-sweep" href={`${base}404.html`}>404</a></li>
+        <li class="footer-email">
+          <a href={`mailto:${contactEmail}`} class="email-link">{contactEmail}<span class="email-link-line" aria-hidden="true"></span></a>
+          <button type="button" class="email-copy type-micro" aria-label="Copy email address" data-copy-email>
             <span data-copy-label aria-live="polite">copy</span>
           </button>
-        </span>
-        <span>© Volum Partners</span>
-      </div>
+        </li>
+      </ul>
     </div>
   </div>
+
+  <div class="footer-bottom type-body-s">
+    <span>© Volum Partners</span>
+    <nav aria-label="Privacy">
+      <ul>
+        <li><a class="link-sweep" href={`${base}privacy-policy/`}>Privacy policy</a></li>
+        <li><a class="link-sweep" href={`${base}cookies/`}>Cookies</a></li>
+      </ul>
+    </nav>
+  </div>
 </footer>
+
+<style>
+  .site-footer {
+    margin-inline: var(--spacing-page);
+    padding-block: var(--spacing-content) var(--spacing-page);
+    border-block-start: var(--rule-regular);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-content) var(--spacing-gutter);
+  }
+  .footer-brand, .footer-group { display: grid; align-content: start; gap: var(--spacing-small); }
+  .footer-brand .logo { inline-size: min(100%, 12rem); aspect-ratio: 532 / 108; }
+  .footer-group ul { display: grid; gap: 0.42em; }
+  .upcoming { color: var(--color-editorial-secondary); }
+  .footer-email, .footer-bottom, .footer-bottom ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem var(--spacing-gutter);
+  }
+  .footer-email { column-gap: 0.65rem; }
+  .email-copy {
+    min-inline-size: 5.2em;
+    min-block-size: 28px;
+    padding-inline: 0.5em;
+    border: var(--rule-regular);
+    border-radius: 99px;
+  }
+  .footer-bottom {
+    justify-content: space-between;
+    margin-block-start: var(--spacing-content);
+    padding-block-start: var(--spacing-small);
+    border-block-start: var(--rule-subtle);
+  }
+  @media (width >= 36rem) {
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (width >= 66rem) {
+    .footer-grid { grid-template-columns: 1.18fr 1fr 1fr 1.28fr; }
+  }
+</style>

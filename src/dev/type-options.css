@@ -1,11 +1,13 @@
-/* Retain the earlier settings only for comparison in the local guide. */
-[data-weight="bolder"] :is(.hero-description, .type-body-l, .type-body-m, .type-body-s, .type-caption, .type-quote) { font-weight: 400; }
-[data-weight="bolder"] :is(.eyebrow, .type-nav, .type-label, .type-statement, .type-button, .type-micro) { font-weight: 500; }
+/* Keep the Bolder comparison for reading text and UI labels. */
+[data-weight="bolder"] :is(.hero-description, .type-body-l, .type-body-m, .type-body-s, .type-caption, .type-quote, .type-number) { font-weight: 400; }
+[data-weight="bolder"] :is(.eyebrow, .type-nav, .type-label, .type-button, .type-micro) { font-weight: 500; }
 
 [data-scale="previous"] .type-heading-xl { font-size: clamp(2rem, 5.55vw, 5.5rem); }
 [data-scale="previous"] .type-heading-l { font-size: clamp(1.875rem, 4.16vw, 4rem); }
 [data-scale="previous"] .type-heading-m { font-size: clamp(1.5rem, 2.78vw, 2.75rem); }
 [data-scale="previous"] .type-heading-s { font-size: clamp(1.25rem, 1.94vw, 1.875rem); }
+[data-scale="previous"] .type-number { font-size: clamp(1.75rem, 0.9rem + 3.1vw, 4.5rem); }
+[data-scale="previous"] .type-mission { font-size: clamp(1.75rem, 1rem + 3.05vw, 3.75rem); }
 [data-scale="previous"] .type-quote { font-size: clamp(1.375rem, 2.5vw, 2.5rem); }
 [data-scale="previous"] .type-statement { font-size: clamp(2rem, 5.9vw, 6.25rem); }
 [data-scale="previous"] :is(.hero-description, .type-body-l) { font-size: 20px; }

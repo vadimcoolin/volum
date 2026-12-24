@@ -4,6 +4,7 @@ import ContentSection from './ContentSection.astro';
 
 const practices = [
   {
+    id: 'ma-investments',
     name: 'M&A & Investments',
     summary: 'Buyers, sellers and investors matched on strategy and fit, with clear terms and an integration that delivers value after closing.',
     groups: [
@@ -32,6 +33,7 @@ const practices = [
     ],
   },
   {
+    id: 'transformation',
     name: 'Transformation & Strategic Execution',
     summary: 'Senior people take real roles in complex internal change until teams know who owns the decisions and new processes and systems work day to day.',
     groups: [
@@ -52,6 +54,7 @@ const practices = [
     ],
   },
   {
+    id: 'volum-network-practice',
     name: 'Volum Network',
     summary: 'A carefully selected network where members find relevant people and prepare for growth, investment or exit, before any deal is needed.',
     groups: [],
@@ -61,23 +64,29 @@ const practices = [
 ---
 <ContentSection
   id="practices"
-  label="04 — Practices"
+  index="04"
+  label="Practices"
   title="Our practices"
   intro="Three practices, one partner. Each can stand alone or connect with the others when a deal or change needs it."
 >
   <div class="practice-list" slot="feature">
-    {practices.map(({ name, summary, groups, action }, i) => (
-      <article>
-        <span class="number">{i + 1}</span>
+    {practices.map(({ id, name, summary, groups, action }, i) => (
+      <article id={id} tabindex="-1">
+        <span class="number type-number">{String(i + 1).padStart(2, '0')}</span>
         <div class="details">
           <h3 class="type-heading-m">{name}</h3>
           <p class="type-body-l">{summary}</p>
           {groups.length > 0 && (
             <div class:list={['services', groups.length > 1 ? 'phases' : 'single-group']}>
-              {groups.map(({ title, items }) => (
+              {groups.map(({ title, items }, phase) => (
                 <div>
-                  {title && <h4 class="type-heading-s">{title}</h4>}
-                  <ul class="type-body-m" role="list">
+                  {title && (
+                    <h4 class="type-heading-s">
+                      <span class="type-label type-index" aria-hidden="true">({phase === 0 ? 'A' : 'B'})</span>
+                      {title}
+                    </h4>
+                  )}
+                  <ul class="type-body-m editorial-list" role="list">
                     {items.map(item => <li>{item}</li>)}
                   </ul>
                 </div>
@@ -89,7 +98,7 @@ const practices = [
       </article>
     ))}
     <div class="discuss">
-      <ContactLink>Discuss your project</ContactLink>
+      <ContactLink href="#contact">Discuss your project</ContactLink>
     </div>
   </div>
 </ContentSection>
@@ -101,22 +110,19 @@ const practices = [
   }
   article {
     display: grid;
-    grid-template-columns: var(--number-column) minmax(0, 1fr);
-    --number-size: clamp(1.75rem, 0.9rem + 3.1vw, 4.5rem);
-    --number-column: calc(var(--number-size) * 1.32);
+    grid-template-columns: max-content minmax(0, 1fr);
     gap: var(--spacing-gutter);
     align-items: start;
+    scroll-margin-block-start: var(--site-header-height, 0px);
     padding-block-start: var(--spacing-small);
-    border-block-start: 1px solid var(--color-editorial-rule);
+    border-block-start: var(--rule-strong);
   }
   .number {
-    font-size: var(--number-size);
-    font-weight: 360;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    justify-self: start;
+    /* Reserve the same rail for narrower (01) and wider (02) on tablets. */
+    min-inline-size: 1.72em;
+    margin-block-start: -0.06em;
   }
-  .number::before { content: "0" / ""; }
   .details {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -139,27 +145,15 @@ const practices = [
     margin-block-start: calc(var(--spacing-small) / 2);
   }
   .phases > div {
-    border-block-start: 1px solid var(--color-fg);
+    border-block-start: var(--rule-regular);
     padding-block-start: calc(var(--spacing-small) / 2);
   }
   h4 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45em;
     margin-block-end: calc(var(--spacing-small) / 2);
     text-wrap: pretty;
-  }
-  li {
-    position: relative;
-    break-inside: avoid;
-    padding-block: 0.14em;
-    padding-inline-start: 1.05em;
-  }
-  li::before {
-    content: "";
-    position: absolute;
-    inset-block-start: 0.72em;
-    inset-inline-start: 0;
-    inline-size: 0.32em;
-    block-size: 0.32em;
-    background: color-mix(in srgb, currentColor 55%, transparent);
   }
   .discuss {
     display: grid;

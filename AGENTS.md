@@ -18,7 +18,7 @@
 - Summarize changes and any unresolved issues in Ukrainian.
 
 ## Project boundaries
-- Only modify files inside F:\Work\Dev\volum. Treat all other projects, including F:\Work\Dev\volum.splash, as read-only.
+- Only modify files inside the active Volum checkout. The Windows checkout is F:\Work\Dev\volum. On macOS, use the root of the cloned Volum repository. Treat all other projects, including volum.splash, as read-only.
 - Use volum.splash as the source for all styles, including Pliant, colors, themes, spacing and responsive rules. Extend them as needed while preserving the brand.
 - Keep .input/ local and out of Git and public assets.
 

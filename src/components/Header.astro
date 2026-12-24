@@ -21,7 +21,7 @@ const links = [
   </button>
   <nav id="site-navigation" class="site-navigation" aria-label="Main navigation">
     <ul class="section-links type-nav">
-      {links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+      {links.map(({ href, label }) => <li><a href={base + href}><span class="link-sweep">{label}</span></a></li>)}
     </ul>
     <ContactLink compact>Let's connect</ContactLink>
   </nav>
@@ -56,11 +56,7 @@ const links = [
   .section-links a {
     display: block;
     white-space: nowrap;
-    text-decoration-color: var(--color-fg);
-    text-underline-offset: 0.25em;
   }
-  .section-links a:hover,
-  .section-links a:focus-visible { text-decoration-line: underline; }
   .menu-toggle { display: none; cursor: pointer; min-block-size: 36px; }
   .theme-control { display: flex; align-items: center; min-block-size: 36px; }
   .site-header[data-scroll-hidden]:not(:has(:focus-visible)) {
@@ -88,7 +84,7 @@ const links = [
     }
     .section-links a {
       padding-block: 0.65em;
-      border-block-start: 1px solid var(--color-editorial-rule);
+      border-block-start: var(--rule-subtle);
     }
     .site-header[data-menu-ready] .menu-toggle { display: block; }
     .site-header[data-menu-ready] .site-navigation {

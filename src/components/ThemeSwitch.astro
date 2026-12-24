@@ -13,14 +13,3 @@ const base = import.meta.env.BASE_URL;
     aria-hidden="true"
   ></span>
 </button>
-<script>
-  // Color scheme switcher: black (1) → red (2) → white (3) → black (1)
-  // (persisted in localStorage; no data-theme = black = default)
-  const btn = document.querySelector<HTMLButtonElement>('.theme-switch');
-  btn?.addEventListener('click', () => {
-    const current = document.documentElement.dataset.theme || '1';
-    const next = current === '1' ? '2' : current === '2' ? '3' : '1';
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('volum-theme', next);
-  });
-</script>

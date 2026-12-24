@@ -4,8 +4,9 @@ import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import WhyVolum from '../components/WhyVolum.astro';
 import Practices from '../components/Practices.astro';
+import HowWeWork from '../components/HowWeWork.astro';
 import { groups } from './specimens';
-import { models, longQuote, membership } from './preview-content.json';
+import { longQuote, membership } from './preview-content.json';
 import './type-options.css';
 
 const editorial = groups.find(group => group.name === 'Editorial')!.samples;
@@ -19,19 +20,7 @@ const editorial = groups.find(group => group.name === 'Editorial')!.samples;
     <div data-example="why" hidden><WhyVolum /></div>
     <div data-example="practices" hidden><Practices /></div>
 
-    <section data-example="how" hidden>
-      <h2 class="type-heading-l">How we work</h2>
-      <div class="models">
-        {models.map(model => (
-          <article class="stack">
-            <span class="eyebrow">{model.role}</span>
-            <h3 class="type-heading-s">{model.title}</h3>
-            <p class="type-body-m">{model.description}</p>
-            <p class="type-body-s">{model.fit}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+    <div data-example="how" hidden><HowWeWork /></div>
 
     <section data-example="quotes" hidden>
       <h2 class="type-heading-l">What clients and partners say</h2>
@@ -66,7 +55,7 @@ const editorial = groups.find(group => group.name === 'Editorial')!.samples;
     padding-block: calc(var(--spacing-section) / 2);
     overflow-wrap: anywhere;
   }
-  section, .stack, .models, .benefits {
+  section, .stack, .benefits {
     display: grid;
     align-content: start;
     grid-template-columns: minmax(0, 1fr);
@@ -81,14 +70,7 @@ const editorial = groups.find(group => group.name === 'Editorial')!.samples;
     padding-block: 0.5em;
     border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
   }
-  .models article { border-top: 1px solid; padding-top: var(--spacing-small); }
   .benefits {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  }
-  @media (width >= 66rem) {
-    .models { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (width < 66rem) {
-    .models article { max-width: 42rem; }
   }
 </style>

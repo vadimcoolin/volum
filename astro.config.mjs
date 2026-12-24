@@ -11,6 +11,10 @@ export default defineConfig({
       'astro:config:setup'({ command, injectRoute }) {
         if (command === 'dev') {
           injectRoute({
+            pattern: '/api/contact-test',
+            entrypoint: new URL('./src/dev/contact-test.ts', import.meta.url),
+          });
+          injectRoute({
             pattern: '/type-preview',
             entrypoint: new URL('./src/dev/TypePreview.astro', import.meta.url),
           });

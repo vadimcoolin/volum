@@ -9,7 +9,7 @@ const telegramUrl = 'https://t.me/+380674132020';
 
   <h1 id="hero-title" class="type-display">
     Right connections.<br />
-    Real roles.<br />
+    <span class="hero-line">Real roles.<span class="hero-mark" aria-hidden="true">(<span class="hero-arrow"></span>)</span></span><br />
     Results delivered.
   </h1>
 
@@ -21,3 +21,40 @@ const telegramUrl = 'https://t.me/+380674132020';
     <ContactLink href={telegramUrl} secondary>Message on Telegram</ContactLink>
   </div>
 </section>
+
+<style>
+  .hero-line { white-space: nowrap; }
+  .hero-mark {
+    margin-inline-start: 0.2em;
+    color: color-mix(in srgb, currentColor 38%, var(--color-bg));
+  }
+  .hero-arrow {
+    --stroke: 0.09em;
+    display: inline-block;
+    position: relative;
+    inline-size: 0.62em;
+    block-size: 0.36em;
+    margin-inline: 0.055em;
+    vertical-align: calc((1cap - 0.36em) / 2);
+  }
+  .hero-arrow::before,
+  .hero-arrow::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+  }
+  .hero-arrow::before {
+    inset-inline: 0 0.055em;
+    block-size: var(--stroke);
+    background-color: currentColor;
+  }
+  .hero-arrow::after {
+    inset-inline-end: 0.05em;
+    inline-size: 0.25em;
+    block-size: 0.25em;
+    border-block-start: var(--stroke) solid;
+    border-inline-end: var(--stroke) solid;
+    rotate: 45deg;
+  }
+</style>

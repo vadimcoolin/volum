@@ -1,14 +1,15 @@
 ---
 interface Props {
   id: string;
+  index: string;
   label: string;
   title: string;
   intro?: string;
 }
-const { id, label, title, intro } = Astro.props;
+const { id, index, label, title, intro } = Astro.props;
 ---
 <section id={id} aria-labelledby={id + '-title'} tabindex="-1">
-  <p class="type-label type-editorial-label section-label">{label}</p>
+  <p class="type-label type-editorial-label section-label"><span class="type-index">({index})</span> {label}</p>
   <h2 id={id + '-title'} class="type-heading-l">{title}</h2>
   <div class="section-content">
     {intro && <p class="section-intro type-body-l">{intro}</p>}

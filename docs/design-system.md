@@ -2,7 +2,7 @@
 
 Open /design-system in Astro dev to review the live typography, edit samples, toggle the grid and switch themes. Edits to the samples are temporary. The route is registered only during development.
 
-Header and Hero share a minimum height of 100svh. Header stays visible near the top, hides while scrolling down and returns when scrolling up. Keyboard focus reveals the controls. Reduced motion skips the slide. About, Why Volum and Practices follow the first viewport, then Footer. All sections inherit the same global background.
+Header and Hero share a minimum height of 100svh. Header stays visible near the top, hides while scrolling down and returns when scrolling up. Keyboard focus reveals the controls. Reduced motion skips the slide. About, Why Volum, Practices and How we work follow the first viewport. Tagline, Contact and Footer close the page. All sections inherit the same global background.
 
 ## Theme roles
 
@@ -12,21 +12,32 @@ Header and Hero share a minimum height of 100svh. Header stays visible near the 
 | 2 | Red | Light | Ink | Light |
 | 3 | Light | Ink | Red | Red |
 
-Ink #0F0F0E, Light #E1E1D5, Red #F92524. Use --color-bg, --color-fg, --color-line and --color-action. Theme persists under volum-theme. Icons use currentColor.
+Ink #0F0F0E, Light #E1E1D5, Red #F92524. Use --color-bg, --color-fg, --color-line and --color-action. Theme follows the tab session by default. Cookies offers a setting to remember it between visits. Icons use currentColor.
 
 ## Pliant and layout
 
-Open /design-system#compare. Original uses the approved lighter Pliant weights. Bolder restores the earlier weights for comparison and leaves the headings unchanged. Scale and Spacing both default to Fluid. Scale and Weight affect the specimens and preview. Spacing affects only the preview. Choose a Block and drag Width to inspect wrapping between the presets.
+Open /design-system#compare. Original uses the current Pliant weights. Bolder increases the weights of reading text and UI labels for comparison. Scale and Spacing both default to Fluid. Scale and Weight affect the specimens and preview. Spacing affects only the preview. Choose a Block and drag Width to inspect wrapping between the presets.
 
 | Role | Weight | Size in px | Scaling |
 | --- | --- | --- | --- |
-| Heading XL / L / M / S | 650 / 570 / 550 / 550 | 34–80 / 30–60 / 24–40 / 20–28 | Fluid, 390–1440 |
-| Body L / M / S | 350 / 360 / 380 | 20–24 / 16–18 / 14–16 | Fluid, 390–1190 |
-| Quote / Statement | 350 / 420 | 22–36 / 32–84 | Fluid, 390–1440 |
-| Eyebrow / Navigation / Button | 420 / 420 / 450 | 16 to 18 | Step at 768 |
-| Caption / Label / Micro | 380 / 420 / 450 | 13 to 14 / 14 to 16 / 12 to 13 | Step at 768 |
+| Heading XL / L / M / S | 525 / 525 / 560 / 560 | 34–80 / 34–68 / 24–40 / 22–32 | Fluid, 390–1440 |
+| Body L / M / S | 375 / 380 / 390 | 22–26 / 16–18 / 14–16 | Fluid, 390–1190 |
+| Hero description | 375 | 20–24 | Fluid, 390–1190 |
+| Tagline | 570 | 48 minimum | Fluid, 7.2vw |
+| Mission | 525 | 36 minimum | Fluid across the full content width, including ultrawide screens |
+| Practice number | 360 | 40–108 | Fluid, thin parentheses at 230 |
+| Editorial label / Section index | 435 / 560 | 12–14 | Fluid |
+| Quote / Statement | 375 / 525 | 22–36 / 32–84 | Fluid, 390–1440 |
+| Eyebrow / Navigation / Button | 435 / 435 / 465 | 16 to 18 | Step at 768 |
+| Caption / Label / Micro | 395 / 435 / 465 | 13 to 14 / 14 to 16 / 12 to 13 | Step at 768 |
 
-Reserve Display for the current Hero phrase. Its uppercase lines use weight 700, width 125%, leading 0.92 and tracking -0.025em. Its size depends on the longest word and line. Recheck when editing the headline. Other sections use the shared heading scale. Heading L uses 108% Width and a weight of 570.
+Reserve Display for the current Hero phrase. Its uppercase lines use weight 570, width 125%, leading 0.92 and tracking -0.025em. Its size depends on the longest word and line. Recheck when editing the headline. Other sections use the shared heading scale. Heading L and Mission use 108% Width and a weight of 525. The second Hero phrase ends with a right arrow in parentheses, centered against the capital letters. The mark uses 38% of the heading color over the theme background.
+
+## Rules and markers
+
+Review /design-system#rules. Use --rule-subtle for the mobile menu (1px, 34%), --rule-regular for the mission, reason rows and phases (1px, 60%) and --rule-strong for the top of each practice (2px, solid). Keep section boundaries open. All rules follow the theme.
+
+Section labels combine a parenthesized index with a tracked uppercase title. The mission uses a raised, decorative brand asterisk in parentheses attached to “capital”. The four reasons use the same asterisk at cap height. Only the two named deal phases carry (A) and (B). Service lists use solid 0.5em square markers aligned to the first line. Keep existing motion unchanged until all sections are in place.
 
 ## Spacing
 
@@ -52,18 +63,18 @@ The guide previews 4 columns below 768px, 8 from 768px and 12 from 1024px with f
 
 ### Content tests in Compare
 
-Hero + About, Why Volum and Practices reuse the home page components and display all copy for those sections. The other options are partial experiments. Keep the copy and sequence intact when testing alternative layouts.
+Hero + About, Why Volum, Practices and How we work reuse the home page components and display all copy for those sections. The other options are partial experiments. Keep the copy and sequence intact when testing alternative layouts.
 
 | Block | Content and behavior to review |
 | --- | --- |
-| Hero + About | Preserve the fitted Hero. The About lead fills the reading column. The mission spans the page margins and uses an indented first line. Connecting phrases use 56% of the foreground color over the background on Ink and Light. On Red, the mission uses Ink with a 68% Ink mix for those phrases. |
+| Hero + About | Preserve the fitted Hero. The About lead fills the reading column and both supporting paragraphs use Body M. Mission has its own type scale, spans the content width and uses an indented first line. The raised asterisk scales independently. The mission uses the theme foreground. Connecting phrases use 56% of that color over the theme background. |
 | Why Volum | Four open rows pair each reason with its explanation. Small brand asterisks mark the labels and thin rules separate the rows. A row splits when its container has at least 37rem. |
 | Practices | Three entries use large numbers on the left rail and square markers in the service lists. On desktop the numbers stay in view until their entries scroll past. Mobile and reduced-motion use static numbers. M&A uses two named phases with separate rules. Transformation uses one list that flows into two columns at 37rem of available width. |
-| How we work | Keep three models together across three columns from 66rem (1056px). Stack them below this width to avoid a single trailing item. |
+| How we work | Three models align their labels, headings, descriptions and Best for lines in three columns from 66rem (1056px). Below that width they stack. Between 40rem and 66rem the label sits beside the text. All three models use the same strong rule, Heading M, and a subtle rule above Best for. |
 | Testimonials | Seven quotes range from 36 to 135 words. Compare the shortest in Quote at up to 44ch with the longest in Body L at up to 54ch. Keep natural heights and check the attributions. |
 | Membership | Five benefits and four terms can sit side by side when each has 20rem. Allow each item to wrap independently. |
 
-Until #network and #contact exist, Explore the Network is disabled and Discuss your project copies the contact email. Wire both actions to the matching sections when they are added.
+Explore the Network remains disabled until its section is ready. Discuss your project links to Contact.
 
 ### Remaining sections
 
@@ -73,10 +84,10 @@ Until #network and #contact exist, Explore the Network is disabled and Discuss y
 | Selected experience | Check the four cases with real context, role and result copy. Let company names wrap. |
 | Volum Network | Use the About reading width for the introduction. Check both audience descriptions together and stacked. |
 | Events | If retained, test the four entries as short text groups. The footer link option remains open. |
-| Tagline | Test Statement with natural line breaks. Keep the fitted Display exclusive to Hero. |
-| Contact | Test the five fields in one column first. Check labels, validation messages, keyboard focus and actions at narrow widths. |
-| Header and Footer | Check the future navigation and longest links against the available space in all themes. |
+| Tagline | The tagline runs in a full-width loop with a scroll-driven brand asterisk. Drag with a pointer or use the arrow keys and Space with keyboard focus. Reduced motion displays a single static phrase. Keep the fitted Display exclusive to Hero. |
+| Contact | Contact validates the fields before preparing an email draft in production. In Astro dev, the form posts to a local endpoint that checks the fields without sending or storing the enquiry. The submit button reads Sending… while the request is pending and Sent for 3.5 seconds after confirmation. All labels crossfade in the same fixed-width space. The arrow responds to hover separately from the submission state. Use /?contact-test=error#contact to preview a server error. Apply for Volum Network stays disabled until the application flow is ready. |
+| Header and Footer | Footer links to the published sections and the two policy pages. Partners and Events stay as plain labels until their sections are ready. |
 
 ## Motion and review
 
-Theme 400ms, arrow swap and switch rotation 500ms, email sweep 600ms, copied state 1600ms. Verify all themes, keyboard focus, clipboard, and wrapping at 320, 499, 500, 768 and 1440px. Check contrast before extending CTA colors to body text.
+Text links draw an underline from the left and retract it toward the right. Theme 400ms, arrow swap and switch rotation 500ms, email sweep 600ms, copied state 1600ms. Verify all themes, keyboard focus, clipboard, and wrapping at 320, 499, 500, 768 and 1440px. Check contrast before extending CTA colors to body text.

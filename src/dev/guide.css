@@ -195,3 +195,13 @@
   #preview-block { max-width: 10rem; }
   .type-controls [role="group"] span, .width-controls label { min-width: 64px; }
 }
+
+.rule-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--spacing-gutter);
+  margin-block-start: var(--spacing-content);
+}
+.rule-samples > div { padding-block-start: var(--spacing-small); }
+.rule-samples h3 { margin-block-end: var(--spacing-small); }
+.guide .specimen.type-number { white-space: pre-wrap; }

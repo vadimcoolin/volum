@@ -1,0 +1,182 @@
+---
+const base = import.meta.env.BASE_URL;
+const statement = 'We make 1+1 add up.';
+---
+<section id="tagline" aria-labelledby="tagline-title" tabindex="-1" data-tagline>
+  <h2 class="type-tagline tagline-title" id="tagline-title">{statement}</h2>
+  <div class="tagline-window" role="group" aria-label="Moving tagline" aria-describedby="tagline-instructions" tabindex="0" data-lenis-prevent-horizontal>
+    <p id="tagline-instructions" hidden>Press Space to pause or resume. Use the left and right arrows to move the tagline.</p>
+    <div class="tagline-track type-tagline" aria-hidden="true">
+      {[0, 1].map(() => (
+        <div class="tagline-group">
+          {[0, 1].map(() => (
+            <div class="tagline-item">
+              <span>{statement}</span>
+              <span class="tagline-star mask-icon" style={`--icon: url(${base}asterisk.svg)`}></span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    padding-block: calc(var(--spacing-section) / 3);
+    scroll-margin-block-start: var(--site-header-height, 0px);
+  }
+  .tagline-title {
+    margin-inline: var(--spacing-page);
+    text-wrap: balance;
+  }
+  .tagline-window {
+    display: none;
+    overflow: hidden;
+    overflow: clip;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .tagline-window[data-dragging] { cursor: grabbing; }
+  .tagline-window:focus-visible { outline: 1px solid; outline-offset: -2px; }
+  .tagline-track, .tagline-group, .tagline-item {
+    display: flex;
+    align-items: center;
+    inline-size: max-content;
+  }
+  .tagline-track {
+    padding-block: 0.08em;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .tagline-item { gap: 0.5em; padding-inline-end: 0.5em; }
+  .tagline-star {
+    flex: none;
+    inline-size: 0.64em;
+    aspect-ratio: 1;
+    color: color-mix(in srgb, var(--color-fg) 40%, var(--color-bg));
+    rotate: var(--tagline-rotation, 0deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    section[data-motion-ready] .tagline-title {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    section[data-motion-ready] .tagline-window { display: block; }
+  }
+</style>
+
+<script>
+  function setupTagline(section: HTMLElement, strip: HTMLElement, track: HTMLElement, group: HTMLElement) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const cycleDuration = 24000;
+    let inView = false;
+    let paused = false;
+    let drag: { pointerId: number; x: number; phase: number } | undefined;
+    let phase = 0;
+    let groupWidth = 0;
+    let previousY = window.scrollY;
+    let rotation = 0;
+    let frame = 0;
+    let previousTime = 0;
+
+    function draw() {
+      phase = ((phase % 1) + 1) % 1;
+      track.style.transform = `translate3d(${-phase * groupWidth}px, 0, 0)`;
+    }
+
+    function tick(now: number) {
+      frame = 0;
+      if (previousTime) phase += Math.min(now - previousTime, 64) / cycleDuration;
+      previousTime = now;
+      const currentY = window.scrollY;
+      if (currentY !== previousY) {
+        rotation = (rotation + (currentY - previousY) * 0.28) % 360;
+        section.style.setProperty('--tagline-rotation', `${rotation}deg`);
+      }
+      previousY = currentY;
+      draw();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      const run = inView && !reducedMotion.matches && !paused && !drag && groupWidth > 0;
+      if (run && !frame) {
+        previousTime = 0;
+        previousY = window.scrollY;
+        frame = requestAnimationFrame(tick);
+      } else if (!run && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    new ResizeObserver(() => {
+      groupWidth = group.getBoundingClientRect().width;
+      draw();
+      sync();
+    }).observe(group);
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }).observe(section);
+
+    strip.addEventListener('pointerdown', event => {
+      if (drag || !event.isPrimary || event.button !== 0 || !groupWidth) return;
+      if (event.pointerType === 'mouse') event.preventDefault();
+      drag = { pointerId: event.pointerId, x: event.clientX, phase };
+      strip.setPointerCapture(event.pointerId);
+      strip.setAttribute('data-dragging', '');
+      sync();
+    });
+
+    strip.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.pointerId || !groupWidth) return;
+      phase = drag.phase - (event.clientX - drag.x) / groupWidth;
+      draw();
+    });
+
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
+      strip.addEventListener(type, event => {
+        if (event.pointerId !== drag?.pointerId) return;
+        drag = undefined;
+        strip.removeAttribute('data-dragging');
+        sync();
+      });
+    }
+
+    strip.addEventListener('keydown', event => {
+      if (!groupWidth || drag) return;
+      if (event.key === ' ') {
+        event.preventDefault();
+        if (event.repeat) return;
+        paused = !paused;
+        sync();
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        paused = true;
+        phase += (event.key === 'ArrowLeft' ? -1 : 1) * strip.clientWidth / (3 * groupWidth);
+        draw();
+        sync();
+      }
+    });
+
+    reducedMotion.addEventListener('change', sync);
+    section.setAttribute('data-motion-ready', '');
+  }
+
+  const section = document.querySelector<HTMLElement>('[data-tagline]');
+  const strip = section?.querySelector<HTMLElement>('.tagline-window');
+  const track = strip?.querySelector<HTMLElement>('.tagline-track');
+  const group = track?.querySelector<HTMLElement>('.tagline-group');
+  if (section && strip && track && group && 'IntersectionObserver' in window && 'ResizeObserver' in window) {
+    setupTagline(section, strip, track, group);
+  }
+</script>

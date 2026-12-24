@@ -148,6 +148,41 @@ const columns = Array.from({ length: 12 });
           <div><h3 class="type-label">Secondary</h3><ContactLink href="https://t.me/+380674132020" secondary>Message on Telegram</ContactLink></div>
         </div>
       </section>
+      <section id="rules">
+        <div class="guide-title">
+          <h2 class="type-heading-l">Rules &amp; Dividers</h2>
+          <a href="#compare">Compare in context ↑</a>
+        </div>
+        <div class="rule-samples">
+          {[
+            ['Subtle', 'Mobile menu'],
+            ['Regular', 'Mission, reasons and deal phases'],
+            ['Strong', 'Practice entries'],
+          ].map(([name, usage]) => (
+            <div style={`border-top: var(--rule-${name.toLowerCase()})`}>
+              <h3 class="type-label type-editorial-label">{name}</h3>
+              <p class="type-body-m">{usage}</p>
+            </div>
+          ))}
+        </div>
+        <div class="rule-samples">
+          <div>
+            <h3 class="type-label type-editorial-label">Section label</h3>
+            <p class="type-label type-editorial-label section-label"><span class="type-index">(04)</span> Practices</p>
+          </div>
+          <div>
+            <h3 class="type-label type-editorial-label">Practice number</h3>
+            <p class="type-number">01</p>
+          </div>
+          <div>
+            <h3 class="type-label type-editorial-label">Square markers</h3>
+            <ul class="type-body-m editorial-list" role="list">
+              <li>Buy-side target search</li>
+              <li>Investment readiness</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="guide-end"><a href={base}>Volum home</a><a href="#typography">Back to top ↑</a></footer>
   </div>

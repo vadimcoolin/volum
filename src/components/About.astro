@@ -1,18 +1,20 @@
 ---
 import ContentSection from './ContentSection.astro';
 ---
-<ContentSection id="about" label="02 — About" title="About Volum">
+<ContentSection id="about" index="02" label="About" title="About Volum">
   <div class="about">
     <div class="copy">
       <p class="type-body-l">Volum Partners works with founders, owners and investors of European mid-market companies. We find the right deal partners and take key roles in M&A deals, integration and internal change. Across teams, countries and cultures, we stay until agreed results are delivered.</p>
       <p class="type-body-m">We work through a network of experienced partners and bring together the right team for each engagement.</p>
-      <p class="type-body-m secondary-copy">M&A advisory and investments, post-merger integration and business transformation for mid-market companies in Europe.</p>
+      <p class="type-body-m">M&A advisory and investments, post-merger integration and business transformation for mid-market companies in Europe.</p>
     </div>
   </div>
   <figure slot="feature" class="mission">
     <figcaption class="type-label type-editorial-label">Our mission</figcaption>
-    <blockquote>
-      <span class="mission-muted">We bring</span> businesses, people and capital{' '}<span class="mission-muted">together to turn</span> promised value into results.
+    <blockquote class="type-mission">
+      <span class="mission-muted">We bring</span> businesses, people and <span class="marked-word">capital<span class="mission-mark" aria-hidden="true">
+        <span class="mask-icon" style={`--icon: url(${import.meta.env.BASE_URL}asterisk.svg)`}></span>
+      </span></span>{' '}<span class="mission-muted">together to turn</span> promised value into results.
     </blockquote>
   </figure>
 </ContentSection>
@@ -24,24 +26,39 @@ import ContentSection from './ContentSection.astro';
   }
   .copy p { text-wrap: pretty; }
   .copy .type-body-m { max-inline-size: var(--reading-width); }
-  .secondary-copy { color: var(--color-editorial-secondary); }
   .mission {
     margin-block-start: var(--spacing-content);
     padding-block-start: var(--spacing-small);
-    border-block-start: 1px solid var(--color-editorial-rule);
+    border-block-start: var(--rule-regular);
   }
   blockquote {
-    font-size: clamp(1.75rem, 1rem + 3.05vw, 3.75rem);
+    text-indent: max(2rem, 6.67vw);
+    text-wrap: balance;
+  }
+  @media (width < 36rem) {
+    blockquote { text-wrap: pretty; }
+  }
+  .marked-word { white-space: nowrap; }
+  .mission-mark {
+    display: inline-flex;
+    text-indent: 0;
+    align-items: center;
+    gap: 0.06em;
+    margin-inline-start: 0.2em;
+    vertical-align: top;
+    margin-block-start: 0.28em;
+    font-size: calc(var(--mission-mark-size));
     font-weight: 350;
-    font-stretch: 108%;
-    letter-spacing: -0.03em;
-    line-height: 1.07;
-    text-indent: clamp(1.5rem, 13vw, 11rem);
-    text-wrap: pretty;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--color-fg);
+  }
+  .mission-mark::before { content: "("; }
+  .mission-mark::after { content: ")"; }
+  .mission-mark .mask-icon {
+    inline-size: 0.85em;
+    block-size: 0.85em;
+    color: var(--color-action);
   }
   .mission-muted { color: color-mix(in srgb, currentColor 56%, var(--color-bg)); }
-  :global(html[data-theme="2"]) blockquote { color: var(--color-action); }
-  :global(html[data-theme="2"]) .mission-muted {
-    color: color-mix(in srgb, var(--color-action) 68%, var(--color-bg));
-  }
 </style>

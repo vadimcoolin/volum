@@ -1,0 +1,34 @@
+---
+import PolicyPage from '../components/PolicyPage.astro';
+import { contactEmail } from '../lib/contact';
+const base = import.meta.env.BASE_URL;
+const emailLink = `mailto:${contactEmail}`;
+---
+<PolicyPage title="Privacy policy" description="How Volum Partners handles information when you visit this website or get in touch.">
+  <section>
+    <h2 class="type-heading-s">Who we are</h2>
+    <p>Volum Partners operates this website and is responsible for handling enquiries sent to us. You can contact us at <a href={emailLink}>{contactEmail}</a> about this policy or your personal data.</p>
+  </section>
+  <section>
+    <h2 class="type-heading-s">Information you share</h2>
+    <p>If you contact us, we receive the information you choose to share, such as your name, email address, company, topic and the contents of your message. We use it to respond, discuss your request and follow up where relevant.</p>
+    <p>The contact form prepares a draft in your browser and opens your email app. We receive the message when you send it. You can also email us directly. Please keep sensitive or confidential transaction details out of your initial message.</p>
+    <p>Where applicable, we process enquiries to take steps you request before entering a contract or on the basis of our legitimate interest in responding to business enquiries. We may also process information where we have a legal obligation to do so.</p>
+  </section>
+  <section>
+    <h2 class="type-heading-s">Website and service providers</h2>
+    <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> hosts the website. GitHub logs visitors’ IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> for details.</p>
+    <p>We load our typeface through Google Fonts. Your browser connects to Google to request the font, which shares connection information such as your IP address. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</p>
+    <p>We use email services to receive and respond to messages. Providers may handle information outside your country. If you follow a Telegram or WhatsApp link, the service you choose handles that interaction under its own privacy terms.</p>
+    <p>For details about the color preference stored by your browser, see <a href={`${base}cookies/`}>Cookies</a>.</p>
+  </section>
+  <section>
+    <h2 class="type-heading-s">How long we keep information</h2>
+    <p>We keep correspondence for as long as needed to respond and follow up. Where an enquiry leads to an engagement, we may keep relevant records for the engagement, applicable legal obligations or the resolution of disputes.</p>
+  </section>
+  <section>
+    <h2 class="type-heading-s">Your rights</h2>
+    <p>Depending on the law that applies, you may have the right to access, correct or delete your personal data, restrict or object to its use, or request a copy in a portable format. You may also complain to your data protection authority.</p>
+    <p>To make a privacy request, email <a href={emailLink}>{contactEmail}</a>.</p>
+  </section>
+</PolicyPage>
