@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import eventPhotos from '../assets/events.png';
+import ContentSection from './ContentSection.astro';
+import ContactLink from './ContactLink.astro';
+
+const events = [
+  { title: 'VOLUM UP', position: '0% 0%', text: 'Conferences and closed events on deals, growth and change.' },
+  { title: 'M&A TALKS', position: '100% 0%', text: 'Conversations with dealmakers, investors and advisers on how deals are prepared, closed and integrated.' },
+  { title: 'ROUND TABLES', position: '0% 100%', text: 'Small closed discussions where founders, owners and investors work through one topic together.' },
+  { title: 'FUCKUPS STORIES', position: '100% 100%', text: 'Small quarterly gatherings where leaders share what went wrong and what they learned.' },
+];
+---
+<ContentSection id="events" index="10" label="Events" title="Events" intro="Open conversations for founders, owners and investors.">
+  <div slot="feature">
+    <div class="programme">
+      {events.map(({ title, position, text }) => (
+        <article>
+          <div class="poster">
+            <h3 class="type-heading-xl">{title.replace(' ', '\n')}</h3>
+            <div class="scene">
+              <Image src={eventPhotos} alt="" style={{ transformOrigin: position }} />
+            </div>
+          </div>
+          <p class="type-body-m">{text}</p>
+        </article>
+      ))}
+    </div>
+    <div class="action">
+      <ContactLink secondary disabled>See upcoming events</ContactLink>
+    </div>
+  </div>
+</ContentSection>
+
+<style>
+  .programme {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-content) var(--spacing-gutter);
+  }
+  article { min-inline-size: 0; container-type: inline-size; }
+  .poster {
+    --paper: #e1e1d5;
+    background: var(--paper);
+    color: #0f0f0e;
+  }
+  article:first-child .poster, article:last-child .poster { --paper: #f92524; }
+  h3 {
+    height: 42cqi;
+    padding: 4cqi;
+    font-size: clamp(1rem, 8cqi, 2rem);
+    line-height: 0.96;
+    font-weight: 600;
+    font-stretch: 105%;
+    overflow-wrap: normal;
+    white-space: pre-line;
+  }
+  .scene { overflow: hidden; aspect-ratio: 1; mix-blend-mode: multiply; }
+  .scene img { width: 100%; height: 100%; transform: scale(2.01); }
+  p { margin-block-start: var(--spacing-small); text-wrap: pretty; }
+  .action { display: flex; justify-content: center; margin-block-start: var(--spacing-content); }
+  @media (width >= 56rem) {
+    .programme { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

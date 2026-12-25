@@ -1,0 +1,95 @@
+---
+import ContactLink from './ContactLink.astro';
+import { contactEmail } from '../lib/contact';
+---
+<div id="associate">
+  <ContactLink href={'mailto:' + contactEmail + '?subject=Associate%20Partner'}>Become an Associate Partner</ContactLink>
+  <p class="type-body-m">For senior advisers and operators who want to take real roles in deals and change.</p>
+</div>
+<dialog id="associate-form" aria-labelledby="associate-title" data-lenis-prevent>
+  <div class="dialog-heading">
+    <h3 class="type-heading-s" id="associate-title">Become an Associate Partner</h3>
+    <button type="button" class="type-body-s text-link">Close</button>
+  </div>
+  <form data-email={contactEmail} class="type-body-m">
+    <label>Name<input name="Name" autocomplete="name" required maxlength="120" /></label>
+    <label>Email<input name="Email" type="email" autocomplete="email" required maxlength="254" /></label>
+    <label>Country<input name="Country" autocomplete="country-name" required maxlength="100" /></label>
+    <label>Area of expertise<input name="Expertise" required maxlength="160" /></label>
+    <label class="wide">CV or profile link<input name="Profile" type="url" placeholder="https://…" required maxlength="500" /></label>
+    <label class="wide">Short message<textarea name="Message" rows="3" required maxlength="800"></textarea></label>
+    <p class="wide type-body-s">Review and send your application in your email app.</p>
+    <button class="wide type-button" type="submit">Open email draft</button>
+  </form>
+</dialog>
+
+<style>
+  #associate {
+    display: grid;
+    align-items: center;
+    justify-items: start;
+    gap: var(--spacing-small) var(--spacing-content);
+    margin-block-start: var(--spacing-content);
+    border-block-start: var(--rule-regular);
+    padding-block-start: var(--spacing-small);
+    scroll-margin-block-start: var(--site-header-height, 0px);
+  }
+  #associate p { max-inline-size: var(--reading-width); text-wrap: pretty; }
+  #associate :global(.cta) {
+    max-inline-size: 100%;
+    white-space: normal;
+    justify-content: center;
+    text-align: center;
+    min-block-size: 3.5rem;
+    block-size: auto;
+    padding-block: 0.55em;
+  }
+  @media (width >= 64rem) {
+    #associate { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  }
+  dialog {
+    margin: auto;
+    color: var(--color-fg);
+    background: var(--color-bg);
+    border: var(--rule-regular);
+    padding: var(--spacing-gutter);
+    width: min(40rem, 94vw);
+    max-height: 90dvh;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 65%); }
+  .dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  form { display: grid; gap: var(--spacing-small); margin-block-start: var(--spacing-gutter); }
+  label { display: grid; gap: 0.25em; min-width: 0; }
+  input, textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.55em;
+    border: var(--rule-regular);
+    border-radius: 0;
+    resize: vertical;
+  }
+  .wide { grid-column: 1 / -1; }
+  button { min-height: 44px; cursor: pointer; }
+  button[type="submit"] { background: var(--color-fg); color: var(--color-bg); border-radius: 2em; }
+  @media (width >= 36rem) {
+    form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>('#associate a')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#associate-form')!;
+  const form = dialog.querySelector('form')!;
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    dialog.showModal();
+  });
+  dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = Array.from(new FormData(form), ([name, value]) => name + ': ' + value);
+    location.href = 'mailto:' + form.dataset.email + '?subject=Associate%20Partner&body=' + encodeURIComponent(fields.join('\r\n'));
+  });
+</script>

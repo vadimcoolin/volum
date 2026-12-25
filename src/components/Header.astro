@@ -7,6 +7,8 @@ const links = [
   { href: '#about', label: 'About' },
   { href: '#why', label: 'Why Volum' },
   { href: '#practices', label: 'Practices' },
+  { href: '#partners', label: 'Partners' },
+  { href: '#network', label: 'Volum Network' },
 ];
 ---
 <header class="site-header">
@@ -68,6 +70,12 @@ const links = [
   @media (width >= 48rem) {
     .site-header { grid-template-columns: auto minmax(0, 1fr) auto; }
     .theme-control { min-block-size: 40px; }
+  }
+  @media (48rem <= width < 58rem) {
+    .section-links { gap: 0.75rem; font-size: 1rem; }
+    .site-header, .site-navigation { gap: 0.75rem; }
+    .site-header .logo { height: 1.5rem; }
+    .site-navigation :global(.cta) { font-size: 1rem; }
   }
   @media (width < 48rem) {
     .theme-control { grid-column: 3; grid-row: 1; }

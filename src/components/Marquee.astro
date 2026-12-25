@@ -1,0 +1,156 @@
+---
+interface Props { id: string; label: string; duration?: number }
+const { id, label, duration = 24000 } = Astro.props;
+---
+<div data-marquee data-duration={duration}>
+  <div class="marquee-fallback"><slot name="fallback"><slot /></slot></div>
+  <div class="marquee-window" role="group" aria-label={label} aria-describedby={id + '-instructions'} tabindex="0" data-lenis-prevent-horizontal>
+    <p id={id + '-instructions'} hidden>Press Space to pause or resume. Use the left and right arrows to move the strip.</p>
+    <div class="marquee-track" aria-hidden="true">
+      <div class="marquee-group"><slot /></div>
+      <div class="marquee-group"><slot /></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  [data-marquee] { position: relative; min-inline-size: 0; }
+  .marquee-window {
+    display: none;
+    overflow: hidden;
+    overflow: clip;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .marquee-window[data-dragging] { cursor: grabbing; }
+  .marquee-window:focus-visible { outline: 1px solid; outline-offset: -2px; }
+  .marquee-track, .marquee-group {
+    display: flex;
+    align-items: center;
+    inline-size: max-content;
+  }
+  .marquee-track { white-space: nowrap; will-change: transform; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-motion-ready] .marquee-fallback {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    [data-motion-ready] .marquee-window { display: block; }
+  }
+</style>
+
+<script>
+  function setupMarquee(section: HTMLElement, strip: HTMLElement, track: HTMLElement, group: HTMLElement) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const cycleDuration = Number(section.dataset.duration);
+    const hasStar = Boolean(section.querySelector('.tagline-star'));
+    let inView = false;
+    let paused = false;
+    let drag: { pointerId: number; x: number; phase: number } | undefined;
+    let phase = 0;
+    let groupWidth = 0;
+    let previousY = window.scrollY;
+    let rotation = 0;
+    let frame = 0;
+    let previousTime = 0;
+
+    function draw() {
+      phase = ((phase % 1) + 1) % 1;
+      track.style.transform = `translate3d(${-phase * groupWidth}px, 0, 0)`;
+    }
+
+    function tick(now: number) {
+      frame = 0;
+      if (previousTime) phase += Math.min(now - previousTime, 64) / cycleDuration;
+      previousTime = now;
+      const currentY = window.scrollY;
+      if (hasStar && currentY !== previousY) {
+        rotation = (rotation + (currentY - previousY) * 0.28) % 360;
+        section.style.setProperty('--tagline-rotation', `${rotation}deg`);
+      }
+      previousY = currentY;
+      draw();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      const run = inView && !reducedMotion.matches && !paused && !drag && groupWidth > 0;
+      if (run && !frame) {
+        previousTime = 0;
+        previousY = window.scrollY;
+        frame = requestAnimationFrame(tick);
+      } else if (!run && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    new ResizeObserver(() => {
+      groupWidth = group.getBoundingClientRect().width;
+      draw();
+      sync();
+    }).observe(group);
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }).observe(section);
+
+    strip.addEventListener('pointerdown', event => {
+      if (drag || !event.isPrimary || event.button !== 0 || !groupWidth) return;
+      if (event.pointerType === 'mouse') event.preventDefault();
+      drag = { pointerId: event.pointerId, x: event.clientX, phase };
+      strip.setPointerCapture(event.pointerId);
+      strip.setAttribute('data-dragging', '');
+      sync();
+    });
+
+    strip.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.pointerId || !groupWidth) return;
+      phase = drag.phase - (event.clientX - drag.x) / groupWidth;
+      draw();
+    });
+
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
+      strip.addEventListener(type, event => {
+        if (event.pointerId !== drag?.pointerId) return;
+        drag = undefined;
+        strip.removeAttribute('data-dragging');
+        sync();
+      });
+    }
+
+    strip.addEventListener('keydown', event => {
+      if (!groupWidth || drag) return;
+      if (event.key === ' ') {
+        event.preventDefault();
+        if (event.repeat) return;
+        paused = !paused;
+        sync();
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        paused = true;
+        phase += (event.key === 'ArrowLeft' ? -1 : 1) * strip.clientWidth / (3 * groupWidth);
+        draw();
+        sync();
+      }
+    });
+
+    reducedMotion.addEventListener('change', sync);
+    section.setAttribute('data-motion-ready', '');
+  }
+
+  if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
+    document.querySelectorAll<HTMLElement>('[data-marquee]').forEach(section => {
+      const strip = section.querySelector<HTMLElement>('.marquee-window')!;
+      const track = section.querySelector<HTMLElement>('.marquee-track')!;
+      const group = section.querySelector<HTMLElement>('.marquee-group')!;
+      setupMarquee(section, strip, track, group);
+    });
+  }
+</script>

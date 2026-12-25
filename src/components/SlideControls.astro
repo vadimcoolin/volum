@@ -1,0 +1,28 @@
+---
+interface Props { target: string; label: string }
+const { target, label } = Astro.props;
+---
+<div class="controls" hidden>
+  {['Previous', 'Next'].map(direction => (
+    <button type="button" aria-label={direction + ' ' + label} aria-controls={target}>
+      <span class="mask-icon" style={`--icon: url(${import.meta.env.BASE_URL}arrow.svg)`} aria-hidden="true"></span>
+    </button>
+  ))}
+</div>
+
+<style>
+  .controls:not([hidden]) { display: flex; gap: 0.5rem; }
+  button {
+    display: grid;
+    place-items: center;
+    inline-size: clamp(2.75rem, 4vw, 3.5rem);
+    aspect-ratio: 1;
+    border: var(--rule-regular);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button:enabled:is(:hover, :focus-visible) { background: var(--color-fg); color: var(--color-bg); }
+  span { inline-size: 1.25rem; aspect-ratio: 1; }
+  button:first-child span { rotate: 180deg; }
+</style>

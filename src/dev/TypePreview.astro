@@ -5,6 +5,7 @@ import About from '../components/About.astro';
 import WhyVolum from '../components/WhyVolum.astro';
 import Practices from '../components/Practices.astro';
 import HowWeWork from '../components/HowWeWork.astro';
+import NetworkMembership from '../components/NetworkMembership.astro';
 import { groups } from './specimens';
 import { longQuote, membership } from './preview-content.json';
 import './type-options.css';
@@ -33,6 +34,8 @@ const editorial = groups.find(group => group.name === 'Editorial')!.samples;
         <figcaption class="type-caption">{longQuote.name}, {longQuote.role}</figcaption>
       </figure>
     </section>
+
+    <div data-example="member-benefits" hidden><NetworkMembership /></div>
 
     <section data-example="membership" hidden>
       <h2 class="type-heading-l">Volum Network</h2>

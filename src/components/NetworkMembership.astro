@@ -1,0 +1,113 @@
+---
+import ContactLink from './ContactLink.astro';
+
+const benefits = [
+  'Introductions to relevant founders, investors and dealmakers, made personally by Volum partners',
+  'Closed round tables and M&A Talks on growth, investment and exit',
+  'Practical advice from people who have raised capital, sold or bought companies',
+  'An early view of partnership and investment opportunities inside the network',
+  'Priority access to Volum events',
+];
+
+---
+
+<section id="network-membership" aria-labelledby="member-benefits-title">
+  <div class="benefits">
+    <h2 id="member-benefits-title" class="type-heading-l">What members get</h2>
+    <ul class="type-body-l" role="list">
+      {benefits.map(item => <li>{item}</li>)}
+    </ul>
+  </div>
+
+  <div class="terms">
+    <h3 class="type-heading-m">Membership</h3>
+    <p class="type-body-m">Membership is by application and approval</p>
+    <div class="pricing type-body-m">
+      <p>Free for approved members until <strong>31 December 2027</strong></p>
+      <p>From 2028, paid membership from <strong>€500 per person per year</strong></p>
+    </div>
+    <p class="renewal type-body-m">Terms are shared in advance, with no automatic paid renewal</p>
+    <ContactLink secondary disabled>Apply for membership</ContactLink>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--spacing-content);
+    margin-inline: var(--spacing-page);
+    padding-block: calc(var(--spacing-section) / 2);
+    scroll-margin-block-start: var(--site-header-height, 0px);
+  }
+
+  .benefits, .terms {
+    min-inline-size: 0;
+    display: grid;
+    align-content: start;
+    gap: var(--spacing-small);
+  }
+
+  h2, h3 { text-wrap: balance; }
+
+  .benefits ul {
+    border-block: var(--rule-strong);
+  }
+
+  li {
+    padding-block: var(--spacing-small);
+    text-wrap: pretty;
+  }
+
+  .benefits li + li { border-block-start: var(--rule-subtle); }
+
+  .benefits li {
+    display: grid;
+    grid-template-columns: 1em minmax(0, var(--reading-width));
+    column-gap: var(--spacing-small);
+  }
+
+  .benefits li::before {
+    content: "";
+    inline-size: 0.55em;
+    block-size: 0.55em;
+    margin-block-start: calc((1lh - 0.55em) / 2);
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 1px,
+      linear-gradient(currentColor, currentColor) center / 1px 100%;
+    background-repeat: no-repeat;
+  }
+
+  .terms {
+    padding: calc(var(--spacing-small) * 1.5) var(--spacing-small);
+    gap: var(--spacing-small);
+    background: color-mix(in srgb, var(--color-bg) 91%, var(--color-fg));
+  }
+
+  :global(html[data-theme="2"]) .terms {
+    background: color-mix(in srgb, var(--color-bg) 62%, var(--color-action));
+  }
+
+  .terms p { max-inline-size: var(--reading-width); text-wrap: pretty; }
+
+  .pricing {
+    display: grid;
+    gap: calc(var(--spacing-small) / 2);
+    margin-block-start: calc(var(--spacing-small) / 2);
+  }
+
+  .pricing strong { font-weight: 625; }
+  .renewal { color: var(--color-editorial-secondary); }
+
+  .terms :global(.cta) {
+    justify-content: center;
+    margin-block-start: calc(var(--spacing-small) / 2);
+    padding-inline: 1.85em;
+    white-space: normal;
+    text-align: center;
+  }
+
+  @media (width >= 54rem) {
+    section { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .terms { align-self: end; }
+  }
+</style>

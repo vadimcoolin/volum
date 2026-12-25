@@ -1,0 +1,107 @@
+---
+import ContentSection from './ContentSection.astro';
+import SlideControls from './SlideControls.astro';
+import AssociateForm from './AssociateForm.astro';
+import { Image } from 'astro:assets';
+
+const portraits = import.meta.env.DEV ? (await import('../dev/sample-portraits.png')).default : null;
+const profiles = [
+  { name: 'Marta Lewicka', role: 'Managing Partner', country: 'Poland', topics: ['M&A', 'Capital raising'], position: '0% 0%' },
+  { name: 'Henrik Falk', role: 'Partner', country: 'Germany', topics: ['Integration', 'Operations'], position: '100% 0%' },
+  { name: 'Matteo Ricci', role: 'Associate Partner', country: 'Italy', topics: ['Private equity', 'Strategy'], position: '0% 100%' },
+  { name: 'Eva van Dalen', role: 'Senior Adviser', country: 'Netherlands', topics: ['Transformation', 'Governance'], position: '100% 100%' },
+];
+---
+<ContentSection
+  id="partners" index="06" label="Partners" title="Our partners"
+  intro="Experienced partners in deals, integration and business change. We bring together the right people for each engagement."
+>
+  <div slot="feature">
+    <div class="gallery-tools">
+      <SlideControls target="partner-list" label="partners" />
+    </div>
+    <div id="partner-list" data-lenis-prevent-horizontal>
+      {profiles.map(({ name, role, country, topics, position }) => (
+        <article>
+          <div class="portrait">
+            {portraits && <Image src={portraits} alt="" style={{ transformOrigin: position }} />}
+          </div>
+          <h3 class="type-heading-s">{portraits ? name : '[Partner name]'}</h3>
+          <p class="type-body-m">{portraits ? role + ' · ' + country : '[Role] · [Country]'}</p>
+          <ul class="type-caption" role="list">
+            {topics.map(topic => <li>{portraits ? topic : 'Expertise tag'}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <AssociateForm />
+  </div>
+</ContentSection>
+
+<style>
+  .gallery-tools {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    color: var(--color-editorial-secondary);
+  }
+  .gallery-tools :global(.controls:not([hidden])) { margin-block-end: var(--spacing-small); }
+  #partner-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: var(--spacing-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  article { scroll-snap-align: start; }
+  .portrait {
+    aspect-ratio: 4 / 5;
+    background: var(--color-editorial-rule);
+    overflow: hidden;
+    margin-block-end: var(--spacing-small);
+  }
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(2.01);
+  }
+  article p { margin-block-start: 0.3em; color: var(--color-editorial-secondary); }
+  ul { display: flex; flex-wrap: wrap; gap: 0.5em; margin-block-start: var(--spacing-small); }
+  li { padding: 0.25em 0.8em; border-radius: 2em; border: var(--rule-subtle); }
+  @media (width >= 36rem) {
+    #partner-list { grid-auto-columns: calc((100% - var(--spacing-gutter)) / 2); }
+  }
+  @media (width >= 52rem) {
+    #partner-list { grid-auto-columns: calc((100% - 2 * var(--spacing-gutter)) / 3); }
+  }
+  @media (width >= 64rem) {
+    #partner-list { grid-auto-columns: calc((100% - 3 * var(--spacing-gutter)) / 4); }
+  }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>('#partner-list')!;
+  const controls = document.querySelector<HTMLElement>('#partners .controls')!;
+  const [previous, next] = controls.querySelectorAll('button');
+  function update() {
+    const max = list.scrollWidth - list.clientWidth;
+    controls.hidden = max <= 1;
+    previous.disabled = list.scrollLeft < 1;
+    next.disabled = list.scrollLeft >= max - 1;
+  }
+  function step(direction: number) {
+    const stride = list.children[1].getBoundingClientRect().left - list.children[0].getBoundingClientRect().left;
+    list.scrollBy({
+      left: stride * direction,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }
+  previous.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  list.addEventListener('scroll', update);
+  new ResizeObserver(update).observe(list);
+  update();
+</script>
