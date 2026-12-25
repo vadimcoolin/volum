@@ -1,0 +1,37 @@
+name: Build Volum preview
+
+on:
+  push:
+    branches: [work/next]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    concurrency:
+      group: preview-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'work/next' }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_BASE: ${{ format('{0}dev/', vars.SITE_BASE || '/volum/') }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://vadimcoolin.github.io' }}
+          VOLUM_PREVIEW: 'true'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: volum-preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 2
