@@ -4,7 +4,8 @@ import SlideControls from './SlideControls.astro';
 import AssociateForm from './AssociateForm.astro';
 import { Image } from 'astro:assets';
 
-const portraits = import.meta.env.DEV ? (await import('../dev/sample-portraits.png')).default : null;
+const preview = import.meta.env.DEV || import.meta.env.VOLUM_PREVIEW === 'true';
+const portraits = preview ? (await import('../dev/sample-portraits.png')).default : null;
 const profiles = [
   { name: 'Marta Lewicka', role: 'Managing Partner', country: 'Poland', topics: ['M&A', 'Capital raising'], position: '0% 0%' },
   { name: 'Henrik Falk', role: 'Partner', country: 'Germany', topics: ['Integration', 'Operations'], position: '100% 0%' },

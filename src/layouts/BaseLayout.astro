@@ -25,7 +25,7 @@ const ogImage = new URL(`${base}opengraph.png`, Astro.site ?? Astro.url.origin);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!indexable && <meta name="robots" content="noindex" />}
+    {(!indexable || import.meta.env.VOLUM_PREVIEW === 'true') && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Open Graph (absolute URLs — required by LinkedIn/Facebook/WhatsApp) -->

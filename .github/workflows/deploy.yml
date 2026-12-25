@@ -2,22 +2,41 @@ name: Deploy to GitHub Pages
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [Build Volum preview]
+    branches: [work/next]
+    types: [completed]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  # Manual releases also include the latest development preview.
+  preview:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/preview.yml
+
   build:
+    needs: preview
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (needs.preview.result == 'success' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
-      - name: Checkout
+      - name: Checkout published site
         uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -34,12 +53,30 @@ jobs:
           SITE_BASE: ${{ vars.SITE_BASE || '/volum/' }}
           SITE_URL: ${{ vars.SITE_URL || 'https://vadimcoolin.github.io' }}
 
+      - name: Add preview under dev/
+        uses: actions/download-artifact@v8
+        with:
+          name: volum-preview
+          path: dist/dev
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id || github.run_id }}
+
+      - name: Check both entry points
+        run: |
+          test -s dist/index.html
+          test -s dist/dev/index.html
+          grep -q 'name="robots" content="noindex"' dist/dev/index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
+    if: "!cancelled() && needs.build.result == 'success'"
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
