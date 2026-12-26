@@ -1,11 +1,11 @@
-/* Display is fitted to the longest line and word of the current Hero. */
+/* Use the holding page fit, with room for the word and inline mark on narrow screens. */
 .type-display {
   --display-width: calc(100vw - var(--spacing-page) * 2 - 18px);
-  font-size: max(
-    clamp(1.5rem, var(--display-width) / 8.85, 2.75rem),
-    var(--display-width) / 12.45
+  font-size: min(
+    max(clamp(1.8rem, (100vw - 40px) / 8.8, 2.75rem), var(--display-width) / 12.45),
+    100cqi / 8.95
   );
-  font-weight: 570;
+  font-weight: 700;
   font-stretch: 125%;
   letter-spacing: -0.025em;
   line-height: 0.92;

@@ -8,12 +8,18 @@
    Palette is EXACTLY 3 colors total: red / black / light (#e1e1d5).
    The "white" role (borders, lines) = our light — no pure #ffffff.
    --------------------------------------------------------------- */
+:root {
+  --color-ink: #0f0f0e;
+  --color-light: #e1e1d5;
+  --color-red: #f92524;
+}
+
 @theme {
   /* Default / scheme 1 — black */
-  --color-bg: #0f0f0e;        /* background — black */
-  --color-fg: #e1e1d5;        /* all objects & text (light) */
-  --color-action: #f92524;     /* black role (primary button) — red accent */
-  --color-line: #e1e1d5;     /* white role (borders, lines) = our light */
+  --color-bg: var(--color-ink);        /* background — black */
+  --color-fg: var(--color-light);        /* all objects & text (light) */
+  --color-action: var(--color-red);     /* black role (primary button) — red accent */
+  --color-line: var(--color-light);     /* white role (borders, lines) = our light */
 
   /* Font — Pliant (Google Fonts, weights 100–900) */
   --font-sans: "Pliant", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
@@ -22,32 +28,32 @@
 
 /* Scheme 1 = default (black) — persisted state only, no visual change */
 html[data-theme="1"] {
-  --color-bg: #0f0f0e;
-  --color-fg: #e1e1d5;
-  --color-action: #f92524;
-  --color-line: #e1e1d5;
+  --color-bg: var(--color-ink);
+  --color-fg: var(--color-light);
+  --color-action: var(--color-red);
+  --color-line: var(--color-light);
 }
 
 /* Scheme 2: red */
 html[data-theme="2"] {
-  --color-bg: #f92524;
-  --color-fg: #e1e1d5;
-  --color-action: #0f0f0e;
-  --color-line: #e1e1d5;
+  --color-bg: var(--color-red);
+  --color-fg: var(--color-light);
+  --color-action: var(--color-ink);
+  --color-line: var(--color-light);
   --color-editorial-secondary: var(--color-fg);
 }
 
 /* Scheme 3: our light (white) */
 html[data-theme="3"] {
-  --color-bg: #e1e1d5;
-  --color-fg: #0f0f0e;
-  --color-action: #f92524;
-  --color-line: #0f0f0e;
+  --color-bg: var(--color-light);
+  --color-fg: var(--color-ink);
+  --color-action: var(--color-red);
+  --color-line: var(--color-ink);
 }
 
 /* Editorial hierarchy follows the active palette. */
 :root {
-  --color-editorial-secondary: color-mix(in srgb, var(--color-fg) 78%, var(--color-bg));
+  --color-editorial-secondary: color-mix(in srgb, var(--color-fg) 78%, transparent);
   --color-editorial-rule: color-mix(in srgb, var(--color-fg) 34%, transparent);
   --rule-subtle: 1px solid var(--color-editorial-rule);
   --rule-regular: 1px solid color-mix(in srgb, var(--color-fg) 60%, transparent);
@@ -103,7 +109,8 @@ a:is(:hover, :focus-visible) > .link-sweep {
   --ramp-sm: clamp(0px, (100vw - 390px) / 378, 1px);
   --ramp-md: clamp(0px, (100vw - 768px) / 672, 1px);
   --ramp-lg: clamp(0px, (100vw - 1440px) / 480, 1px);
-  --spacing-page: clamp(12px, 100vw / 48, 40px); /* 30px at 1440px */
+  --spacing-page: 24px;
+  --spacing-header-controls: 8px;
   --spacing-gutter: calc(12px + 4 * var(--ramp-sm) + 8 * var(--ramp-md) + 8 * var(--ramp-lg));
   --spacing-section: calc(80px + 32 * var(--ramp-sm) + 48 * var(--ramp-md) + 48 * var(--ramp-lg));
   --spacing-content: calc(32px + 8 * var(--ramp-sm) + 24 * var(--ramp-md) + 16 * var(--ramp-lg));
@@ -111,6 +118,21 @@ a:is(:hover, :focus-visible) > .link-sweep {
   --hero-gap: min(var(--spacing-content), 40px);
   --hero-inset: min(var(--spacing-section) / 2, 64px);
   --reading-width: 54ch;
+  --button-height: 48px;
+  --button-height-small: 24px;
+  --header-controls-height: 36px;
+}
+
+@media (width >= 500px) {
+  :root { --spacing-header-controls: 16px; }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --button-height: 56px;
+    --button-height-small: 26px;
+    --header-controls-height: 40px;
+  }
 }
 
 /* ---------------------------------------------------------------
@@ -145,17 +167,6 @@ footer * {
   background-color: color-mix(in srgb, var(--color-line) 10%, transparent);
 }
 
-/* Footer "copy" button — same outline hover as the secondary CTA */
-.email-copy {
-  cursor: pointer;
-  transition: background-color 0.3s ease, color 0.4s ease,
-    border-color 0.4s ease;
-}
-
-.email-copy:hover {
-  background-color: color-mix(in srgb, var(--color-line) 10%, transparent);
-}
-
 /* Theme switcher icon */
 .theme-switch {
   display: inline-flex;
@@ -185,7 +196,7 @@ footer * {
 /* Logo exception: red on black (default/1) and light (3) backgrounds;
    light (fg) logo on red (2) background */
 html:not([data-theme="2"]) .logo {
-  color: #f92524;
+  color: var(--color-action);
 }
 
 html[data-theme="2"] .logo {
@@ -198,9 +209,12 @@ html[data-theme="2"] .logo {
    --------------------------------------------------------------- */
 .cta {
   position: relative;
+  block-size: var(--button-height);
   overflow: hidden;
   white-space: nowrap;
 }
+
+.cta-compact { block-size: var(--header-controls-height); }
 
 .cta-label {
   translate: -0.5em 0;

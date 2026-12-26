@@ -21,7 +21,6 @@
 
 /* The previous spacing is available inside the local preview only. */
 :root[data-spacing="fixed"] {
-  --spacing-page: 24px;
   --spacing-gutter: 16px;
   --spacing-section: 80px;
   --spacing-content: 40px;

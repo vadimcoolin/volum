@@ -1,4 +1,5 @@
 ---
+import EmailCopy from './EmailCopy.astro';
 import { contactEmail } from '../lib/contact';
 const base = import.meta.env.BASE_URL;
 const practices = [
@@ -31,14 +32,12 @@ const practices = [
       <h2 class="type-label type-editorial-label">Contact</h2>
       <p class="type-body-m">Irina Rudenko, Founder &amp; CEO</p>
       <ul class="type-body-m">
-        <li><a class="link-sweep" href="https://t.me/+380674132020">Telegram +38 067 413 2020</a></li>
-        <li><a class="link-sweep" href="https://wa.me/48537188239">WhatsApp +48 537 188 239</a></li>
+        <li><a class="link-sweep" href="https://t.me/+380674132020">Telegram</a></li>
+        <li><a class="link-sweep" href="https://wa.me/48537188239">WhatsApp</a></li>
         <li><a class="link-sweep" href={`${base}404.html`}>404</a></li>
         <li class="footer-email">
           <a href={`mailto:${contactEmail}`} class="email-link">{contactEmail}<span class="email-link-line" aria-hidden="true"></span></a>
-          <button type="button" class="email-copy type-micro" aria-label="Copy email address" data-copy-email>
-            <span data-copy-label aria-live="polite">copy</span>
-          </button>
+          <EmailCopy />
         </li>
       </ul>
     </div>
@@ -76,13 +75,6 @@ const practices = [
     gap: 0.5rem var(--spacing-gutter);
   }
   .footer-email { column-gap: 0.65rem; }
-  .email-copy {
-    min-inline-size: 5.2em;
-    min-block-size: 28px;
-    padding-inline: 0.5em;
-    border: var(--rule-regular);
-    border-radius: 99px;
-  }
   .footer-bottom {
     justify-content: space-between;
     margin-block-start: var(--spacing-content);

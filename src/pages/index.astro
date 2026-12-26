@@ -41,10 +41,6 @@ import Footer from '../components/Footer.astro';
 
 <style>
   .hero-viewport {
-    --header-controls-height: 36px;
     min-block-size: calc(100svh - var(--site-header-height, calc(var(--header-controls-height) + var(--spacing-page) + clamp(10px, 1vw, 16px))));
-  }
-  @media (width >= 48rem) {
-    .hero-viewport { --header-controls-height: 40px; }
   }
 </style>

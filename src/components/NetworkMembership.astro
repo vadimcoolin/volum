@@ -80,11 +80,11 @@ const benefits = [
   .terms {
     padding: calc(var(--spacing-small) * 1.5) var(--spacing-small);
     gap: var(--spacing-small);
-    background: color-mix(in srgb, var(--color-bg) 91%, var(--color-fg));
+    background: color-mix(in srgb, var(--color-fg) 9%, transparent);
   }
 
   :global(html[data-theme="2"]) .terms {
-    background: color-mix(in srgb, var(--color-bg) 62%, var(--color-action));
+    background: color-mix(in srgb, var(--color-action) 38%, transparent);
   }
 
   .terms p { max-inline-size: var(--reading-width); text-wrap: pretty; }

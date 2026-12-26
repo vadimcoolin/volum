@@ -9,7 +9,10 @@ const telegramUrl = 'https://t.me/+380674132020';
 
   <h1 id="hero-title" class="type-display">
     Right connections.<br />
-    <span class="hero-line">Real roles.<span class="hero-mark" aria-hidden="true">(<span class="hero-arrow"></span>)</span></span><br />
+    <span class="hero-line">Real roles.<span class="hero-mark" aria-hidden="true">(<svg class="hero-arrow" viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="10">
+      <path class="hero-arrow-shaft" d="M8 32h55" />
+      <path d="m45 12 20 20-20 20" />
+    </svg>)</span></span><br />
     Results delivered.
   </h1>
 
@@ -23,38 +26,29 @@ const telegramUrl = 'https://t.me/+380674132020';
 </section>
 
 <style>
+  section { container-type: inline-size; }
   .hero-line { white-space: nowrap; }
   .hero-mark {
     margin-inline-start: 0.2em;
-    color: color-mix(in srgb, currentColor 38%, var(--color-bg));
+    opacity: 0.38;
   }
   .hero-arrow {
-    --stroke: 0.09em;
     display: inline-block;
-    position: relative;
-    inline-size: 0.62em;
-    block-size: 0.36em;
-    margin-inline: 0.055em;
-    vertical-align: calc((1cap - 0.36em) / 2);
+    inline-size: 0.72em;
+    margin-inline: 0.005em;
+    /* The SVG is 0.576em tall. Align its ink with the Pliant parentheses. */
+    vertical-align: calc((1cap - 0.576em) / 2 - 0.052em);
+    translate: 0.01em 0;
   }
-  .hero-arrow::before,
-  .hero-arrow::after {
-    content: "";
-    position: absolute;
-    inset-block-start: 50%;
-    translate: 0 -50%;
+  .hero-arrow-shaft {
+    transform-box: fill-box;
+    transform-origin: right center;
   }
-  .hero-arrow::before {
-    inset-inline: 0 0.055em;
-    block-size: var(--stroke);
-    background-color: currentColor;
+  @media (hover: hover) and (pointer: fine) {
+    .hero-mark:hover .hero-arrow { transform: translateX(0.03em); }
+    .hero-mark:hover .hero-arrow-shaft { transform: scaleX(1.12); }
   }
-  .hero-arrow::after {
-    inset-inline-end: 0.05em;
-    inline-size: 0.25em;
-    block-size: 0.25em;
-    border-block-start: var(--stroke) solid;
-    border-inline-end: var(--stroke) solid;
-    rotate: 45deg;
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-arrow, .hero-arrow-shaft { transition: transform 220ms ease-out; }
   }
 </style>

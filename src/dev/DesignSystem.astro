@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import ContactLink from '../components/ContactLink.astro';
+import EmailCopy from '../components/EmailCopy.astro';
 import { groups } from './specimens';
 import './guide.css';
 import './type-options.css';
@@ -113,7 +114,7 @@ const columns = Array.from({ length: 12 });
       <section id="layout">
         <div class="guide-title"><h2 class="type-heading-l">Layout</h2><span class="type-label" id="grid-values"></span></div>
         <div class="guide-grid ruler">{columns.map((_, i) => <i>{i + 1}</i>)}</div>
-        <h3 class="type-heading-s">Fluid spacing</h3>
+        <h3 class="type-heading-s">Page margin &amp; fluid spacing</h3>
         <div class="space-roles">
           {['page', 'gutter', 'section', 'content', 'small'].map(role =>
             <div>
@@ -134,7 +135,7 @@ const columns = Array.from({ length: 12 });
         <div class="guide-title"><h2 class="type-heading-l">Colors</h2><span class="type-label">Global theme</span></div>
         <div class="swatches">
           {palette.map(([name, hex]) => <div>
-            <i style={`background-color:${hex}`}></i><div class="swatch-name"><strong>{name}</strong><span>{hex}</span></div>
+            <i style={`background-color:var(--color-${name.toLowerCase()})`}></i><div class="swatch-name"><strong>{name}</strong><span>{hex}</span></div>
           </div>)}
         </div>
         <div class="roles">
@@ -144,9 +145,13 @@ const columns = Array.from({ length: 12 });
       <section id="components">
         <div class="guide-title"><h2 class="type-heading-l">Components</h2></div>
         <div class="button-set">
-          <div><h3 class="type-label">Primary</h3><ContactLink>Let's connect</ContactLink></div>
-          <div><h3 class="type-label">Compact</h3><ContactLink compact>Let's connect</ContactLink></div>
-          <div><h3 class="type-label">Secondary</h3><ContactLink href="https://t.me/+380674132020" secondary>Message on Telegram</ContactLink></div>
+          <div><h3 class="type-label">Standard · Primary</h3><ContactLink>Let's connect</ContactLink></div>
+          <div><h3 class="type-label">Standard · Secondary</h3><ContactLink href="https://t.me/+380674132020" secondary>Message on Telegram</ContactLink></div>
+          <div><h3 class="type-label">Small · Footer copy</h3><EmailCopy /></div>
+          <div>
+            <h3 class="type-label">Header controls</h3>
+            <div class="header-controls"><ContactLink compact>Let's connect</ContactLink><ThemeSwitch /></div>
+          </div>
         </div>
       </section>
       <section id="rules">

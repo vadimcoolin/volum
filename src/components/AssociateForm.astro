@@ -57,7 +57,7 @@ import { contactEmail } from '../lib/contact';
     max-height: 90dvh;
     overscroll-behavior: contain;
   }
-  dialog::backdrop { background: rgb(0 0 0 / 65%); }
+  dialog::backdrop { background: color-mix(in srgb, var(--color-ink) 65%, transparent); }
   .dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   form { display: grid; gap: var(--spacing-small); margin-block-start: var(--spacing-gutter); }
   label { display: grid; gap: 0.25em; min-width: 0; }

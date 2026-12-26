@@ -1,0 +1,21 @@
+<button type="button" class="email-copy type-micro" aria-label="Copy email address" data-copy-email>
+  <span data-copy-label aria-live="polite">copy</span>
+</button>
+
+<style>
+  .email-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 5.2em;
+    min-block-size: var(--button-height-small);
+    padding-inline: 0.5em;
+    border: var(--rule-regular);
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.4s ease, border-color 0.4s ease;
+  }
+  .email-copy:hover {
+    background-color: color-mix(in srgb, var(--color-line) 10%, transparent);
+  }
+</style>
