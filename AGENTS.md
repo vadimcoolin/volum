@@ -23,13 +23,19 @@
 - Keep .input/ local and out of Git and public assets.
 
 ## Local review and release
+- Continue development on `dev`. GitHub Pages serves the `main` branch at https://coolin.cc/volum/ and the `dev` preview at https://coolin.cc/volum/dev/. The preview has `noindex`.
 - Batch edits locally for review on localhost. Local commits are checkpoints only.
 - Keep screenshot sets under .review/<variant>--<short-sha>/. Capture 1440, 768 and 390px at matching viewport sizes and theme for comparisons. Include <variant> in the commit subject and screenshot names. .review/ stays out of Git.
 - Never push, publish, change remote settings or trigger deployment without explicit user approval for that specific reviewed batch. Approval expires after release. Further changes require fresh approval.
 - Before release check git status, outgoing changes, build, site and base path. Verify the published URL afterwards.
+- A push to `dev` builds the preview and triggers the Pages workflow, which publishes it alongside the current `main`. For a main-only release, run `deploy.yml` on `main`.
+
+## Forms
+- The contact and associate forms prepare a draft in the visitor's email app. GitHub Pages has no form submission backend. The hidden field and duplicate-click checks only run in the browser. Incoming spam is handled by the mailbox filter.
+- Use the Astro dev-only contact test endpoint and `/?contact-test=error#contact` to check success and failure. Use synthetic data and intercept mail drafts when testing. The public site must not expose the local test endpoint.
 
 ## Design system
-- Use one global theme. Header, all sections and Footer share the same page background and switch together. Keep this direction until the designer requests a change.
+- Use one global theme. The switch cycles Black, Light, Red. From Our partners through Footer, use the second background for the active theme. Foreground and accents keep their theme roles across both backgrounds. The logo uses Light in the red theme, while other accents use Ink.
 - Use src/styles/typography.css for type roles. Preview proposed styles at /design-system in Astro dev only. Keep preview content out of production builds.
 - Original is the approved lighter weight set. Bolder restores the earlier weights for comparison in the guide only. Use Fluid for both type and spacing. Reserve .type-display for the current Hero headline. Use the general heading scale for other sections.
 - Use Tubik and Motto as the main references for responsive composition. Assess the visual result while resizing, including intermediate widths.
