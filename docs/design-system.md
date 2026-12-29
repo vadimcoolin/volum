@@ -91,6 +91,10 @@ Explore the Network remains disabled until its section is ready. Discuss your pr
 | Contact | Contact validates the fields before preparing an email draft in production. In Astro dev, the form posts to a local endpoint that checks the fields without sending or storing the enquiry. The submit button reads Sending… while the request is pending and Sent for 3.5 seconds after confirmation. All labels crossfade in the same fixed-width space. The arrow responds to hover separately from the submission state. Use /?contact-test=error#contact to preview a server error. Apply for Volum Network stays disabled until the application flow is ready. |
 | Header and Footer | Footer links to the published sections and the two policy pages. Telegram and WhatsApp labels show the service names. |
 
+## Email forms
+
+The contact and associate forms stop before opening a mail draft if a bot fills the hidden website field. They also ignore an identical draft request for two seconds. These checks run in the browser. They do not filter incoming mail or hide the published address. The contact test endpoint exists only in Astro dev.
+
 ## Motion and review
 
 Main horizontal dividers reveal from left to right as they move into view. The track uses 10% of the theme foreground and the revealed part uses 60%. Reduced motion keeps the original static rules.

@@ -1,5 +1,6 @@
 ---
 import ContactLink from './ContactLink.astro';
+import SpamTrap from './SpamTrap.astro';
 import { contactEmail } from '../lib/contact';
 ---
 <div id="associate" data-scroll-rule="top">
@@ -12,6 +13,7 @@ import { contactEmail } from '../lib/contact';
     <button type="button" class="type-body-s text-link">Close</button>
   </div>
   <form data-email={contactEmail} class="type-body-m">
+    <SpamTrap />
     <label>Name<input name="Name" autocomplete="name" required maxlength="120" /></label>
     <label>Email<input name="Email" type="email" autocomplete="email" required maxlength="254" /></label>
     <label>Country<input name="Country" autocomplete="country-name" required maxlength="100" /></label>
@@ -20,6 +22,7 @@ import { contactEmail } from '../lib/contact';
     <label class="wide">Short message<textarea name="Message" rows="3" required maxlength="800"></textarea></label>
     <p class="wide type-body-s">Review and send your application in your email app.</p>
     <button class="wide type-button" type="submit">Open email draft</button>
+    <p class="wide type-body-s" data-draft-error role="status" hidden>The draft could not be opened. Please email {contactEmail} directly.</p>
   </form>
 </dialog>
 
@@ -80,9 +83,13 @@ import { contactEmail } from '../lib/contact';
 </style>
 
 <script>
+  import { createMailDraftOpener, hasFilledSpamTrap, spamTrapName } from '../lib/mail-draft';
+
   const trigger = document.querySelector<HTMLAnchorElement>('#associate a')!;
   const dialog = document.querySelector<HTMLDialogElement>('#associate-form')!;
   const form = dialog.querySelector('form')!;
+  const draftError = form.querySelector<HTMLElement>('[data-draft-error]')!;
+  const openMailDraft = createMailDraftOpener();
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.addEventListener('click', event => {
     event.preventDefault();
@@ -91,7 +98,11 @@ import { contactEmail } from '../lib/contact';
   dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const fields = Array.from(new FormData(form), ([name, value]) => name + ': ' + value);
-    location.href = 'mailto:' + form.dataset.email + '?subject=Associate%20Partner&body=' + encodeURIComponent(fields.join('\r\n'));
+    draftError.hidden = !hasFilledSpamTrap(form);
+    if (!draftError.hidden) return;
+    const data = new FormData(form);
+    data.delete(spamTrapName);
+    const fields = Array.from(data, ([name, value]) => name + ': ' + value);
+    openMailDraft(form.dataset.email!, 'Associate Partner', fields.join('\r\n'));
   });
 </script>

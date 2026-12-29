@@ -1,4 +1,5 @@
 import { contactFieldNames, validateContact, type ContactDetails, type ContactErrors } from './contact-form';
+import { createMailDraftOpener, hasFilledSpamTrap } from './mail-draft';
 
 const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 const status = form?.querySelector<HTMLElement>('[data-form-status]');
@@ -7,6 +8,7 @@ const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
 
 if (form && status && fields && submit) {
   let confirmationTimer: number | undefined;
+  const openMailDraft = createMailDraftOpener();
 
   function setSubmitState(button: HTMLButtonElement, state: 'idle' | 'pending' | 'sent') {
     if (state === 'idle') button.removeAttribute('data-submit-state');
@@ -69,6 +71,12 @@ if (form && status && fields && submit) {
     if (submit.disabled) return;
     status.textContent = '';
 
+    const recipient = form.dataset.email!;
+    if (hasFilledSpamTrap(form)) {
+      status.textContent = 'The draft could not be opened. Please email ' + recipient + ' directly.';
+      return;
+    }
+
     const details = readDetails();
     const errors = fieldErrors(details);
     for (const control of controls) showError(control, errors[control.name]);
@@ -119,15 +127,12 @@ if (form && status && fields && submit) {
       return;
     }
 
-    const recipient = form.dataset.email;
     const subject = `Book a call — ${details.topic}`;
     const lines = [`Name: ${details.name}`, `Email: ${details.email}`];
     if (details.company) lines.push(`Company: ${details.company}`);
     lines.push(`Topic: ${details.topic}`, '', details.message);
-    const body = lines.join('\r\n');
-
     status.textContent = 'Review and send the draft in your email app. If it did not open, email ' + recipient + ' directly.';
-    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    openMailDraft(recipient, subject, lines.join('\r\n'));
   });
 
   form.hidden = false;
