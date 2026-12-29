@@ -69,6 +69,7 @@ const practices = [
   title="Our practices"
   intro="Three practices, one partner. Each can stand alone or connect with the others when a deal or change needs it."
 >
+  <ContactLink slot="action" href="#contact">Discuss your project</ContactLink>
   <div class="practice-list" slot="feature">
     {practices.map(({ id, name, summary, groups, action }, i) => (
       <article id={id} tabindex="-1">
@@ -82,7 +83,7 @@ const practices = [
                 <div>
                   {title && (
                     <h4 class="type-heading-s">
-                      <span class="type-label type-index" aria-hidden="true">({phase === 0 ? 'A' : 'B'})</span>
+                      <span class="type-label phase-index" aria-hidden="true">{phase === 0 ? 'A' : 'B'}</span>
                       {title}
                     </h4>
                   )}
@@ -97,9 +98,6 @@ const practices = [
         </div>
       </article>
     ))}
-    <div class="discuss">
-      <ContactLink href="#contact">Discuss your project</ContactLink>
-    </div>
   </div>
 </ContentSection>
 
@@ -115,7 +113,7 @@ const practices = [
     align-items: start;
     scroll-margin-block-start: var(--site-header-height, 0px);
     padding-block-start: var(--spacing-small);
-    border-block-start: var(--rule-strong);
+    border-block-start: var(--rule-regular);
   }
   .number {
     justify-self: start;
@@ -140,6 +138,8 @@ const practices = [
     inline-size: 100%;
     gap: var(--spacing-small) var(--spacing-gutter);
   }
+  .services li { padding-block: 0.4em; }
+  .services li::before { inset-block-start: calc(0.4em + (1lh - 0.5em) / 2); }
   .phases {
     gap: var(--spacing-content) var(--spacing-gutter);
     margin-block-start: calc(var(--spacing-small) / 2);
@@ -150,16 +150,20 @@ const practices = [
   }
   h4 {
     display: flex;
-    align-items: baseline;
+    align-items: start;
     gap: 0.45em;
     margin-block-end: calc(var(--spacing-small) / 2);
     text-wrap: pretty;
   }
-  .discuss {
+  .phase-index {
     display: grid;
-    justify-items: start;
+    place-items: center;
+    inline-size: 2.75rem;
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-fill-subtle);
   }
-  .discuss :global(.cta-copy-label) { min-inline-size: 11em; }
   @container practice (width >= 37rem) {
     .phases {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -177,11 +181,12 @@ const practices = [
     }
   }
   @media (width >= 64rem) {
-    article, .discuss {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      column-gap: var(--spacing-content);
+    article {
+      grid-template-columns: var(--section-columns);
+      column-gap: var(--section-column-gap);
     }
-    .discuss :global(.cta) { grid-column: 2; }
+    .details > p { max-inline-size: none; }
+    .phase-index { inline-size: 3.5rem; }
   }
   @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
     .number {

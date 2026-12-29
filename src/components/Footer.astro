@@ -12,7 +12,7 @@ const practices = [
   <div class="footer-grid">
     <div class="footer-brand">
       <a href={base} aria-label="Volum — home" class="logo mask-icon" style={`--icon: url(${base}logo-primary.svg)`}></a>
-      <p class="type-label type-editorial-label">Synergy Orchestration</p>
+      <p class="type-heading-s">Synergy Orchestration</p>
     </div>
     <nav class="footer-group" aria-labelledby="footer-practices">
       <h2 class="type-label type-editorial-label" id="footer-practices">Practices</h2>
@@ -34,7 +34,6 @@ const practices = [
       <ul class="type-body-m">
         <li><a class="link-sweep" href="https://t.me/+380674132020">Telegram</a></li>
         <li><a class="link-sweep" href="https://wa.me/48537188239">WhatsApp</a></li>
-        <li><a class="link-sweep" href={`${base}404.html`}>404</a></li>
         <li class="footer-email">
           <a href={`mailto:${contactEmail}`} class="email-link">{contactEmail}<span class="email-link-line" aria-hidden="true"></span></a>
           <EmailCopy />
@@ -58,7 +57,6 @@ const practices = [
   .site-footer {
     margin-inline: var(--spacing-page);
     padding-block: var(--spacing-content) var(--spacing-page);
-    border-block-start: var(--rule-regular);
   }
   .footer-grid {
     display: grid;
@@ -85,6 +83,7 @@ const practices = [
     .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (width >= 66rem) {
-    .footer-grid { grid-template-columns: 1.18fr 1fr 1fr 1.28fr; }
+    .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .footer-brand { grid-column: 1 / -1; }
   }
 </style>

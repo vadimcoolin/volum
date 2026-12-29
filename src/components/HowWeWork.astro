@@ -29,7 +29,7 @@ const models = [
   title="How we work"
   intro="We agree the role first, then the result we are responsible for. Our people work inside your business, not next to it."
 >
-  <div slot="feature" class="work-models">
+  <div class="work-models">
     {models.map(({ role, title, description, fit }) => (
       <article class="work-model">
         <p class="type-label type-editorial-label model-label">{role}</p>
@@ -44,7 +44,7 @@ const models = [
 <style>
   .work-models {
     display: grid;
-    gap: calc(var(--spacing-content) * 0.7) var(--spacing-gutter);
+    gap: calc(var(--spacing-content) * 0.8);
   }
   .work-model {
     display: grid;
@@ -52,38 +52,36 @@ const models = [
     gap: var(--spacing-small) var(--spacing-content);
     align-content: start;
     padding-block-start: var(--spacing-small);
-    border-block-start: var(--rule-strong);
+    border-block-start: var(--rule-regular);
+  }
+  .model-label {
+    justify-self: start;
+    padding: 0.4em 1.4em;
+    border-radius: 100vw;
+    background: var(--color-fill-subtle);
+    color: var(--color-fg);
   }
   h3 { text-wrap: balance; }
   .model-description, .model-fit {
-    max-inline-size: var(--reading-width);
     text-wrap: pretty;
   }
   .model-fit {
     inline-size: 100%;
-    padding-block-start: calc(var(--spacing-small) / 2);
-    border-block-start: var(--rule-subtle);
     color: var(--color-editorial-secondary);
+  }
+  .model-fit::before {
+    content: "";
+    display: inline-block;
+    width: 1.6em;
+    height: 0.8em;
+    margin-inline-end: 0.65em;
+    vertical-align: baseline;
+    background: radial-gradient(circle closest-side at 25% 50%, var(--color-fg) 99%, transparent),
+      radial-gradient(circle closest-side at 75% 50%, transparent 76%, var(--color-fg) 80% 98%, transparent);
   }
   .model-fit strong {
     color: var(--color-fg);
     font-weight: 525;
   }
 
-  @media (40rem <= width < 66rem) {
-    .work-model { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-    .model-label { grid-row: 1; align-self: baseline; }
-    h3 { grid-row: 1; }
-    h3, .model-description, .model-fit { grid-column: 2; }
-  }
-  @media (width >= 66rem) {
-    .work-models {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      row-gap: var(--spacing-small);
-    }
-    .work-model {
-      grid-row: span 4;
-      grid-template-rows: subgrid;
-    }
-  }
 </style>

@@ -13,6 +13,7 @@ const { id, index, label, title, intro } = Astro.props;
   <h2 id={id + '-title'} class="type-heading-l">{title}</h2>
   <div class="section-content">
     {intro && <p class="section-intro type-body-l">{intro}</p>}
+    {Astro.slots.has('action') && <div class="section-action"><slot name="action" /></div>}
     <slot />
   </div>
   {Astro.slots.has('feature') && (
@@ -29,7 +30,7 @@ const { id, index, label, title, intro } = Astro.props;
     padding-block: calc(var(--spacing-section) / 3) calc(var(--spacing-section) / 2);
     overflow-wrap: anywhere;
   }
-  h2 { text-wrap: balance; }
+  h2 { text-wrap: pretty; }
   .section-content {
     min-inline-size: 0;
     margin-block-start: var(--spacing-small);
@@ -40,13 +41,17 @@ const { id, index, label, title, intro } = Astro.props;
     margin-block-end: var(--spacing-content);
     text-wrap: pretty;
   }
+  .section-intro:last-child { margin-block-end: 0; }
+  .section-intro:has(+ .section-action) { margin-block-end: var(--spacing-small); }
+  .section-action { display: flex; align-items: start; }
   @media (width >= 64rem) {
     section {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      grid-template-columns: var(--section-columns);
+      column-gap: var(--section-column-gap);
       align-items: start;
     }
     .section-label, .section-feature { grid-column: 1 / -1; }
-    h2 { max-inline-size: 12ch; }
     .section-content { margin-block-start: 0; }
+    .section-intro { max-inline-size: none; }
   }
 </style>

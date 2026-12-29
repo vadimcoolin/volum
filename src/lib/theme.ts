@@ -5,7 +5,7 @@ const root = document.documentElement;
 for (const button of document.querySelectorAll<HTMLButtonElement>('.theme-switch')) {
   button.addEventListener('click', () => {
     const current = root.dataset.theme ?? '1';
-    const next = current === '1' ? '2' : current === '2' ? '3' : '1';
+    const next = current === '1' ? '3' : current === '3' ? '2' : '1';
     root.dataset.theme = next;
 
     try {

@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL;
   <div class="contact-intro">
     <p class="type-label type-editorial-label section-label"><span class="type-index">(11)</span> Let's connect</p>
     <h2 id="contact-title" class="type-heading-xl">Let's discuss your project.</h2>
-    <p class="type-body-l">Planning a deal, an integration, or a complex change? Tell us where you are, and we will come back with how we can help and who from our team will lead the work.</p>
+    <p class="type-body-m">Planning a deal, an integration, or a complex change? Tell us where you are, and we will come back with how we can help and who from our team will lead the work.</p>
   </div>
 
   <div class="contact-panel">
@@ -70,12 +70,10 @@ const base = import.meta.env.BASE_URL;
     scroll-margin-block-start: var(--site-header-height, 0px);
   }
   .contact-intro { display: grid; align-content: start; gap: var(--spacing-small); }
-  h2 { max-inline-size: 12ch; text-wrap: balance; }
-  .contact-intro > .type-body-l { max-inline-size: 39ch; text-wrap: pretty; }
+  h2 { text-wrap: pretty; }
+  .contact-intro > .type-body-m { max-inline-size: 44ch; text-wrap: pretty; }
   .contact-panel {
     min-inline-size: 0;
-    padding-block-start: var(--spacing-small);
-    border-block-start: var(--rule-strong);
     container-type: inline-size;
   }
   .contact-form:not([hidden]), .form-fields, .field-pair { display: grid; gap: var(--spacing-small); }
@@ -87,13 +85,14 @@ const base = import.meta.env.BASE_URL;
   :is(input, textarea, select) {
     inline-size: 100%;
     min-inline-size: 0;
-    min-block-size: 48px;
+    min-block-size: clamp(3rem, 5vw, 4.5rem);
     padding: 0.65em 0.75em;
-    border: var(--rule-regular);
+    border: 1px solid transparent;
     border-radius: 0;
     color: var(--color-fg);
-    background-color: var(--color-bg);
+    background-color: var(--color-fill-subtle);
   }
+  select option { background: var(--color-bg-secondary); color: var(--color-fg); }
   select { appearance: auto; }
   textarea { resize: vertical; }
   :is(input, textarea, select):focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
@@ -112,9 +111,6 @@ const base = import.meta.env.BASE_URL;
   .form-status:not(:empty) { border-block-start: var(--rule-subtle); }
   @container (width >= 26rem) {
     .form-status { min-block-size: calc(1lh + var(--spacing-small) / 2 + 1px); }
-  }
-  @container (width >= 29rem) {
-    .field-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (width >= 64rem) {
     section { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

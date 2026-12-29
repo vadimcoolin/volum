@@ -71,20 +71,13 @@ const benefits = [
     inline-size: 0.55em;
     block-size: 0.55em;
     margin-block-start: calc((1lh - 0.55em) / 2);
-    background:
-      linear-gradient(currentColor, currentColor) center / 100% 1px,
-      linear-gradient(currentColor, currentColor) center / 1px 100%;
-    background-repeat: no-repeat;
+    background: currentColor;
   }
 
   .terms {
     padding: calc(var(--spacing-small) * 1.5) var(--spacing-small);
     gap: var(--spacing-small);
-    background: color-mix(in srgb, var(--color-fg) 9%, transparent);
-  }
-
-  :global(html[data-theme="2"]) .terms {
-    background: color-mix(in srgb, var(--color-action) 38%, transparent);
+    background: var(--color-fill-subtle);
   }
 
   .terms p { max-inline-size: var(--reading-width); text-wrap: pretty; }

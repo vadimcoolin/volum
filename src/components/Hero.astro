@@ -1,11 +1,10 @@
 ---
 import ContactLink from './ContactLink.astro';
-const telegramUrl = 'https://t.me/+380674132020';
 ---
 <section aria-labelledby="hero-title"
   class="flex flex-1 flex-col items-start justify-center gap-[var(--hero-gap)] px-[var(--spacing-page)] py-[var(--hero-inset)] text-left"
 >
-  <p class="eyebrow">Synergy Orchestration</p>
+  <p class="hero-eyebrow type-body-l">Synergy Orchestration</p>
 
   <h1 id="hero-title" class="type-display">
     Right connections.<br />
@@ -20,13 +19,14 @@ const telegramUrl = 'https://t.me/+380674132020';
     Your partner in M&A deals and business change. We connect the right people, take real roles and stay until agreed results are delivered.
   </p>
   <div class="flex flex-wrap items-center gap-4">
-    <ContactLink>Let's connect</ContactLink>
-    <ContactLink href={telegramUrl} secondary>Message on Telegram</ContactLink>
+    <ContactLink href="#contact">Let's connect</ContactLink>
+    <ContactLink href="#practices" secondary>Explore our practices</ContactLink>
   </div>
 </section>
 
 <style>
   section { container-type: inline-size; }
+  .hero-eyebrow { font-weight: 600; font-stretch: 105%; }
   .hero-line { white-space: nowrap; }
   .hero-mark {
     margin-inline-start: 0.2em;

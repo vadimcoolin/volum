@@ -3,10 +3,34 @@ import ContentSection from './ContentSection.astro';
 import Marquee from './Marquee.astro';
 
 const cases = [
-  { practice: 'M&A & Investments', title: 'Post-deal integration' },
-  { practice: 'T&SE', title: 'Business transformation' },
-  { practice: 'M&A & Investments', title: 'M&A transactions' },
-  { practice: 'M&A & Investments', title: 'Investment readiness' },
+  {
+    practice: 'M&A & Investments',
+    title: 'Post-deal integration',
+    context: 'After acquiring a regional distributor, the buyer needed to integrate finance and operations while keeping customer deliveries on schedule.',
+    role: 'Volum took the integration lead role, agreed the first 100 days with both management teams and assigned an owner to each priority, from stock reporting to customer handovers.',
+    result: 'Both businesses began reporting stock and cash on the same cycle. Local teams kept control of day-to-day deliveries while management could see which integration decisions still needed attention.',
+  },
+  {
+    practice: 'T&SE',
+    title: 'Business transformation',
+    context: 'A mid-market manufacturer had expanded into three European markets, each with its own planning and reporting processes.',
+    role: 'Volum took on the interim transformation lead role and worked with local managers to agree which decisions should sit with headquarters and which should stay with each market.',
+    result: 'All three markets adopted a shared planning and reporting cycle, giving management a single view of performance while keeping day-to-day decisions with local teams.',
+  },
+  {
+    practice: 'M&A & Investments',
+    title: 'M&A transactions',
+    context: 'The owners of a business services company were considering a sale and wanted to compare buyers on price, deal certainty and their plans for the team.',
+    role: 'Volum coordinated the transaction alongside legal and financial advisers, prepared management for buyer meetings and set out the trade-offs across competing offers.',
+    result: 'The owners chose a preferred buyer with a clear view of the price, closing conditions and transition plan. They agreed responsibility for the remaining work before signing.',
+  },
+  {
+    practice: 'M&A & Investments',
+    title: 'Investment readiness',
+    context: 'A founder-led business was preparing to raise capital for expansion. Its operating plan and financial model used different assumptions about costs and working capital.',
+    role: 'Volum worked with the founders and finance lead to reconcile the forecasts, test downside scenarios and prepare the materials an investor would need to assess the expansion.',
+    result: 'The board agreed how much capital to raise and what it would fund. The team entered investor meetings with one model, a clear use of funds and consistent answers about the risks.',
+  },
 ];
 const companies = [
   { name: 'TechMagic', file: 'techmagic', width: 6.5 },
@@ -24,21 +48,26 @@ const companies = [
   intro="Experience our partners bring from earlier roles and engagements."
 >
   <div class="experience" slot="feature">
-    {cases.map(({ practice, title }) => (
-      <details>
+    {cases.map(({ practice, title, context, role, result }, index) => (
+      <details name="selected-experience" open={index === 0}>
         <summary>
           <span class="type-label type-editorial-label">{practice}</span>
           <span class="type-heading-m">{title}</span>
           <span class="toggle" aria-hidden="true"></span>
         </summary>
         <div class="case-copy type-body-m">
-          <p>[Context in one sentence]</p>
-          <p>[Volum's role]</p>
-          <p>[Result]</p>
+          <div>
+            <p class="case-label type-label type-editorial-label">Illustrative example</p>
+            <p>{context}</p>
+          </div>
+          <div><strong>Volum’s role</strong><p>{role}</p></div>
+          <div><strong>Result</strong><p>{result}</p></div>
         </div>
       </details>
     ))}
-    <div class="companies">
+  </div>
+</ContentSection>
+<div class="companies">
       <h3 class="type-label type-editorial-label">Companies our partners have worked with</h3>
       <Marquee id="company-logos" label="Company logos" duration={32000}>
         <ul role="list">
@@ -49,9 +78,7 @@ const companies = [
           ))}
         </ul>
       </Marquee>
-    </div>
-  </div>
-</ContentSection>
+</div>
 
 <style>
   details { border-block-end: var(--rule-subtle); }
@@ -87,16 +114,16 @@ const companies = [
   summary:is(:hover, :focus-visible) .toggle, details[open] .toggle { color: var(--color-action); }
   .case-copy {
     display: grid;
-    gap: 0.5em;
+    gap: var(--spacing-small);
     padding-block-end: var(--spacing-content);
-    max-inline-size: var(--reading-width);
   }
+  .case-copy strong { display: block; margin-block-end: 0.35em; font-weight: 560; }
+  .case-label { margin-block-end: 0.35em; }
   .companies {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-small);
-    margin-block-start: var(--spacing-content);
-    margin-inline: calc(-1 * var(--spacing-page));
+    padding-block: calc(var(--spacing-section) / 2);
   }
   .companies h3 { margin-inline: var(--spacing-page); }
   ul {
@@ -117,11 +144,11 @@ const companies = [
   li { height: 2.4em; flex: none; }
   @media (width >= 64rem) {
     summary {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      column-gap: var(--spacing-content);
+      grid-template-columns: var(--section-columns);
+      column-gap: var(--section-column-gap);
     }
     .type-heading-m { grid-area: 1 / 2; padding-inline-end: 1.5em; }
     .toggle { grid-area: 1 / 2; justify-self: end; }
-    .case-copy { margin-inline-start: calc((100% + 2 * var(--spacing-content)) / 3); }
+    .case-copy { margin-inline-start: var(--section-content-start); }
   }
 </style>

@@ -3,15 +3,18 @@
 
 /* ---------------------------------------------------------------
    Design tokens — 3 color schemes (theme switcher in header)
-   Order: black (default) → red → white → back to black
+   Order: black (default) → white → red → back to black
    Default (no data-theme) = black scheme, same as data-theme="1"
-   Palette is EXACTLY 3 colors total: red / black / light (#e1e1d5).
-   The "white" role (borders, lines) = our light — no pure #ffffff.
+   The opening surface and the surface from Partners use separate roles.
    --------------------------------------------------------------- */
 :root {
   --color-ink: #0f0f0e;
   --color-light: #e1e1d5;
   --color-red: #f92524;
+  --color-background-dark: #1c1c1a;
+  --color-background-white: #fcfcfa;
+  --color-background-red: #c1201f;
+  --color-bg-secondary: var(--color-background-dark);
 }
 
 @theme {
@@ -40,7 +43,7 @@ html[data-theme="2"] {
   --color-fg: var(--color-light);
   --color-action: var(--color-ink);
   --color-line: var(--color-light);
-  --color-editorial-secondary: var(--color-fg);
+  --color-bg-secondary: var(--color-background-red);
 }
 
 /* Scheme 3: our light (white) */
@@ -49,15 +52,25 @@ html[data-theme="3"] {
   --color-fg: var(--color-ink);
   --color-action: var(--color-red);
   --color-line: var(--color-ink);
+  --color-bg-secondary: var(--color-background-white);
 }
 
 /* Editorial hierarchy follows the active palette. */
 :root {
+  --color-fg-soft: color-mix(in srgb, var(--color-fg) 60%, transparent);
+  --color-fg-faint: color-mix(in srgb, var(--color-fg) 30%, transparent);
+  --color-fill-subtle: color-mix(in srgb, var(--color-fg) 10%, transparent);
   --color-editorial-secondary: color-mix(in srgb, var(--color-fg) 78%, transparent);
-  --color-editorial-rule: color-mix(in srgb, var(--color-fg) 34%, transparent);
+  --color-editorial-rule: var(--color-fg-faint);
   --rule-subtle: 1px solid var(--color-editorial-rule);
   --rule-regular: 1px solid color-mix(in srgb, var(--color-fg) 60%, transparent);
   --rule-strong: 2px solid var(--color-fg);
+}
+
+.secondary-surface {
+  display: flow-root;
+  background-color: var(--color-bg-secondary);
+  transition: background-color 0.4s ease;
 }
 
 :is(.link-sweep, .text-link, .policy-copy a) {
@@ -112,6 +125,9 @@ a:is(:hover, :focus-visible) > .link-sweep {
   --spacing-page: 24px;
   --spacing-header-controls: 8px;
   --spacing-gutter: calc(12px + 4 * var(--ramp-sm) + 8 * var(--ramp-md) + 8 * var(--ramp-lg));
+  --section-column-gap: calc(var(--spacing-gutter) * 1.75);
+  --section-content-start: calc((100% + var(--section-column-gap)) / 3);
+  --section-columns: minmax(0, calc(var(--section-content-start) - var(--section-column-gap))) minmax(0, 1fr);
   --spacing-section: calc(80px + 32 * var(--ramp-sm) + 48 * var(--ramp-md) + 48 * var(--ramp-lg));
   --spacing-content: calc(32px + 8 * var(--ramp-sm) + 24 * var(--ramp-md) + 16 * var(--ramp-lg));
   --spacing-small: calc(12px + 4 * var(--ramp-sm) + 4 * var(--ramp-md) + 4 * var(--ramp-lg));
@@ -176,11 +192,18 @@ footer * {
   background: none;
   cursor: pointer;
   color: var(--color-fg);
-  transition: transform 0.5s cubic-bezier(0.86, 0, 0.07, 1);
 }
 
-.theme-switch:hover {
-  transform: rotate(90deg);
+.asterisk-icon {
+  display: block;
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .asterisk-icon { transition: transform 0.5s cubic-bezier(0.86, 0, 0.07, 1); }
+  :is(.theme-switch, .editorial-mark):hover .asterisk-icon { transform: rotate(90deg); }
 }
 
 /* ---------------------------------------------------------------
@@ -193,14 +216,13 @@ footer * {
   mask: var(--icon) no-repeat center / contain;
 }
 
-/* Logo exception: red on black (default/1) and light (3) backgrounds;
-   light (fg) logo on red (2) background */
-html:not([data-theme="2"]) .logo {
+/* The logo uses Light on Red and the accent on the other themes. */
+.logo {
   color: var(--color-action);
 }
 
 html[data-theme="2"] .logo {
-  color: var(--color-fg);
+  color: var(--color-light);
 }
 
 /* ---------------------------------------------------------------
@@ -214,7 +236,11 @@ html[data-theme="2"] .logo {
   white-space: nowrap;
 }
 
-.cta-compact { block-size: var(--header-controls-height); }
+.cta-compact {
+  block-size: var(--header-controls-height);
+  flex: none;
+  padding-inline: 2em; /* Reserve a 0.5em gap with either arrow visible. */
+}
 
 .cta-label {
   translate: -0.5em 0;
@@ -316,9 +342,4 @@ button.cta:not(:disabled) {
   display: inline-block;
   min-inline-size: 7.5em;
   text-align: center;
-}
-
-/* Keep the entering arrow clear of the label with compact padding. */
-.cta-compact:hover .cta-arrow-left {
-  translate: 0.5em -50%;
 }

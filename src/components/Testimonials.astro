@@ -11,10 +11,10 @@ import testimonials from './testimonials.json';
   </div>
   <div id="quotes" aria-live="polite" aria-atomic="true">
     {testimonials.map(({ quote, name, role }) => (
-      <figure class:list={{ short: quote.length === 1 }}>
+      <figure>
         <blockquote>
-          {quote.map((paragraph, i) => (
-            <p class={i ? 'type-body-m' : 'type-quote'}>{paragraph}</p>
+          {quote.map((paragraph) => (
+            <p class="type-body-l">{paragraph}</p>
           ))}
         </blockquote>
         <figcaption>
@@ -36,7 +36,7 @@ import testimonials from './testimonials.json';
   }
   .mark {
     color: var(--color-action);
-    font-size: clamp(6rem, 10vw, 10rem);
+    font-size: clamp(5rem, 10vw, 9rem);
     line-height: 0.87;
     block-size: 0.38em;
     font-weight: 560;
@@ -46,11 +46,8 @@ import testimonials from './testimonials.json';
   /* All slides size one grid cell, including after fonts load or the viewport changes. */
   #quotes[data-ready] figure { grid-area: 1 / 1; }
   figure[aria-hidden="true"] { visibility: hidden; }
-  figure { display: flex; flex-direction: column; justify-content: center; }
-  .short .type-quote { font-size: clamp(1.875rem, 1.5rem + 1.55vw, 2.875rem); }
-  blockquote { display: grid; gap: var(--spacing-small); text-wrap: pretty; }
-  blockquote p { max-inline-size: var(--reading-width); }
-  .type-quote { max-inline-size: 44ch; }
+  figure { display: flex; flex-direction: column; align-items: start; }
+  blockquote { display: grid; gap: 0.55em; text-wrap: pretty; }
   figcaption { display: grid; margin-block-start: var(--spacing-gutter); }
   strong { font-weight: 560; }
   figcaption span { color: var(--color-editorial-secondary); }
@@ -65,7 +62,7 @@ import testimonials from './testimonials.json';
   function showQuote(index: number) {
     current = (index + figures.length) % figures.length;
     figures.forEach((figure, i) => figure.setAttribute('aria-hidden', String(i !== current)));
-    counter.textContent = (current + 1) + ' / ' + figures.length;
+    counter.textContent = (current + 1) + ' — ' + figures.length;
   }
   previous.addEventListener('click', () => showQuote(current - 1));
   next.addEventListener('click', () => showQuote(current + 1));

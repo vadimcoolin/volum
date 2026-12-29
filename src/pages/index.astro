@@ -27,20 +27,25 @@ import Footer from '../components/Footer.astro';
     <WhyVolum />
     <Practices />
     <HowWeWork />
-    <Partners />
-    <Experience />
-    <Testimonials />
-    <Network />
-    <NetworkMembership />
-    <Events />
-    <Tagline />
-    <Contact />
+    <div class="secondary-surface">
+      <Partners />
+      <Experience />
+      <Testimonials />
+      <Network />
+      <NetworkMembership />
+      <Events />
+      <Tagline />
+      <Contact />
+    </div>
   </main>
-  <Footer />
+  <div class="secondary-surface footer-surface">
+    <Footer />
+  </div>
 </BaseLayout>
 
 <style>
   .hero-viewport {
     min-block-size: calc(100svh - var(--site-header-height, calc(var(--header-controls-height) + var(--spacing-page) + clamp(10px, 1vw, 16px))));
   }
+  .footer-surface { border-block-start: var(--rule-regular); }
 </style>

@@ -3,8 +3,8 @@ import ContactLink from './ContactLink.astro';
 import { contactEmail } from '../lib/contact';
 ---
 <div id="associate">
-  <ContactLink href={'mailto:' + contactEmail + '?subject=Associate%20Partner'}>Become an Associate Partner</ContactLink>
   <p class="type-body-m">For senior advisers and operators who want to take real roles in deals and change.</p>
+  <ContactLink href={'mailto:' + contactEmail + '?subject=Associate%20Partner'}>Become an Associate Partner</ContactLink>
 </div>
 <dialog id="associate-form" aria-labelledby="associate-title" data-lenis-prevent>
   <div class="dialog-heading">
@@ -45,7 +45,9 @@ import { contactEmail } from '../lib/contact';
     padding-block: 0.55em;
   }
   @media (width >= 64rem) {
-    #associate { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    #associate { grid-template-columns: var(--section-columns); column-gap: var(--section-column-gap); }
+    #associate > p, #associate > :global(.cta) { grid-column: 2; }
+    #associate p { max-inline-size: 38ch; }
   }
   dialog {
     margin: auto;

@@ -81,7 +81,8 @@ const reasons = [
   }
   @container reasons (width >= 37rem) {
     article {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+      min-block-size: clamp(9rem, 12vw, 12rem);
       row-gap: 0.4em;
       align-items: baseline;
     }
