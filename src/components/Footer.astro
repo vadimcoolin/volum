@@ -1,35 +1,89 @@
 ---
+import EmailCopy from './EmailCopy.astro';
 import { contactEmail } from '../lib/contact';
+const base = import.meta.env.BASE_URL;
+const practices = [
+  { label: 'M&A & Investments', anchor: 'ma-investments' },
+  { label: 'Transformation & Strategic Execution', anchor: 'transformation' },
+  { label: 'Volum Network', anchor: 'network' },
+];
 ---
-<footer class="px-[var(--spacing-page)] pb-[var(--spacing-page)]">
-  <div class="border-t border-[var(--color-line)] pt-4">
-    <div
-      class="flex flex-col justify-between gap-3 text-[14px] md:flex-row md:items-center md:text-[16px]"
-    >
-      <div class="flex flex-wrap gap-x-8 gap-y-1">
-        <span>Transformation & Strategic Execution</span>
-        <span>M&A & Investments</span>
-        <span>Volum Network</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-x-8 gap-y-1">
-        <span class="flex items-center gap-3">
-          <!-- Email with sweep underline animation (after tubikstudio.com) -->
-          <a href={`mailto:${contactEmail}`} class="email-link">
-            {contactEmail}
-            <span class="email-link-line" aria-hidden="true"></span>
-          </a>
-          <!-- Copy email to clipboard: copy → copied → copy -->
-          <button
-            type="button"
-            class="email-copy flex h-[24px] items-center rounded-full border border-[var(--color-line)] px-3 text-[12px] leading-none font-medium md:h-[26px] md:text-[13px]"
-            aria-label="Copy email address"
-            data-copy-email
-          >
-            <span data-copy-label aria-live="polite">copy</span>
-          </button>
-        </span>
-        <span>© Volum Partners</span>
-      </div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href={base} aria-label="Volum — home" class="logo mask-icon" style={`--icon: url(${base}logo-primary.svg)`}></a>
+      <p class="type-heading-s">Synergy Orchestration</p>
+    </div>
+    <nav class="footer-group" aria-labelledby="footer-practices">
+      <h2 class="type-label type-editorial-label" id="footer-practices">Practices</h2>
+      <ul class="type-body-m">
+        {practices.map(({ label, anchor }) => <li><a class="link-sweep" href={`${base}#${anchor}`}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="footer-group">
+      <h2 class="type-label type-editorial-label">More</h2>
+      <ul class="type-body-m">
+        <li><a class="link-sweep" href={base + '#partners'}>Partners</a></li>
+        <li><a class="link-sweep" href={base + '#associate'}>Become an Associate Partner</a></li>
+        <li><a class="link-sweep" href={base + '#events'}>Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-group">
+      <h2 class="type-label type-editorial-label">Contact</h2>
+      <p class="type-body-m">Irina Rudenko, Founder &amp; CEO</p>
+      <ul class="type-body-m">
+        <li><a class="link-sweep" href="https://t.me/+380674132020">Telegram</a></li>
+        <li><a class="link-sweep" href="https://wa.me/48537188239">WhatsApp</a></li>
+        <li class="footer-email">
+          <a href={`mailto:${contactEmail}`} class="email-link">{contactEmail}<span class="email-link-line" aria-hidden="true"></span></a>
+          <EmailCopy />
+        </li>
+      </ul>
     </div>
   </div>
+
+  <div class="footer-bottom type-body-s">
+    <span>© Volum Partners</span>
+    <nav aria-label="Privacy">
+      <ul>
+        <li><a class="link-sweep" href={`${base}privacy-policy/`}>Privacy policy</a></li>
+        <li><a class="link-sweep" href={`${base}cookies/`}>Cookies</a></li>
+      </ul>
+    </nav>
+  </div>
 </footer>
+
+<style>
+  .site-footer {
+    margin-inline: var(--spacing-page);
+    padding-block: var(--spacing-content) var(--spacing-page);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-content) var(--spacing-gutter);
+  }
+  .footer-brand, .footer-group { display: grid; align-content: start; gap: var(--spacing-small); }
+  .footer-brand .logo { inline-size: min(100%, 12rem); aspect-ratio: 532 / 108; }
+  .footer-group ul { display: grid; gap: 0.42em; }
+  .footer-email, .footer-bottom, .footer-bottom ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem var(--spacing-gutter);
+  }
+  .footer-email { column-gap: 0.65rem; }
+  .footer-bottom {
+    justify-content: space-between;
+    margin-block-start: var(--spacing-content);
+    padding-block-start: var(--spacing-small);
+    border-block-start: var(--rule-subtle);
+  }
+  @media (width >= 36rem) {
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (width >= 66rem) {
+    .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+</style>

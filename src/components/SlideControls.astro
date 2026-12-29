@@ -1,0 +1,42 @@
+---
+interface Props { target: string; label: string }
+const { target, label } = Astro.props;
+const arrow = `--icon: url(${import.meta.env.BASE_URL}arrow.svg)`;
+---
+<div class="controls" hidden>
+  {['Previous', 'Next'].map(direction => (
+    <button type="button" data-direction={direction.toLowerCase()} aria-label={direction + ' ' + label} aria-controls={target}>
+      <span class="mask-icon slide-arrow slide-arrow-current" style={arrow} aria-hidden="true"></span>
+      <span class="mask-icon slide-arrow slide-arrow-entering" style={arrow} aria-hidden="true"></span>
+    </button>
+  ))}
+</div>
+
+<style>
+  .controls:not([hidden]) { display: flex; gap: 0.5rem; }
+  button {
+    --slide-control-size: clamp(2.75rem, 4vw, 3.5rem);
+    --slide-arrow-travel: var(--slide-control-size);
+    display: grid;
+    place-items: center;
+    inline-size: var(--slide-control-size);
+    aspect-ratio: 1;
+    border: var(--rule-regular);
+    border-radius: 50%;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button:enabled:is(:hover, :focus-visible) { background: var(--color-fg); color: var(--color-bg); }
+  .slide-arrow { grid-area: 1 / 1; inline-size: 1.25rem; aspect-ratio: 1; }
+  button[data-direction="previous"] {
+    --slide-arrow-travel: calc(-1 * var(--slide-control-size));
+  }
+  button[data-direction="previous"] .slide-arrow { rotate: 180deg; }
+  .slide-arrow-entering { translate: calc(-1 * var(--slide-arrow-travel)) 0; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .slide-arrow { transition: translate var(--motion-arrow-swap); }
+    button:enabled:hover .slide-arrow-current { translate: var(--slide-arrow-travel) 0; }
+    button:enabled:hover .slide-arrow-entering { translate: 0 0; }
+  }
+</style>

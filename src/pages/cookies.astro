@@ -1,0 +1,52 @@
+---
+import PolicyPage from '../components/PolicyPage.astro';
+const base = import.meta.env.BASE_URL;
+---
+<PolicyPage title="Cookies" description="What this website stores in your browser and how to manage your color preference.">
+  <section>
+    <h2 class="type-heading-s">Browser storage</h2>
+    <p>Volum Partners does not set cookies or use browser storage for analytics, advertising or tracking. The color switcher uses browser storage to keep your chosen theme as you move between pages.</p>
+  </section>
+  <section>
+    <h2 class="type-heading-s">Color preference</h2>
+    <dl class="storage-list">
+      <div>
+        <dt><code>volum-theme</code></dt>
+        <dd>Session storage. Holds your selected color scheme until the browser tab or session ends.</dd>
+      </div>
+      <div>
+        <dt><code>volum-remembered-theme</code></dt>
+        <dd>Local storage. If you opt in below, holds your color scheme for future visits until you turn the setting off or clear site data.</dd>
+      </div>
+    </dl>
+    <div class="remember-setting" data-theme-settings hidden>
+      <label><input type="checkbox" /> <span>Remember my color scheme on this device</span></label>
+      <p role="status" class="type-body-s"></p>
+    </div>
+    <p>You can also clear this website’s stored settings through your browser.</p>
+  </section>
+  <section>
+    <h2 class="type-heading-s">Other services</h2>
+    <p>Our fonts are delivered by Google Fonts. External links, such as Telegram and WhatsApp, take you to services with their own storage settings and privacy policies. See our <a href={`${base}privacy-policy/`}>Privacy policy</a> for more about hosting and external services.</p>
+  </section>
+</PolicyPage>
+
+<style>
+  .storage-list { display: grid; gap: var(--spacing-small); }
+  .storage-list > div {
+    display: grid;
+    gap: 0.45em;
+    padding-block-start: 0.55em;
+    border-block-start: var(--rule-subtle);
+  }
+  dt { font-weight: 525; }
+  .remember-setting:not([hidden]) {
+    display: grid;
+    gap: 0.5em;
+    padding: var(--spacing-small);
+    border: var(--rule-regular);
+  }
+  .remember-setting label { display: flex; align-items: baseline; gap: 0.65em; cursor: pointer; }
+  .remember-setting input { accent-color: var(--color-fg); flex: none; }
+  .remember-setting p:empty { display: none; }
+</style>

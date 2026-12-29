@@ -1,0 +1,26 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<span class="editorial-mark" aria-hidden="true">
+  <span class="mask-icon asterisk-icon" style={`--icon: url(${base}asterisk.svg)`}></span>
+</span>
+
+<style>
+  .editorial-mark {
+    display: inline-flex;
+    text-indent: 0;
+    align-items: center;
+    gap: 0.06em;
+    margin-inline-start: 0.2em;
+    vertical-align: top;
+    margin-block-start: 0.28em;
+    font-size: calc(var(--mission-mark-size));
+    font-weight: 350;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--color-fg);
+  }
+  .editorial-mark::before { content: "("; }
+  .editorial-mark::after { content: ")"; }
+  .asterisk-icon { color: var(--color-action); }
+</style>

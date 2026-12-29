@@ -2,15 +2,50 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import WhyVolum from '../components/WhyVolum.astro';
+import Practices from '../components/Practices.astro';
+import HowWeWork from '../components/HowWeWork.astro';
+import Partners from '../components/Partners.astro';
+import Experience from '../components/Experience.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Network from '../components/Network.astro';
+import NetworkMembership from '../components/NetworkMembership.astro';
+import Events from '../components/Events.astro';
+import Tagline from '../components/Tagline.astro';
+import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
 
 <BaseLayout title="Volum — Your Partner in Deals and Business Change" description="Right connections. Real roles. Results delivered.">
-  <div class="flex min-h-[100svh] flex-col">
-    <Header />
-    <main class="flex flex-1 flex-col">
+  <Header />
+  <main>
+    <div class="hero-viewport flex flex-col">
       <Hero />
-    </main>
+    </div>
+    <About />
+    <WhyVolum />
+    <Practices />
+    <HowWeWork />
+    <div class="secondary-surface">
+      <Partners />
+      <Experience />
+      <Testimonials />
+      <Network />
+      <NetworkMembership />
+      <Events />
+      <Tagline />
+      <Contact />
+    </div>
+  </main>
+  <div class="secondary-surface footer-surface" data-scroll-rule="top">
     <Footer />
   </div>
 </BaseLayout>
+
+<style>
+  .hero-viewport {
+    min-block-size: calc(100svh - var(--site-header-height, calc(var(--header-controls-height) + var(--spacing-page) + clamp(10px, 1vw, 16px))));
+  }
+  .footer-surface { border-block-start: var(--rule-regular); }
+</style>

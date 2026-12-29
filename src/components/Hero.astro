@@ -1,24 +1,17 @@
 ---
 import ContactLink from './ContactLink.astro';
-const telegramUrl = 'https://t.me/+380674132020';
 ---
 <section aria-labelledby="hero-title"
-  class="flex flex-1 flex-col items-start justify-center gap-8 px-[var(--spacing-page)] py-16 text-left md:gap-10"
+  class="flex flex-1 flex-col items-start justify-center gap-[var(--hero-gap)] px-[var(--spacing-page)] py-[var(--hero-inset)] text-left"
 >
-  <p class="eyebrow">Synergy Orchestration</p>
+  <p class="hero-eyebrow type-body-l">Synergy Orchestration</p>
 
-  <!-- H1 — oversize, caps, variable font: Weight 700, Width 125 (max)
-       font-size = max(floor, 3-line fit):
-       · floor = clamp(1.8rem, word-fit, 2.75rem): H1 stays clearly larger
-         than the sub-slogan at every width; longest word (8.73em) never
-         breaks and never overflows the viewport;
-       · 3-line fit = (100vw − 18px scrollbar − page padding) / 12.45:
-         longest line (12.42em) fits content width → exactly 3 lines. -->
-  <h1 id="hero-title"
-    class="text-[max(clamp(1.8rem,(100vw_-_40px)/8.8,2.75rem),calc((100vw_-_18px_-_var(--spacing-page)*2)/12.45))] font-bold uppercase leading-[0.92] tracking-tight [font-stretch:125%]"
-  >
+  <h1 id="hero-title" class="type-display">
     Right connections.<br />
-    Real roles.<br />
+    <span class="hero-line">Real roles.<span class="hero-mark" aria-hidden="true">(<svg class="hero-arrow" viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="10">
+      <path class="hero-arrow-shaft" d="M8 32h55" />
+      <path d="m45 12 20 20-20 20" />
+    </svg>)</span></span><br />
     Results delivered.
   </h1>
 
@@ -26,7 +19,36 @@ const telegramUrl = 'https://t.me/+380674132020';
     Your partner in M&A deals and business change. We connect the right people, take real roles and stay until agreed results are delivered.
   </p>
   <div class="flex flex-wrap items-center gap-4">
-    <ContactLink>Let's connect</ContactLink>
-    <ContactLink href={telegramUrl} secondary>Message on Telegram</ContactLink>
+    <ContactLink href="#contact">Let's connect</ContactLink>
+    <ContactLink href="#practices" secondary>Explore our practices</ContactLink>
   </div>
 </section>
+
+<style>
+  section { container-type: inline-size; }
+  .hero-eyebrow { font-weight: 600; font-stretch: 105%; }
+  .hero-line { white-space: nowrap; }
+  .hero-mark {
+    margin-inline-start: 0.2em;
+    opacity: 0.38;
+  }
+  .hero-arrow {
+    display: inline-block;
+    inline-size: 0.72em;
+    margin-inline: 0.005em;
+    /* The SVG is 0.576em tall. Align its ink with the Pliant parentheses. */
+    vertical-align: calc((1cap - 0.576em) / 2 - 0.052em);
+    translate: 0.01em 0;
+  }
+  .hero-arrow-shaft {
+    transform-box: fill-box;
+    transform-origin: right center;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-mark:hover .hero-arrow { transform: translateX(0.03em); }
+    .hero-mark:hover .hero-arrow-shaft { transform: scaleX(1.12); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-arrow, .hero-arrow-shaft { transition: transform 220ms ease-out; }
+  }
+</style>

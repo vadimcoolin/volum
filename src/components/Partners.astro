@@ -1,0 +1,149 @@
+---
+import ContentSection from './ContentSection.astro';
+import SlideControls from './SlideControls.astro';
+import AssociateForm from './AssociateForm.astro';
+import { Image } from 'astro:assets';
+
+import portraits from '../dev/sample-portraits.png';
+import partnerOne from '../dev/partner-portraits/partner-1.png';
+import partnerTwo from '../dev/partner-portraits/partner-2.png';
+import partnerThree from '../dev/partner-portraits/partner-3.png';
+import partnerFour from '../dev/partner-portraits/partner-4.png';
+
+const suppliedPortraits = [partnerOne, partnerTwo, partnerThree, partnerFour];
+const profiles = [
+  { name: 'Marta Lewicka', role: 'Managing Partner', country: 'Poland', topics: ['M&A', 'Capital raising'], position: '0% 0%' },
+  { name: 'Henrik Falk', role: 'Partner', country: 'Germany', topics: ['Integration', 'Operations'], position: '100% 0%' },
+  { name: 'Eva van Dalen', role: 'Senior Adviser', country: 'Netherlands', topics: ['Transformation', 'Governance'], position: '100% 100%' },
+  { name: 'Matteo Ricci', role: 'Associate Partner', country: 'Italy', topics: ['Private equity', 'Strategy'], position: '0% 100%' },
+];
+const demoProfiles = profiles.map((profile, index) => ({ ...profile, photo: suppliedPortraits[index] }));
+const existingProfiles = profiles.map(profile => ({ ...profile, photo: portraits }));
+const cards = [...demoProfiles, ...existingProfiles, ...demoProfiles.slice(0, 2)];
+---
+<ContentSection
+  id="partners" index="06" label="Partners" title="Our partners"
+  intro="Experienced partners in deals, integration and business change. We bring together the right people for each engagement."
+>
+  <div slot="feature">
+    <div class="gallery-tools">
+      <span class="type-label" id="partner-page" role="status" hidden></span>
+      <SlideControls target="partner-list" label="partners" />
+    </div>
+    <div id="partner-list" role="region" aria-label="Partner profiles" tabindex="0" data-lenis-prevent-horizontal>
+      {cards.map(({ name, role, country, topics, position, photo }) => (
+        <article>
+          <div class="portrait">
+            <Image src={photo} alt="" class:list={{ 'sprite-portrait': photo === portraits }} style={photo === portraits ? { transformOrigin: position } : undefined} />
+          </div>
+          <h3 class="type-heading-s">{name}</h3>
+          <p class="type-body-m">{role} · {country}</p>
+          <ul class="type-caption" role="list">
+            {topics.map(topic => <li>{topic}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <AssociateForm />
+  </div>
+</ContentSection>
+
+<style>
+  .gallery-tools {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: var(--spacing-small);
+    color: var(--color-editorial-secondary);
+  }
+  .gallery-tools:has(:global(.controls:not([hidden]))) { padding-block-end: var(--spacing-small); }
+  #partner-page { font-variant-numeric: tabular-nums; }
+  #partner-list {
+    --partners-visible: 1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: var(--spacing-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  #partner-list:focus-visible { outline: 1px solid; outline-offset: 3px; }
+  article { scroll-snap-align: start; }
+  .portrait {
+    aspect-ratio: 4 / 5;
+    background: var(--color-editorial-rule);
+    overflow: hidden;
+    margin-block-end: var(--spacing-small);
+  }
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1);
+  }
+  .portrait :global(.sprite-portrait) { transform: scale(2.01); }
+  article p { margin-block-start: 0.3em; color: var(--color-editorial-secondary); }
+  ul { display: flex; flex-wrap: wrap; gap: 0.5em; margin-block-start: var(--spacing-small); }
+  li { padding: 0.25em 0.8em; border-radius: 2em; border: var(--rule-subtle); }
+  @media (width >= 36rem) {
+    #partner-list {
+      --partners-visible: 2;
+      grid-auto-columns: calc((100% - (var(--partners-visible) - 1) * var(--spacing-gutter)) / var(--partners-visible));
+    }
+  }
+  @media (width >= 52rem) {
+    #partner-list { --partners-visible: 3; }
+    /* The ten sample cards leave two empty positions on the final page. */
+    #partner-list::after { content: ""; grid-column: span 2; }
+  }
+  @media (width >= 64rem) {
+    #partner-list { --partners-visible: 4; }
+    .gallery-tools { min-block-size: var(--spacing-content); }
+  }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>('#partner-list')!;
+  const controls = document.querySelector<HTMLElement>('#partners .controls')!;
+  const counter = document.querySelector<HTMLElement>('#partner-page')!;
+  const [previous, next] = controls.querySelectorAll('button');
+  const cards = Array.from(list.querySelectorAll('article'));
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let stops = [0];
+
+  function currentPage() {
+    return stops.reduce((nearest, stop, index) =>
+      Math.abs(stop - list.scrollLeft) < Math.abs(stops[nearest] - list.scrollLeft) ? index : nearest, 0);
+  }
+
+  function update() {
+    const page = currentPage();
+    controls.hidden = counter.hidden = stops.length <= 1;
+    previous.disabled = page === 0;
+    next.disabled = page === stops.length - 1;
+    const label = (page + 1) + ' — ' + stops.length;
+    if (counter.textContent !== label) counter.textContent = label;
+  }
+
+  function measure() {
+    const perPage = Number(getComputedStyle(list).getPropertyValue('--partners-visible')) || 1;
+    const max = Math.max(0, list.scrollWidth - list.clientWidth);
+    const start = cards[0].getBoundingClientRect().left;
+    stops = cards
+      .filter((_, index) => index % perPage === 0)
+      .map(card => Math.min(max, card.getBoundingClientRect().left - start))
+      .filter((stop, index, positions) => index === 0 || stop - positions[index - 1] > 1);
+    update();
+  }
+
+  function step(direction: number) {
+    const target = stops[currentPage() + direction];
+    if (target !== undefined) list.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+  previous.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  list.addEventListener('scroll', update);
+  new ResizeObserver(measure).observe(list);
+  measure();
+</script>

@@ -1,0 +1,15 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<button
+  type="button"
+  class="theme-switch"
+  aria-label="Switch color scheme"
+  title="Switch color scheme"
+>
+  <span
+    class="mask-icon asterisk-icon"
+    style={`--icon: url(${base}asterisk.svg)`}
+    aria-hidden="true"
+  ></span>
+</button>

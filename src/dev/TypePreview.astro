@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import WhyVolum from '../components/WhyVolum.astro';
+import Practices from '../components/Practices.astro';
+import HowWeWork from '../components/HowWeWork.astro';
+import NetworkMembership from '../components/NetworkMembership.astro';
+import { groups } from './specimens';
+import { longQuote, membership } from './preview-content.json';
+import './type-options.css';
+
+const editorial = groups.find(group => group.name === 'Editorial')!.samples;
+---
+<BaseLayout title="Volum — Layout preview">
+  <main data-lenis-prevent>
+    <div data-example="intro">
+      <Hero />
+      <About />
+    </div>
+    <div data-example="why" hidden><WhyVolum /></div>
+    <div data-example="practices" hidden><Practices /></div>
+
+    <div data-example="how" hidden><HowWeWork /></div>
+
+    <section data-example="quotes" hidden>
+      <h2 class="type-heading-l">What clients and partners say</h2>
+      <figure class="stack">
+        <blockquote class="type-quote">{editorial[0][1]}</blockquote>
+        <figcaption class="type-caption">Andrew Kuzmych, Co-Founder and CTO, TechMagic</figcaption>
+      </figure>
+      <figure class="stack">
+        <blockquote class="type-body-l">“{longQuote.quote}”</blockquote>
+        <figcaption class="type-caption">{longQuote.name}, {longQuote.role}</figcaption>
+      </figure>
+    </section>
+
+    <div data-example="member-benefits" hidden><NetworkMembership /></div>
+
+    <section data-example="membership" hidden>
+      <h2 class="type-heading-l">Volum Network</h2>
+      <div class="benefits">
+        {membership.map(group => (
+          <div class="stack">
+            <h3 class="type-heading-s">{group.title}</h3>
+            <ul class="type-body-m">{group.items.map(item => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  [hidden] { display: none; }
+  section {
+    margin-inline: var(--spacing-page);
+    padding-block: calc(var(--spacing-section) / 2);
+    overflow-wrap: anywhere;
+  }
+  section, .stack, .benefits {
+    display: grid;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-content) var(--spacing-gutter);
+  }
+  .stack { row-gap: var(--spacing-small); }
+  p, li, .type-body-l { max-width: var(--reading-width); }
+  .type-quote { max-width: 44ch; }
+  h2, h3 { text-wrap: balance; }
+  p, blockquote { text-wrap: pretty; }
+  li {
+    padding-block: 0.5em;
+    border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  }
+  .benefits {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+</style>

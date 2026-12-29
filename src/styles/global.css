@@ -1,18 +1,29 @@
 @import "tailwindcss";
+@import "./typography.css";
 
 /* ---------------------------------------------------------------
    Design tokens — 3 color schemes (theme switcher in header)
-   Order: black (default) → red → white → back to black
+   Order: black (default) → white → red → back to black
    Default (no data-theme) = black scheme, same as data-theme="1"
-   Palette is EXACTLY 3 colors total: red / black / light (#e1e1d5).
-   The "white" role (borders, lines) = our light — no pure #ffffff.
+   The opening surface and the surface from Partners use separate roles.
    --------------------------------------------------------------- */
+:root {
+  --color-ink: #0f0f0e;
+  --color-light: #e1e1d5;
+  --color-red: #f92524;
+  --color-background-dark: #1c1c1a;
+  --color-background-white: #fcfcfa;
+  --color-background-red: #c1201f;
+  --color-bg-secondary: var(--color-background-dark);
+  --motion-arrow-swap: 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
 @theme {
   /* Default / scheme 1 — black */
-  --color-bg: #0f0f0e;        /* background — black */
-  --color-fg: #e1e1d5;        /* all objects & text (light) */
-  --color-action: #f92524;     /* black role (primary button) — red accent */
-  --color-line: #e1e1d5;     /* white role (borders, lines) = our light */
+  --color-bg: var(--color-ink);        /* background — black */
+  --color-fg: var(--color-light);        /* all objects & text (light) */
+  --color-action: var(--color-red);     /* black role (primary button) — red accent */
+  --color-line: var(--color-light);     /* white role (borders, lines) = our light */
 
   /* Font — Pliant (Google Fonts, weights 100–900) */
   --font-sans: "Pliant", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
@@ -21,33 +32,146 @@
 
 /* Scheme 1 = default (black) — persisted state only, no visual change */
 html[data-theme="1"] {
-  --color-bg: #0f0f0e;
-  --color-fg: #e1e1d5;
-  --color-action: #f92524;
-  --color-line: #e1e1d5;
+  --color-bg: var(--color-ink);
+  --color-fg: var(--color-light);
+  --color-action: var(--color-red);
+  --color-line: var(--color-light);
 }
 
 /* Scheme 2: red */
 html[data-theme="2"] {
-  --color-bg: #f92524;
-  --color-fg: #e1e1d5;
-  --color-action: #0f0f0e;
-  --color-line: #e1e1d5;
+  --color-bg: var(--color-red);
+  --color-fg: var(--color-light);
+  --color-action: var(--color-ink);
+  --color-line: var(--color-light);
+  --color-bg-secondary: var(--color-background-red);
 }
 
 /* Scheme 3: our light (white) */
 html[data-theme="3"] {
-  --color-bg: #e1e1d5;
-  --color-fg: #0f0f0e;
-  --color-action: #f92524;
-  --color-line: #0f0f0e;
+  --color-bg: var(--color-light);
+  --color-fg: var(--color-ink);
+  --color-action: var(--color-red);
+  --color-line: var(--color-ink);
+  --color-bg-secondary: var(--color-background-white);
+}
+
+/* Editorial hierarchy follows the active palette. */
+:root {
+  --color-fg-soft: color-mix(in srgb, var(--color-fg) 60%, transparent);
+  --color-fg-faint: color-mix(in srgb, var(--color-fg) 30%, transparent);
+  --color-fill-subtle: color-mix(in srgb, var(--color-fg) 10%, transparent);
+  --color-editorial-secondary: color-mix(in srgb, var(--color-fg) 78%, transparent);
+  --color-editorial-rule: var(--color-fg-faint);
+  --rule-subtle: 1px solid var(--color-editorial-rule);
+  --rule-regular: 1px solid color-mix(in srgb, var(--color-fg) 60%, transparent);
+  --rule-strong: 2px solid var(--color-fg);
+}
+
+.secondary-surface {
+  display: flow-root;
+  background-color: var(--color-bg-secondary);
+  transition: background-color 0.4s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-scroll-rules [data-scroll-rule] {
+    --scroll-rule-top-offset: var(--scroll-rule-top-progress, 0%);
+    --scroll-rule-bottom-offset: var(--scroll-rule-bottom-progress, 0%);
+    background-image:
+      linear-gradient(to right, var(--color-fg-soft) var(--scroll-rule-top-offset), var(--color-fill-subtle) var(--scroll-rule-top-offset)),
+      linear-gradient(to right, var(--color-fg-soft) var(--scroll-rule-bottom-offset), var(--color-fill-subtle) var(--scroll-rule-bottom-offset));
+    background-size: 100% var(--scroll-rule-top-size, 0px), 100% var(--scroll-rule-bottom-size, 0px);
+    background-position: left top, left bottom;
+    background-origin: border-box;
+    background-repeat: no-repeat;
+  }
+  .has-scroll-rules [data-scroll-rule]:is([data-scroll-rule="top"], [data-scroll-rule="both"]) {
+    --scroll-rule-top-size: var(--scroll-rule-weight, 1px);
+    border-block-start-color: transparent;
+  }
+  .has-scroll-rules [data-scroll-rule]:is([data-scroll-rule="bottom"], [data-scroll-rule="both"]) {
+    --scroll-rule-bottom-size: var(--scroll-rule-weight, 1px);
+    border-block-end-color: transparent;
+  }
+}
+
+:is(.link-sweep, .text-link, .policy-copy a) {
+  --link-rest-color: transparent;
+  padding-block-end: 0.19em;
+  background-image: linear-gradient(currentColor, currentColor),
+    linear-gradient(var(--link-rest-color), var(--link-rest-color));
+  background-repeat: no-repeat;
+  background-position: right bottom, left bottom;
+  background-size: 0 1px, 100% 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 750ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+:is(.text-link, .policy-copy a) {
+  --link-rest-color: color-mix(in srgb, currentColor 60%, transparent);
+}
+:is(.link-sweep, .text-link, .policy-copy a):is(:hover, :focus-visible),
+a:is(:hover, :focus-visible) > .link-sweep {
+  background-position: left bottom;
+  background-size: 100% 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.link-sweep, .text-link, .policy-copy a) { transition: none; }
+}
+
+.editorial-list > li {
+  position: relative;
+  break-inside: avoid;
+  padding-block: 0.16em;
+  padding-inline-start: 1.25em;
+}
+.editorial-list > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(0.16em + (1lh - 0.5em) / 2);
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  background: currentColor;
 }
 
 /* ---------------------------------------------------------------
    Spacing
    --------------------------------------------------------------- */
 :root {
-  --spacing-page: 24px; /* left/right padding (content from edges) */
+  /* Each ramp contributes 0 to 1px between adjacent widths.
+     390 → 768 → 1440 → 1920. Values stay bounded outside this range. */
+  --ramp-sm: clamp(0px, (100vw - 390px) / 378, 1px);
+  --ramp-md: clamp(0px, (100vw - 768px) / 672, 1px);
+  --ramp-lg: clamp(0px, (100vw - 1440px) / 480, 1px);
+  --spacing-page: 24px;
+  --spacing-header-controls: 8px;
+  --spacing-gutter: calc(12px + 4 * var(--ramp-sm) + 8 * var(--ramp-md) + 8 * var(--ramp-lg));
+  --section-column-gap: calc(var(--spacing-gutter) * 1.75);
+  --section-content-start: calc((100% + var(--section-column-gap)) / 3);
+  --section-columns: minmax(0, calc(var(--section-content-start) - var(--section-column-gap))) minmax(0, 1fr);
+  --spacing-section: calc(80px + 32 * var(--ramp-sm) + 48 * var(--ramp-md) + 48 * var(--ramp-lg));
+  --spacing-content: calc(32px + 8 * var(--ramp-sm) + 24 * var(--ramp-md) + 16 * var(--ramp-lg));
+  --spacing-small: calc(12px + 4 * var(--ramp-sm) + 4 * var(--ramp-md) + 4 * var(--ramp-lg));
+  --hero-gap: min(var(--spacing-content), 40px);
+  --hero-inset: min(var(--spacing-section) / 2, 64px);
+  --reading-width: 54ch;
+  --button-height: 48px;
+  --button-height-small: 24px;
+  --header-controls-height: 36px;
+}
+
+@media (width >= 500px) {
+  :root { --spacing-header-controls: 16px; }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --button-height: 56px;
+    --button-height-small: 26px;
+    --header-controls-height: 40px;
+  }
 }
 
 /* ---------------------------------------------------------------
@@ -78,18 +202,7 @@ footer * {
 }
 
 /* Secondary CTA hover (white role) */
-.cta-secondary:hover {
-  background-color: color-mix(in srgb, var(--color-line) 10%, transparent);
-}
-
-/* Footer "copy" button — same outline hover as the secondary CTA */
-.email-copy {
-  cursor: pointer;
-  transition: background-color 0.3s ease, color 0.4s ease,
-    border-color 0.4s ease;
-}
-
-.email-copy:hover {
+.cta-secondary:not(:disabled):hover {
   background-color: color-mix(in srgb, var(--color-line) 10%, transparent);
 }
 
@@ -102,11 +215,18 @@ footer * {
   background: none;
   cursor: pointer;
   color: var(--color-fg);
-  transition: transform 0.5s cubic-bezier(0.86, 0, 0.07, 1);
 }
 
-.theme-switch:hover {
-  transform: rotate(90deg);
+.asterisk-icon {
+  display: block;
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .asterisk-icon { transition: transform 0.5s cubic-bezier(0.86, 0, 0.07, 1); }
+  :is(.theme-switch, .editorial-mark):hover .asterisk-icon { transform: rotate(90deg); }
 }
 
 /* ---------------------------------------------------------------
@@ -119,14 +239,13 @@ footer * {
   mask: var(--icon) no-repeat center / contain;
 }
 
-/* Logo exception: red on black (default/1) and light (3) backgrounds;
-   light (fg) logo on red (2) background */
-html:not([data-theme="2"]) .logo {
-  color: #f92524;
+/* The logo uses Light on Red and the accent on the other themes. */
+.logo {
+  color: var(--color-action);
 }
 
 html[data-theme="2"] .logo {
-  color: var(--color-fg);
+  color: var(--color-light);
 }
 
 /* ---------------------------------------------------------------
@@ -135,16 +254,23 @@ html[data-theme="2"] .logo {
    --------------------------------------------------------------- */
 .cta {
   position: relative;
+  block-size: var(--button-height);
   overflow: hidden;
   white-space: nowrap;
 }
 
-.cta-label {
-  translate: -0.5em 0;
-  transition: translate 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+.cta-compact {
+  block-size: var(--header-controls-height);
+  flex: none;
+  padding-inline: 2em; /* Reserve a 0.5em gap with either arrow visible. */
 }
 
-.cta:hover .cta-label {
+.cta-label {
+  translate: -0.5em 0;
+  transition: translate var(--motion-arrow-swap);
+}
+
+.cta:is(:not(:disabled), [type="submit"]):hover .cta-label {
   translate: 0.5em 0;
 }
 
@@ -153,7 +279,7 @@ html[data-theme="2"] .logo {
   top: 50%;
   height: 1em; /* arrow height = font size (proportional) */
   width: 1em;
-  transition: translate 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+  transition: translate var(--motion-arrow-swap);
 }
 
 .cta-arrow-left {
@@ -161,7 +287,7 @@ html[data-theme="2"] .logo {
   translate: -2.5em -50%;
 }
 
-.cta:hover .cta-arrow-left {
+.cta:is(:not(:disabled), [type="submit"]):hover .cta-arrow-left {
   translate: 1em -50%; /* gap label↔arrow equals the resting gap (padding − 1.5em) */
 }
 
@@ -170,7 +296,7 @@ html[data-theme="2"] .logo {
   translate: -1em -50%;
 }
 
-.cta:hover .cta-arrow-right {
+.cta:is(:not(:disabled), [type="submit"]):hover .cta-arrow-right {
   translate: 1.25em -50%;
 }
 
@@ -222,29 +348,17 @@ html[data-theme="2"] .logo {
   }
 }
 
-.eyebrow {
-  font-size: 16px;
-  font-weight: 500;
-}
-
 .hero-description {
   max-width: 56ch;
-  font-size: 20px;
-  line-height: 1.3;
 }
 
-button.cta {
+button.cta:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+button.cta:not(:disabled) {
   cursor: pointer;
-}
-
-@media (width >= 48rem) {
-  .eyebrow {
-    font-size: 18px;
-  }
-
-  .hero-description {
-    font-size: 24px;
-  }
 }
 
 .cta-copy-label {

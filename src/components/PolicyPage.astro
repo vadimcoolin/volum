@@ -1,0 +1,42 @@
+---
+import TechnicalLayout from '../layouts/TechnicalLayout.astro';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<TechnicalLayout {title} {description}>
+  <div class="policy">
+    <div class="policy-heading">
+      <h1 class="type-heading-xl">{title}</h1>
+      <p class="type-body-l">{description}</p>
+    </div>
+    <div class="policy-copy type-body-m">
+      <slot />
+    </div>
+  </div>
+</TechnicalLayout>
+
+<style>
+  .policy {
+    display: grid;
+    gap: var(--spacing-content);
+    align-items: start;
+  }
+  .policy-heading, .policy-copy, .policy-copy :global(section) {
+    display: grid;
+    gap: var(--spacing-small);
+    align-content: start;
+  }
+  .policy-heading p { max-inline-size: 28ch; text-wrap: pretty; }
+  .policy-copy { gap: var(--spacing-content); }
+  .policy-copy :global(section) {
+    max-inline-size: 64ch;
+    padding-block-start: var(--spacing-small);
+    border-block-start: var(--rule-regular);
+    overflow-wrap: anywhere;
+  }
+  .policy-copy :global(p) { text-wrap: pretty; }
+  @media (width >= 64rem) {
+    .policy { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  }
+</style>

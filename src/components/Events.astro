@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import eventPhotos from '../assets/events.png';
+import ContentSection from './ContentSection.astro';
+import ContactLink from './ContactLink.astro';
+
+const events = [
+  { title: 'VOLUM UP', position: '0% 0%', text: 'Conferences and closed events on deals, growth and change.' },
+  { title: 'M&A TALKS', position: '100% 0%', text: 'Conversations with dealmakers, investors and advisers on how deals are prepared, closed and integrated.' },
+  { title: 'ROUND TABLES', position: '0% 100%', text: 'Small closed discussions where founders, owners and investors work through one topic together.' },
+  { title: 'FUCKUPS STORIES', position: '100% 100%', text: 'Small quarterly gatherings where leaders share what went wrong and what they learned.' },
+];
+---
+<ContentSection id="events" index="10" label="Events" title="Events" intro="Open conversations for founders, owners and investors.">
+  <ContactLink slot="action" secondary disabled>See upcoming events</ContactLink>
+  <div slot="feature">
+    <div class="programme">
+      {events.map(({ title, position, text }) => (
+        <article>
+          <div class="poster">
+            <h3 class="type-body-l">{title}</h3>
+            <div class="scene">
+              <Image src={eventPhotos} alt="" style={{ transformOrigin: position }} />
+            </div>
+          </div>
+          <p class="type-body-m">{text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</ContentSection>
+
+<style>
+  .programme {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-content) var(--spacing-gutter);
+  }
+  article { min-inline-size: 0; container-type: inline-size; }
+  :global(html[data-theme="2"]) .programme {
+    --poster-accent-ink: var(--color-light);
+    --poster-accent-blend: screen;
+  }
+  :global(html[data-theme="3"]) .programme {
+    --poster-base-ink: var(--color-light);
+    --poster-base-blend: screen;
+  }
+  .poster {
+    background: var(--poster-paper, var(--color-fg));
+    color: var(--poster-ink, var(--poster-base-ink, var(--color-ink)));
+    isolation: isolate;
+  }
+  article:last-child {
+    --poster-paper: var(--color-action);
+    --poster-ink: var(--poster-accent-ink, var(--color-ink));
+    --poster-photo-blend: var(--poster-accent-blend, multiply);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .programme:has(> article:hover) > article:last-child:not(:hover) {
+      --poster-paper: var(--color-fg);
+      --poster-ink: var(--poster-base-ink, var(--color-ink));
+      --poster-photo-blend: var(--poster-base-blend, multiply);
+    }
+    article:hover {
+      --poster-paper: var(--color-action);
+      --poster-ink: var(--poster-accent-ink, var(--color-ink));
+      --poster-photo-blend: var(--poster-accent-blend, multiply);
+    }
+  }
+  h3 {
+    height: 42cqi;
+    padding: 4cqi;
+    font-size: clamp(0.875rem, 7cqi, 1.5rem);
+    line-height: 0.96;
+    font-weight: 600;
+    font-stretch: 105%;
+    overflow-wrap: normal;
+  }
+  .scene { overflow: hidden; aspect-ratio: 1; mix-blend-mode: var(--poster-photo-blend, var(--poster-base-blend, multiply)); }
+  .scene img { width: 100%; height: 100%; transform: scale(2.01); }
+  p { margin-block-start: var(--spacing-small); text-wrap: pretty; }
+  @media (width >= 56rem) {
+    .programme { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

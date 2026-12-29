@@ -1,0 +1,38 @@
+---
+import Marquee from './Marquee.astro';
+const base = import.meta.env.BASE_URL;
+const statement = 'We make 1+1 add up.';
+---
+<section id="tagline" aria-labelledby="tagline-title" tabindex="-1">
+  <Marquee id="tagline" label="Moving tagline">
+    <h2 slot="fallback" class="type-tagline tagline-title" id="tagline-title">{statement}</h2>
+    {[0, 1].map(() => (
+      <div class="tagline-item type-tagline">
+        <span>{statement}</span>
+        <span class="tagline-star mask-icon" style={`--icon: url(${base}asterisk.svg)`}></span>
+      </div>
+    ))}
+  </Marquee>
+</section>
+
+<style>
+  section {
+    padding-block: calc(var(--spacing-section) / 3);
+    scroll-margin-block-start: var(--site-header-height, 0px);
+  }
+  .tagline-title { margin-inline: var(--spacing-page); text-wrap: balance; }
+  .tagline-item {
+    display: flex;
+    align-items: center;
+    padding-block: 0.08em;
+    gap: 0.5em;
+    padding-inline-end: 0.5em;
+  }
+  .tagline-star {
+    flex: none;
+    inline-size: 0.64em;
+    aspect-ratio: 1;
+    color: color-mix(in srgb, var(--color-fg) 40%, transparent);
+    rotate: var(--tagline-rotation, 0deg);
+  }
+</style>

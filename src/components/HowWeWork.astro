@@ -1,0 +1,87 @@
+---
+import ContentSection from './ContentSection.astro';
+
+const models = [
+  {
+    role: "Advisory",
+    title: "Clear direction",
+    description: "Senior advisers help owners and boards choose the deal, the partner or the change, and plan how to get there.",
+    fit: "deciding before you commit.",
+  },
+  {
+    role: "Embedded roles",
+    title: "Named roles inside your business",
+    description: "Our senior people join your team in a defined role, such as deal lead, integration lead or programme director, with clear responsibility and authority.",
+    fit: "a deal or change that needs one accountable lead.",
+  },
+  {
+    role: "Embedded teams",
+    title: "A small team working towards your goals",
+    description: "For larger deals and changes, a team of our partners works inside your organisation alongside your people until the agreed results are in place.",
+    fit: "complex integration or transformation across countries.",
+  },
+];
+---
+<ContentSection
+  id="how"
+  index="05"
+  label="How we work"
+  title="How we work"
+  intro="We agree the role first, then the result we are responsible for. Our people work inside your business, not next to it."
+>
+  <div class="work-models">
+    {models.map(({ role, title, description, fit }) => (
+      <article class="work-model" data-scroll-rule="top">
+        <p class="type-label type-editorial-label model-label">{role}</p>
+        <h3 class="type-heading-m">{title}</h3>
+        <p class="type-body-m model-description">{description}</p>
+        <p class="type-body-s model-fit"><strong>Best for:</strong>{' '}{fit}</p>
+      </article>
+    ))}
+  </div>
+</ContentSection>
+
+<style>
+  .work-models {
+    display: grid;
+    gap: calc(var(--spacing-content) * 0.8);
+  }
+  .work-model {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-small) var(--spacing-content);
+    align-content: start;
+    padding-block-start: var(--spacing-small);
+    border-block-start: var(--rule-regular);
+  }
+  .model-label {
+    justify-self: start;
+    padding: 0.4em 1.4em;
+    border-radius: 100vw;
+    background: var(--color-fill-subtle);
+    color: var(--color-fg);
+  }
+  h3 { text-wrap: balance; }
+  .model-description, .model-fit {
+    text-wrap: pretty;
+  }
+  .model-fit {
+    inline-size: 100%;
+    color: var(--color-editorial-secondary);
+  }
+  .model-fit::before {
+    content: "";
+    display: inline-block;
+    width: 1.6em;
+    height: 0.8em;
+    margin-inline-end: 0.65em;
+    vertical-align: baseline;
+    background: radial-gradient(circle closest-side at 25% 50%, var(--color-fg) 99%, transparent),
+      radial-gradient(circle closest-side at 75% 50%, transparent 76%, var(--color-fg) 80% 98%, transparent);
+  }
+  .model-fit strong {
+    color: var(--color-fg);
+    font-weight: 525;
+  }
+
+</style>

@@ -1,0 +1,203 @@
+---
+import ContactLink from './ContactLink.astro';
+import ContentSection from './ContentSection.astro';
+
+const practices = [
+  {
+    id: 'ma-investments',
+    name: 'M&A & Investments',
+    summary: 'Buyers, sellers and investors matched on strategy and fit, with clear terms and an integration that delivers value after closing.',
+    groups: [
+      {
+        title: 'Before and during the deal',
+        items: [
+          'Buy-side target search',
+          'Sell-side buyer and investor search',
+          'Investment readiness',
+          'Capital raising support',
+          'Deal origination and matching',
+          'Transaction coordination',
+          'Negotiation support',
+          'Integration readiness',
+        ],
+      },
+      {
+        title: 'After the deal',
+        items: [
+          'Day 1 and Day 100 planning',
+          'Post-merger integration (PMI)',
+          'Carve-outs and separations',
+          'IMO / PMO leadership',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'transformation',
+    name: 'Transformation & Strategic Execution',
+    summary: 'Senior people take real roles in complex internal change until teams know who owns the decisions and new processes and systems work day to day.',
+    groups: [
+      {
+        title: '',
+        items: [
+          'Business transformation and optimisation',
+          'Operating model transformation',
+          'Process improvement',
+          'Complex programme management',
+          'PMO and governance',
+          'Organisational change',
+          'Strategic execution',
+          'Change management',
+          'Business mediation',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'volum-network-practice',
+    name: 'Volum Network',
+    summary: 'A carefully selected network where members find relevant people and prepare for growth, investment or exit, before any deal is needed.',
+    groups: [],
+    action: 'Explore the Network',
+  },
+];
+---
+<ContentSection
+  id="practices"
+  index="04"
+  label="Practices"
+  title="Our practices"
+  intro="Three practices, one partner. Each can stand alone or connect with the others when a deal or change needs it."
+>
+  <ContactLink slot="action" href="#contact">Discuss your project</ContactLink>
+  <div class="practice-list" slot="feature">
+    {practices.map(({ id, name, summary, groups, action }, i) => (
+      <article id={id} tabindex="-1" data-scroll-rule="top">
+        <span class="number type-number">{String(i + 1).padStart(2, '0')}</span>
+        <div class="details">
+          <h3 class="type-heading-m">{name}</h3>
+          <p class="type-body-l">{summary}</p>
+          {groups.length > 0 && (
+            <div class:list={['services', groups.length > 1 ? 'phases' : 'single-group']}>
+              {groups.map(({ title, items }, phase) => (
+                <div data-scroll-rule={title ? 'top' : undefined}>
+                  {title && (
+                    <h4 class="type-heading-s">
+                      <span class="type-label phase-index" aria-hidden="true">{phase === 0 ? 'A' : 'B'}</span>
+                      {title}
+                    </h4>
+                  )}
+                  <ul class="type-body-m editorial-list" role="list">
+                    {items.map(item => <li>{item}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+          {action && <ContactLink secondary href={import.meta.env.BASE_URL + '#network'}>{action}</ContactLink>}
+        </div>
+      </article>
+    ))}
+  </div>
+</ContentSection>
+
+<style>
+  .practice-list {
+    display: grid;
+    gap: var(--spacing-content);
+  }
+  article {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--spacing-gutter);
+    align-items: start;
+    scroll-margin-block-start: var(--site-header-height, 0px);
+    padding-block-start: var(--spacing-small);
+    border-block-start: var(--rule-regular);
+  }
+  .number {
+    justify-self: start;
+    /* Reserve the same rail for narrower (01) and wider (02) on tablets. */
+    min-inline-size: 1.72em;
+    margin-block-start: -0.06em;
+  }
+  .details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--spacing-small);
+    container: practice / inline-size;
+  }
+  h3 { text-wrap: pretty; }
+  p {
+    max-inline-size: var(--reading-width);
+    text-wrap: pretty;
+  }
+  .services {
+    display: grid;
+    inline-size: 100%;
+    gap: var(--spacing-small) var(--spacing-gutter);
+  }
+  .services li { padding-block: 0.4em; }
+  .services li::before { inset-block-start: calc(0.4em + (1lh - 0.5em) / 2); }
+  .phases {
+    gap: var(--spacing-content) var(--spacing-gutter);
+    margin-block-start: calc(var(--spacing-small) / 2);
+  }
+  .phases > div {
+    border-block-start: var(--rule-regular);
+    padding-block-start: calc(var(--spacing-small) / 2);
+  }
+  h4 {
+    display: flex;
+    align-items: start;
+    gap: 0.45em;
+    margin-block-end: calc(var(--spacing-small) / 2);
+    text-wrap: pretty;
+  }
+  .phase-index {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-fill-subtle);
+  }
+  @container practice (width >= 37rem) {
+    .phases {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: calc(var(--spacing-small) / 2);
+    }
+    .phases h4 { margin-block-end: 0; }
+    .phases > div {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+    .single-group ul {
+      columns: 2;
+      column-gap: var(--spacing-gutter);
+    }
+  }
+  @media (width >= 64rem) {
+    article {
+      grid-template-columns: var(--section-columns);
+      column-gap: var(--section-column-gap);
+    }
+    .details > p { max-inline-size: none; }
+    .phase-index { inline-size: 3.5rem; }
+  }
+  @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+    .number {
+      position: sticky;
+      inset-block-start: clamp(5rem, 19svh, 12rem);
+    }
+  }
+  @media (width < 36rem) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5em;
+    }
+  }
+</style>

@@ -1,0 +1,166 @@
+/* Use the holding page fit, with room for the word and inline mark on narrow screens. */
+.type-display {
+  --display-width: calc(100vw - var(--spacing-page) * 2 - 18px);
+  font-size: min(
+    max(clamp(1.8rem, (100vw - 40px) / 8.8, 2.75rem), var(--display-width) / 12.45),
+    100cqi / 8.95
+  );
+  font-weight: 700;
+  font-stretch: 120%;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+/* Section headings scale between 390px and 1440px. */
+.type-heading-xl {
+  font-size: clamp(2.125rem, 1.057rem + 4.381vw, 5rem);
+  font-weight: 525;
+  font-stretch: 110%;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.type-heading-l {
+  font-size: clamp(2.125rem, 1.43rem + 2.857vw, 4rem);
+  font-weight: 525;
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+.type-heading-m {
+  font-size: clamp(1.5rem, 1.129rem + 1.524vw, 2.5rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.type-heading-s {
+  font-size: clamp(1.375rem, 1.143rem + 0.952vw, 2rem);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+/* Body sizes reach their upper limits at 1190px. */
+.hero-description {
+  font-size: clamp(1.25rem, 1.128rem + 0.5vw, 1.5rem);
+  font-weight: 375;
+  line-height: 1.3;
+}
+
+.type-body-l {
+  font-size: clamp(1.375rem, 1.3rem + 0.25vw, 1.5rem);
+  font-weight: 375;
+  line-height: 1.25;
+}
+
+.type-body-m {
+  font-size: clamp(1rem, 0.939rem + 0.25vw, 1.125rem);
+  font-weight: 380;
+  line-height: 1.45;
+}
+
+.type-body-s {
+  font-size: clamp(0.875rem, 0.814rem + 0.25vw, 1rem);
+  font-weight: 390;
+  line-height: 1.5;
+}
+
+.type-caption {
+  font-size: 13px;
+  font-weight: 395;
+  line-height: 1.35;
+}
+
+.eyebrow,
+.type-nav,
+.type-button {
+  font-size: 16px;
+  font-weight: 435;
+  line-height: 1.5;
+}
+
+.type-button { font-weight: 465; }
+
+.type-label {
+  font-size: 14px;
+  font-weight: 435;
+  line-height: 1.3;
+}
+
+.type-label.type-editorial-label {
+  color: var(--color-editorial-secondary);
+  font-size: clamp(0.75rem, 0.71rem + 0.16vw, 0.875rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.type-micro {
+  font-size: 12px;
+  font-weight: 465;
+  line-height: 1;
+}
+
+.section-label { display: flex; align-items: baseline; gap: 0.8em; }
+
+.type-index {
+  color: var(--color-fg);
+  font-weight: 560;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.type-mission {
+  /* Keep the inline mark at its previous size as the mission grows. */
+  --mission-mark-size: clamp(2rem, max(1rem + 3.4vw, 4.84vw), 4.5rem) * 0.38;
+  font-size: max(2.25rem, 1.5rem + 3.6vw, 6.52vw, 7.16vw - 0.48rem);
+  font-weight: 525;
+  font-stretch: 108%;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.type-number {
+  font-size: clamp(2.5rem, 1.35rem + 4.65vw, 6.75rem);
+  font-weight: 360;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.type-number::before, .type-number::after { font-weight: 230; }
+.type-number::before { content: "(" / ""; }
+.type-number::after { content: ")" / ""; }
+
+.type-quote {
+  font-size: clamp(1.375rem, 1.05rem + 1.333vw, 2.25rem);
+  font-weight: 375;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.type-tagline {
+  font-size: max(3rem, 7.2vw);
+  font-weight: 570;
+  font-stretch: 110%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.type-statement {
+  font-size: clamp(2rem, 0.793rem + 4.952vw, 5.25rem);
+  font-weight: 525;
+  font-stretch: 120%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+@media (width >= 48rem) {
+  .eyebrow, .type-nav, .type-button { font-size: 18px; }
+  .type-label { font-size: 16px; }
+  .type-caption { font-size: 14px; }
+  .type-micro { font-size: 13px; }
+}

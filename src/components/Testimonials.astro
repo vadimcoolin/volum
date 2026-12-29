@@ -1,0 +1,72 @@
+---
+import ContentSection from './ContentSection.astro';
+import SlideControls from './SlideControls.astro';
+import testimonials from './testimonials.json';
+---
+<ContentSection id="testimonials" index="08" label="Testimonials" title="What clients and partners say">
+  <div class="quote-nav">
+    <span class="mark" aria-hidden="true">“</span>
+    <span class="type-label" id="quote-count" hidden></span>
+    <SlideControls target="quotes" label="testimonial" />
+  </div>
+  <div id="quotes" aria-live="polite" aria-atomic="true">
+    {testimonials.map(({ quote, name, role }) => (
+      <figure>
+        <blockquote>
+          {quote.map((paragraph) => (
+            <p class="type-body-l">{paragraph}</p>
+          ))}
+        </blockquote>
+        <figcaption>
+          <strong class="type-body-m">{name}</strong>
+          <span class="type-body-s">{role}</span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</ContentSection>
+
+<style>
+  .quote-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-small);
+    margin-block-end: var(--spacing-small);
+  }
+  .mark {
+    color: var(--color-action);
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: 0.87;
+    block-size: 0.38em;
+    font-weight: 560;
+  }
+  #quote-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  #quotes { display: grid; gap: var(--spacing-content); }
+  /* All slides size one grid cell, including after fonts load or the viewport changes. */
+  #quotes[data-ready] figure { grid-area: 1 / 1; }
+  figure[aria-hidden="true"] { visibility: hidden; }
+  figure { display: flex; flex-direction: column; align-items: start; }
+  blockquote { display: grid; gap: 0.55em; text-wrap: pretty; }
+  figcaption { display: grid; margin-block-start: var(--spacing-gutter); }
+  strong { font-weight: 560; }
+  figcaption span { color: var(--color-editorial-secondary); }
+</style>
+
+<script>
+  const figures = document.querySelectorAll<HTMLElement>('#quotes figure');
+  const controls = document.querySelector<HTMLElement>('#testimonials .controls')!;
+  const counter = document.querySelector<HTMLElement>('#quote-count')!;
+  const [previous, next] = controls.querySelectorAll('button');
+  let current = 0;
+  function showQuote(index: number) {
+    current = (index + figures.length) % figures.length;
+    figures.forEach((figure, i) => figure.setAttribute('aria-hidden', String(i !== current)));
+    counter.textContent = (current + 1) + ' — ' + figures.length;
+  }
+  previous.addEventListener('click', () => showQuote(current - 1));
+  next.addEventListener('click', () => showQuote(current + 1));
+  showQuote(0);
+  document.querySelector('#quotes')!.setAttribute('data-ready', '');
+  controls.hidden = counter.hidden = false;
+</script>

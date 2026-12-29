@@ -4,11 +4,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  indexable?: boolean;
 }
 
 const {
   title = 'Volum',
   description = 'Your Partner in Deals and Business Change.',
+  indexable = true,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
@@ -23,6 +25,7 @@ const ogImage = new URL(`${base}opengraph.png`, Astro.site ?? Astro.url.origin);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {(!indexable || import.meta.env.VOLUM_PREVIEW === 'true') && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Open Graph (absolute URLs — required by LinkedIn/Facebook/WhatsApp) -->
@@ -53,8 +56,17 @@ const ogImage = new URL(`${base}opengraph.png`, Astro.site ?? Astro.url.origin);
     <!-- Apply persisted color scheme before first paint (no flash) -->
     <script is:inline>
       (function () {
-        var t = localStorage.getItem('volum-theme');
-        if (t) document.documentElement.dataset.theme = t;
+        let theme;
+        try {
+          theme = sessionStorage.getItem('volum-theme');
+        } catch {}
+        try {
+          theme ||= localStorage.getItem('volum-remembered-theme');
+          localStorage.removeItem('volum-theme');
+        } catch {}
+        if (theme === '1' || theme === '2' || theme === '3') {
+          document.documentElement.dataset.theme = theme;
+        }
       })();
     </script>
 
@@ -73,6 +85,8 @@ const ogImage = new URL(`${base}opengraph.png`, Astro.site ?? Astro.url.origin);
       // Smooth scroll — Lenis (same engine as plusthreeeightzero)
       import Lenis from 'lenis';
       import '../lib/copy-email';
+      import '../lib/theme';
+      import '../lib/scroll-rules';
 
       const lenis = new Lenis({
         duration: 1.2,

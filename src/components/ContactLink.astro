@@ -1,24 +1,62 @@
 ---
-interface Props { href?: string; secondary?: boolean }
-const { href, secondary = false } = Astro.props;
+interface Props { href?: string; secondary?: boolean; compact?: boolean; disabled?: boolean; submit?: boolean }
+const { href, secondary = false, compact = false, disabled = false, submit = false } = Astro.props;
 const Tag = href ? 'a' : 'button';
+const copiesEmail = !href && !disabled && !submit;
 const copiedText = 'Email copied';
 const base = import.meta.env.BASE_URL;
 ---
 <Tag
   href={href}
-  type={href ? undefined : 'button'}
-  data-copy-email={href ? undefined : ''}
+  type={href ? undefined : submit ? 'submit' : 'button'}
+  disabled={disabled}
+  data-copy-email={copiesEmail ? '' : undefined}
   class:list={[
-  'cta flex h-12 items-center rounded-full px-8 text-[16px] font-medium text-[var(--color-fg)] md:h-14 md:px-10 md:text-[18px]',
-  secondary ? 'cta-secondary border border-[var(--color-line)]' : 'bg-[var(--color-action)]'
-]}>
+    'cta type-button flex items-center rounded-full text-[var(--color-fg)]',
+    compact ? 'cta-compact' : 'px-8 md:px-10',
+    secondary ? 'cta-secondary border border-[var(--color-line)]' : 'bg-[var(--color-action)]'
+  ]}
+>
   <span
-    class:list={['cta-label', { 'cta-copy-label': !href }]}
-    data-copy-label={href ? undefined : ''}
-    data-copied-text={href ? undefined : copiedText}
-    aria-live={href ? undefined : 'polite'}
-  ><slot /></span>
+    class:list={['cta-label', { 'cta-copy-label': copiesEmail, 'cta-submit-label': submit }]}
+    data-copy-label={copiesEmail ? '' : undefined}
+    data-copied-text={copiesEmail ? copiedText : undefined}
+    aria-live={copiesEmail ? 'polite' : undefined}
+  >
+    {submit ? (
+      <>
+        <span data-button-label="idle" aria-hidden="false"><slot /></span>
+        <span data-button-label="pending" aria-hidden="true">Sending…</span>
+        <span data-button-label="sent" aria-hidden="true">Sent</span>
+      </>
+    ) : <slot />}
+  </span>
   <span class="cta-arrow cta-arrow-left mask-icon" style={`--icon: url(${base}arrow.svg)`} aria-hidden="true"></span>
   <span class="cta-arrow cta-arrow-right mask-icon" style={`--icon: url(${base}arrow.svg)`} aria-hidden="true"></span>
 </Tag>
+
+<style>
+  .cta-submit-label {
+    display: inline-grid;
+    flex: none;
+    inline-size: 5em;
+    text-align: center;
+  }
+  .cta-submit-label > span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 220ms ease, visibility 0s linear 220ms;
+  }
+  .cta-submit-label > [aria-hidden="false"] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .cta[type="submit"][data-submit-state]:disabled { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-submit-label,
+    .cta-submit-label > span,
+    .cta[type="submit"] .cta-arrow { transition: none; }
+  }
+</style>

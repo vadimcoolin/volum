@@ -1,0 +1,92 @@
+---
+import ContentSection from './ContentSection.astro';
+const base = import.meta.env.BASE_URL;
+const reasons = [
+  {
+    label: 'Continuity',
+    title: 'The same partner before and after closing.',
+    body: 'The people who helped choose the buyer, target or investor stay after closing. Nothing gets lost between the people who made the deal and the people who make it work.',
+  },
+  {
+    label: 'Involvement',
+    title: 'Senior people. Plans put into practice.',
+    body: 'Our senior people take key roles inside your business. They stay responsible until the agreed changes are in place and working.',
+  },
+  {
+    label: 'People',
+    title: 'Different teams. One clear direction.',
+    body: 'We lead difficult conversations across teams, countries and cultures, using negotiation and mediation where needed. People understand what has been agreed, what will change and what to expect next.',
+  },
+  {
+    label: 'Network',
+    title: 'Relationships before transactions.',
+    body: 'Volum Network connects founders and owners with carefully selected buyers, investors, dealmakers and experts. Members build relationships and find knowledge or partners for growth, investment or exit, whether or not a deal is under discussion.',
+  },
+];
+---
+<ContentSection
+  id="why"
+  index="03"
+  label="Why Volum"
+  title="Why clients choose Volum"
+  intro="Some advisers focus on closing the deal. Integrators focus on what comes after. Volum takes key roles inside both, from the first match through integration where needed. We bring the same hands-on approach to complex internal change, turning agreed decisions into work that gets done."
+>
+  <div class="reasons">
+    {reasons.map(({ label, title, body }) => (
+      <article data-scroll-rule="top">
+        <div class="reason-heading">
+          <p class="reason-label type-label type-editorial-label">
+            <span class="mask-icon" style={`--icon: url(${base}asterisk.svg)`} aria-hidden="true"></span>{label}
+          </p>
+          <h3 class="type-heading-s">{title}</h3>
+        </div>
+        <p class="type-body-m">{body}</p>
+      </article>
+    ))}
+  </div>
+</ContentSection>
+
+<style>
+  .reasons {
+    display: grid;
+    gap: calc(var(--spacing-content) * 0.8);
+    container: reasons / inline-size;
+  }
+  article {
+    display: grid;
+    gap: var(--spacing-small) var(--spacing-gutter);
+    align-items: start;
+    padding-block-start: var(--spacing-small);
+    border-block-start: var(--rule-regular);
+  }
+  .reason-heading {
+    display: grid;
+    gap: 0.4em;
+  }
+  .reason-label .mask-icon {
+    display: inline-block;
+    inline-size: 0.78em;
+    block-size: 0.78em;
+    margin-inline-end: 0.65em;
+    vertical-align: calc((1cap - 0.78em) / 2);
+    color: var(--color-action);
+  }
+  h3 {
+    max-inline-size: 22ch;
+    text-wrap: balance;
+  }
+  article > p {
+    max-inline-size: var(--reading-width);
+    text-wrap: pretty;
+  }
+  @container reasons (width >= 37rem) {
+    article {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+      min-block-size: clamp(9rem, 12vw, 12rem);
+      row-gap: 0.4em;
+      align-items: baseline;
+    }
+    .reason-heading { display: contents; }
+    .reason-label { grid-column: 1 / -1; }
+  }
+</style>
