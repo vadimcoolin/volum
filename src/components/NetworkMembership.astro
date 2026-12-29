@@ -14,7 +14,7 @@ const benefits = [
 <section id="network-membership" aria-labelledby="member-benefits-title">
   <div class="benefits">
     <h2 id="member-benefits-title" class="type-heading-l">What members get</h2>
-    <ul class="type-body-l" role="list">
+    <ul class="type-body-l" role="list" data-scroll-rule="both">
       {benefits.map(item => <li>{item}</li>)}
     </ul>
   </div>
@@ -50,6 +50,7 @@ const benefits = [
   h2, h3 { text-wrap: balance; }
 
   .benefits ul {
+    --scroll-rule-weight: 2px;
     border-block: var(--rule-strong);
   }
 

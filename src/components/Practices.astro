@@ -72,7 +72,7 @@ const practices = [
   <ContactLink slot="action" href="#contact">Discuss your project</ContactLink>
   <div class="practice-list" slot="feature">
     {practices.map(({ id, name, summary, groups, action }, i) => (
-      <article id={id} tabindex="-1">
+      <article id={id} tabindex="-1" data-scroll-rule="top">
         <span class="number type-number">{String(i + 1).padStart(2, '0')}</span>
         <div class="details">
           <h3 class="type-heading-m">{name}</h3>
@@ -80,7 +80,7 @@ const practices = [
           {groups.length > 0 && (
             <div class:list={['services', groups.length > 1 ? 'phases' : 'single-group']}>
               {groups.map(({ title, items }, phase) => (
-                <div>
+                <div data-scroll-rule={title ? 'top' : undefined}>
                   {title && (
                     <h4 class="type-heading-s">
                       <span class="type-label phase-index" aria-hidden="true">{phase === 0 ? 'A' : 'B'}</span>

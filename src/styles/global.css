@@ -15,6 +15,7 @@
   --color-background-white: #fcfcfa;
   --color-background-red: #c1201f;
   --color-bg-secondary: var(--color-background-dark);
+  --motion-arrow-swap: 0.5s cubic-bezier(0.86, 0, 0.07, 1);
 }
 
 @theme {
@@ -71,6 +72,28 @@ html[data-theme="3"] {
   display: flow-root;
   background-color: var(--color-bg-secondary);
   transition: background-color 0.4s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-scroll-rules [data-scroll-rule] {
+    --scroll-rule-top-offset: var(--scroll-rule-top-progress, 0%);
+    --scroll-rule-bottom-offset: var(--scroll-rule-bottom-progress, 0%);
+    background-image:
+      linear-gradient(to right, var(--color-fg-soft) var(--scroll-rule-top-offset), var(--color-fill-subtle) var(--scroll-rule-top-offset)),
+      linear-gradient(to right, var(--color-fg-soft) var(--scroll-rule-bottom-offset), var(--color-fill-subtle) var(--scroll-rule-bottom-offset));
+    background-size: 100% var(--scroll-rule-top-size, 0px), 100% var(--scroll-rule-bottom-size, 0px);
+    background-position: left top, left bottom;
+    background-origin: border-box;
+    background-repeat: no-repeat;
+  }
+  .has-scroll-rules [data-scroll-rule]:is([data-scroll-rule="top"], [data-scroll-rule="both"]) {
+    --scroll-rule-top-size: var(--scroll-rule-weight, 1px);
+    border-block-start-color: transparent;
+  }
+  .has-scroll-rules [data-scroll-rule]:is([data-scroll-rule="bottom"], [data-scroll-rule="both"]) {
+    --scroll-rule-bottom-size: var(--scroll-rule-weight, 1px);
+    border-block-end-color: transparent;
+  }
 }
 
 :is(.link-sweep, .text-link, .policy-copy a) {
@@ -244,7 +267,7 @@ html[data-theme="2"] .logo {
 
 .cta-label {
   translate: -0.5em 0;
-  transition: translate 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+  transition: translate var(--motion-arrow-swap);
 }
 
 .cta:is(:not(:disabled), [type="submit"]):hover .cta-label {
@@ -256,7 +279,7 @@ html[data-theme="2"] .logo {
   top: 50%;
   height: 1em; /* arrow height = font size (proportional) */
   width: 1em;
-  transition: translate 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+  transition: translate var(--motion-arrow-swap);
 }
 
 .cta-arrow-left {

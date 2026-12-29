@@ -33,7 +33,7 @@ const reasons = [
 >
   <div class="reasons">
     {reasons.map(({ label, title, body }) => (
-      <article>
+      <article data-scroll-rule="top">
         <div class="reason-heading">
           <p class="reason-label type-label type-editorial-label">
             <span class="mask-icon" style={`--icon: url(${base}asterisk.svg)`} aria-hidden="true"></span>{label}

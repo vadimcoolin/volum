@@ -93,4 +93,6 @@ Explore the Network remains disabled until its section is ready. Discuss your pr
 
 ## Motion and review
 
+Main horizontal dividers reveal from left to right as they move into view. The track uses 10% of the theme foreground and the revealed part uses 60%. Reduced motion keeps the original static rules.
+
 Text links draw an underline from the left and retract it toward the right. Theme 400ms, arrow swap and switch rotation 500ms, email sweep 600ms, copied state 1600ms. Verify all themes, keyboard focus, clipboard, and wrapping at 320, 499, 500, 768 and 1440px. Check contrast before extending CTA colors to body text.

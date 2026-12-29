@@ -35,7 +35,12 @@ const base = import.meta.env.BASE_URL;
           </div>
           <div class="form-field">
             <label class="type-label" for="contact-topic">Topic</label>
-            <select class="type-body-m" id="contact-topic" name="topic" aria-describedby="contact-topic-error">{contactTopics.map(topic => <option>{topic}</option>)}</select>
+            <div class="topic-select">
+              <select class="type-body-m" id="contact-topic" name="topic" aria-describedby="contact-topic-error">{contactTopics.map(topic => <option>{topic}</option>)}</select>
+              <svg class="topic-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="m3 6 5 5 5-5" />
+              </svg>
+            </div>
             <small class="type-body-s field-error" id="contact-topic-error" data-field-error="topic" hidden></small>
           </div>
         </div>
@@ -93,7 +98,22 @@ const base = import.meta.env.BASE_URL;
     background-color: var(--color-fill-subtle);
   }
   select option { background: var(--color-bg-secondary); color: var(--color-fg); }
-  select { appearance: auto; }
+  .topic-select { position: relative; }
+  select { appearance: none; padding-inline-end: 2.75em; }
+  .topic-chevron {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 1rem;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--color-fg);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  @media (forced-colors: active) {
+    select { appearance: auto; }
+    .topic-chevron { display: none; }
+  }
   textarea { resize: vertical; }
   :is(input, textarea, select):focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem var(--spacing-gutter); }
