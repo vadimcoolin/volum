@@ -51,7 +51,7 @@ const practices = [
           <li><a class="link-sweep" href={`${base}cookies/`}>Cookies</a></li>
         </ul>
       </nav>
-      <a class="link-sweep back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <a class="link-sweep back-to-top" href="#top">Back to top<span class="mask-icon top-arrow" style={`--icon: url(${base}arrow.svg)`} aria-hidden="true"></span></a>
     </div>
   </div>
 </footer>
@@ -78,7 +78,18 @@ const practices = [
   }
   .footer-email { column-gap: 0.65rem; }
   .footer-links { justify-content: space-between; }
-  .back-to-top { margin-inline-start: auto; white-space: nowrap; }
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+  .top-arrow {
+    inline-size: 1em;
+    aspect-ratio: 1;
+    rotate: -90deg;
+  }
   .footer-bottom {
     row-gap: var(--spacing-small);
     margin-block-start: var(--spacing-content);
