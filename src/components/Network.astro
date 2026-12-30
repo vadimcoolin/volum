@@ -74,6 +74,11 @@ import HighlightWords from './HighlightWords.astro';
     h2 { text-indent: var(--section-content-start); }
   }
   @media (width >= 90rem) {
-    .lead-pair { white-space: nowrap; }
+    section { container-type: inline-size; }
+    .lead-pair {
+      /* Fit the indented phrase in the two remaining grid columns. */
+      font-size: min(1em, calc((100cqi * 2 - var(--section-column-gap)) / 29.55));
+      white-space: nowrap;
+    }
   }
 </style>
