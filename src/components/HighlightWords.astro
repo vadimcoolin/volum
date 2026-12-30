@@ -1,0 +1,14 @@
+---
+interface Props { text: string }
+const { text } = Astro.props;
+const words = text.split(' ');
+---
+{words.map((word, index) => <>{index > 0 && ' '}<span data-highlight-word>{word}</span></>)}
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-highlight-word] {
+      color: color-mix(in srgb, var(--color-fg-soft) var(--highlight-muted, 0%), var(--color-fg));
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import ContentSection from './ContentSection.astro';
 import EditorialMark from './EditorialMark.astro';
+import HighlightWords from './HighlightWords.astro';
 ---
 <ContentSection id="about" index="02" label="About" title="About Volum">
   <div class="about">
@@ -12,8 +13,8 @@ import EditorialMark from './EditorialMark.astro';
   </div>
   <figure slot="feature" class="mission" data-scroll-rule="top">
     <figcaption class="type-label type-editorial-label">Our mission</figcaption>
-    <blockquote class="type-mission">
-      <span class="mission-muted">We bring</span> businesses, people and <span class="marked-word">capital<EditorialMark /></span>{' '}<span class="mission-muted">together to turn</span> promised value into results.
+    <blockquote class="type-mission" data-scroll-highlight>
+      <HighlightWords text="We bring businesses, people and" />{' '}<span class="marked-word"><HighlightWords text="capital" /><EditorialMark /></span>{' '}<HighlightWords text="together to turn promised value into results." />
     </blockquote>
   </figure>
 </ContentSection>
@@ -38,5 +39,4 @@ import EditorialMark from './EditorialMark.astro';
     blockquote { text-wrap: pretty; }
   }
   .marked-word { white-space: nowrap; }
-  .mission-muted { color: var(--color-fg-soft); }
 </style>

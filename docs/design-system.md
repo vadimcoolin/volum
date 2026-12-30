@@ -70,12 +70,12 @@ Hero + About, Why Volum, Practices and How we work reuse the home page component
 
 | Block | Content and behavior to review |
 | --- | --- |
-| Hero + About | Preserve the fitted Hero. The About lead fills the reading column and both supporting paragraphs use Body M. Mission has its own type scale, spans the content width and uses an indented first line. The raised asterisk scales independently. The mission uses the theme foreground. Connecting phrases use that color at 56% opacity. |
+| Hero + About | Preserve the fitted Hero. The About lead fills the reading column and both supporting paragraphs use Body M. Mission has its own type scale, spans the content width and uses an indented first line. The raised asterisk scales independently. The mission reveals the theme foreground word by word from its muted tone as the text passes the middle of the viewport. The effect follows scroll in both directions. |
 | Why Volum | Four open rows pair each reason with its explanation. Small brand asterisks mark the labels and thin rules separate the rows. A row splits when its container has at least 37rem. |
 | Practices | Three entries use large numbers on the left rail and square markers in the service lists. On desktop the numbers stay in view until their entries scroll past. Mobile and reduced-motion use static numbers. M&A uses two named phases with separate rules. Transformation uses one list that flows into two columns at 37rem of available width. |
 | How we work | Three models stack along the content column with pill labels, Heading M and a fine rule above each model. |
-| Testimonials | Seven quotes range from 36 to 135 words. Use Body L throughout. The tallest quote reserves the carousel height so the next section stays in place. |
-| Membership | Five benefits and four terms can sit side by side when each has 20rem. Allow each item to wrap independently. |
+| Testimonials | Seven quotes range from 36 to 135 words. Use Body L throughout. The tallest quote reserves the carousel height. Use the arrows or drag with the mouse to move one quote. |
+| Membership | The benefits span the section width. The Membership card sits underneath and begins on the content axis on desktop. The date and price sit side by side when the card interior has room. |
 
 Explore the Network remains disabled until its section is ready. Discuss your project links to Contact.
 
@@ -83,9 +83,9 @@ Explore the Network remains disabled until its section is ready. Discuss your pr
 
 | Block | Next check with complete content |
 | --- | --- |
-| Partners | The site shows ten sample cards across three desktop pages. It starts with the four supplied portraits, followed by the earlier samples. Replace the names, roles and topics before treating the profiles as final. |
-| Selected experience | The first case opens by default. The accordion shows one case at a time. Each example has context, Volum’s role and a result, and is marked illustrative until confirmed case copy is available. |
-| Volum Network | Use the About reading width for the introduction. Check both audience descriptions together and stacked. |
+| Partners | The site shows ten sample cards. The controls and mouse drag move by one card, and the counter shows the visible range. It starts with the four supplied portraits, followed by the earlier samples. Replace the names, roles and topics before treating the profiles as final. |
+| Selected experience | The first case opens by default. The accordion shows one case at a time. Each example has context, Volum’s role and a result, and uses placeholder copy pending confirmed cases. |
+| Volum Network | Use the About reading width for the introduction. Check both audience descriptions together and stacked. The oversized statement uses the same scroll highlight as the mission. |
 | Events | Three posters use the theme foreground color. The last poster uses the action color by default. On devices with mouse hover, the hovered poster takes the accent and the others use the base style. The accent returns to the last poster when the pointer leaves the cards. Poster titles use Light on Ink and Ink on Light or Red. Grayscale photos use screen on Ink and multiply on Light and Red. |
 | Tagline | The tagline runs in a full-width loop with a scroll-driven brand asterisk. Drag with a pointer or use the arrow keys and Space with keyboard focus. Reduced motion displays a single static phrase. Keep the fitted Display exclusive to Hero. |
 | Contact | Contact validates the fields before preparing an email draft in production. In Astro dev, the form posts to a local endpoint that checks the fields without sending or storing the enquiry. The submit button reads Sending… while the request is pending and Sent for 3.5 seconds after confirmation. All labels crossfade in the same fixed-width space. The arrow responds to hover separately from the submission state. Use /?contact-test=error#contact to preview a server error. Apply for Volum Network stays disabled until the application flow is ready. |

@@ -43,9 +43,12 @@ import testimonials from './testimonials.json';
   }
   #quote-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
   #quotes { display: grid; gap: var(--spacing-content); }
-  /* All slides size one grid cell, including after fonts load or the viewport changes. */
-  #quotes[data-ready] figure { grid-area: 1 / 1; }
-  figure[aria-hidden="true"] { visibility: hidden; }
+  /* A single grid row reserves the height of the tallest quote. */
+  #quotes[data-ready] {
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow: hidden;
+  }
   figure { display: flex; flex-direction: column; align-items: start; }
   blockquote { display: grid; gap: 0.55em; text-wrap: pretty; }
   figcaption { display: grid; margin-block-start: var(--spacing-gutter); }
@@ -54,19 +57,58 @@ import testimonials from './testimonials.json';
 </style>
 
 <script>
-  const figures = document.querySelectorAll<HTMLElement>('#quotes figure');
+  import { bindCarouselDrag, movedToNextSlide } from '../lib/carousel-drag';
+
+  const quotes = document.querySelector<HTMLElement>('#quotes')!;
+  const figures = quotes.querySelectorAll('figure');
   const controls = document.querySelector<HTMLElement>('#testimonials .controls')!;
   const counter = document.querySelector<HTMLElement>('#quote-count')!;
   const [previous, next] = controls.querySelectorAll('button');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
-  function showQuote(index: number) {
+  let dragStart = 0;
+  let dragIndex = 0;
+
+  function quotePosition(index: number) {
+    return figures[index].getBoundingClientRect().left - figures[0].getBoundingClientRect().left;
+  }
+
+  function showQuote(index: number, animate = false) {
     current = (index + figures.length) % figures.length;
     figures.forEach((figure, i) => figure.setAttribute('aria-hidden', String(i !== current)));
-    counter.textContent = (current + 1) + ' — ' + figures.length;
+    counter.textContent = (current + 1) + ' / ' + figures.length;
+    quotes.scrollTo({ left: quotePosition(current), behavior: animate && !reducedMotion.matches ? 'smooth' : 'instant' });
   }
-  previous.addEventListener('click', () => showQuote(current - 1));
-  next.addEventListener('click', () => showQuote(current + 1));
+
+  function step(direction: number) {
+    const index = current + direction;
+    showQuote(index, index >= 0 && index < figures.length);
+  }
+
+  quotes.setAttribute('data-ready', '');
   showQuote(0);
-  document.querySelector('#quotes')!.setAttribute('data-ready', '');
-  controls.hidden = counter.hidden = false;
+  if (figures.length > 1) {
+    controls.hidden = counter.hidden = false;
+    quotes.setAttribute('data-draggable', '');
+    previous.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    bindCarouselDrag(quotes, {
+      start() {
+        dragStart = quotes.scrollLeft;
+        dragIndex = Math.round(dragStart / quotePosition(1));
+      },
+      move(distance) {
+        const min = quotePosition(Math.max(0, dragIndex - 1));
+        const max = quotePosition(Math.min(figures.length - 1, dragIndex + 1));
+        quotes.scrollTo({ left: Math.max(min, Math.min(max, dragStart + distance)), behavior: 'instant' });
+      },
+      end(distance, cancelled) {
+        const neighbor = dragIndex + Math.sign(distance);
+        const available = neighbor >= 0 && neighbor < figures.length;
+        const advance = available && !cancelled && movedToNextSlide(distance, quotePosition(1));
+        showQuote(advance ? neighbor : dragIndex, true);
+      },
+    });
+    new ResizeObserver(() => quotes.scrollTo({ left: quotePosition(current), behavior: 'instant' })).observe(quotes);
+  }
 </script>

@@ -78,7 +78,7 @@ const ogImage = new URL(`${base}opengraph.png`, Astro.site ?? Astro.url.origin);
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body id="top">
     <slot />
 
     <script>
@@ -87,6 +87,7 @@ const ogImage = new URL(`${base}opengraph.png`, Astro.site ?? Astro.url.origin);
       import '../lib/copy-email';
       import '../lib/theme';
       import '../lib/scroll-rules';
+      import '../lib/scroll-highlight';
 
       const lenis = new Lenis({
         duration: 1.2,

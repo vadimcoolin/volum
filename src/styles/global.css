@@ -96,6 +96,9 @@ html[data-theme="3"] {
   }
 }
 
+[data-draggable] { cursor: grab; }
+[data-draggable][data-dragging] { cursor: grabbing; user-select: none; }
+
 :is(.link-sweep, .text-link, .policy-copy a) {
   --link-rest-color: transparent;
   padding-block-end: 0.19em;

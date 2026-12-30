@@ -44,46 +44,53 @@ const practices = [
 
   <div class="footer-bottom type-body-s">
     <span>© Volum Partners</span>
-    <nav aria-label="Privacy">
-      <ul>
-        <li><a class="link-sweep" href={`${base}privacy-policy/`}>Privacy policy</a></li>
-        <li><a class="link-sweep" href={`${base}cookies/`}>Cookies</a></li>
-      </ul>
-    </nav>
+    <div class="footer-links">
+      <nav aria-label="Privacy">
+        <ul>
+          <li><a class="link-sweep" href={`${base}privacy-policy/`}>Privacy policy</a></li>
+          <li><a class="link-sweep" href={`${base}cookies/`}>Cookies</a></li>
+        </ul>
+      </nav>
+      <a class="link-sweep back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
+    --footer-columns: minmax(0, 1fr);
     margin-inline: var(--spacing-page);
     padding-block: var(--spacing-content) var(--spacing-page);
   }
-  .footer-grid {
+  .footer-grid, .footer-bottom {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: var(--footer-columns);
     gap: var(--spacing-content) var(--spacing-gutter);
   }
   .footer-brand, .footer-group { display: grid; align-content: start; gap: var(--spacing-small); }
   .footer-brand .logo { inline-size: min(100%, 12rem); aspect-ratio: 532 / 108; }
   .footer-group ul { display: grid; gap: 0.42em; }
-  .footer-email, .footer-bottom, .footer-bottom ul {
+  .footer-email, .footer-links, .footer-bottom ul {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem var(--spacing-gutter);
   }
   .footer-email { column-gap: 0.65rem; }
+  .footer-links { justify-content: space-between; }
+  .back-to-top { margin-inline-start: auto; white-space: nowrap; }
   .footer-bottom {
-    justify-content: space-between;
+    row-gap: var(--spacing-small);
     margin-block-start: var(--spacing-content);
     padding-block-start: var(--spacing-small);
     border-block-start: var(--rule-subtle);
   }
   @media (width >= 36rem) {
-    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-footer { --footer-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-links { grid-column: -2 / -1; }
   }
   @media (width >= 66rem) {
-    .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .site-footer { --footer-columns: repeat(3, minmax(0, 1fr)); }
     .footer-brand { grid-column: 1 / -1; }
   }
 </style>
