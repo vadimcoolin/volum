@@ -1,85 +1,83 @@
 ---
-import { Image } from 'astro:assets';
-import eventPhotos from '../assets/events.png';
 import ContentSection from './ContentSection.astro';
 import ContactLink from './ContactLink.astro';
 
 const events = [
-  { title: 'VOLUM UP', position: '0% 0%', text: 'Conferences and closed events on deals, growth and change.' },
-  { title: 'M&A TALKS', position: '100% 0%', text: 'Conversations with dealmakers, investors and advisers on how deals are prepared, closed and integrated.' },
-  { title: 'ROUND TABLES', position: '0% 100%', text: 'Small closed discussions where founders, owners and investors work through one topic together.' },
-  { title: 'FUCKUPS STORIES', position: '100% 100%', text: 'Small quarterly gatherings where leaders share what went wrong and what they learned.' },
+  { title: 'VOLUM UP', text: 'Conferences and closed events on deals, growth and change.' },
+  { title: 'M&A TALKS', text: 'Conversations with dealmakers, investors and advisers on how deals are prepared, closed and integrated.' },
+  { title: 'ROUND TABLES', text: 'Small closed discussions where founders, owners and investors work through one topic together.' },
+  { title: 'FUCKUPS STORIES', text: 'Small quarterly gatherings where leaders share what went wrong and what they learned.' },
 ];
 ---
 <ContentSection id="events" index="10" label="Events" title="Events" wideFeatureGap intro="Open conversations for founders, owners and investors.">
   <ContactLink slot="action" secondary disabled>See upcoming events</ContactLink>
-  <div slot="feature">
-    <div class="programme">
-      {events.map(({ title, position, text }) => (
-        <article>
-          <div class="poster">
-            <h3 class="type-body-l">{title}</h3>
-            <div class="scene">
-              <Image src={eventPhotos} alt="" style={{ transformOrigin: position }} />
-            </div>
-          </div>
-          <p class="type-body-m">{text}</p>
-        </article>
-      ))}
-    </div>
+  <div class="programme" slot="feature">
+    {events.map(({ title, text }) => (
+      <article>
+        <h3>{title}</h3>
+        <p class="type-body-m">{text}</p>
+      </article>
+    ))}
   </div>
 </ContentSection>
 
 <style>
   .programme {
+    --event-hover-ink: var(--color-ink);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-content) var(--spacing-gutter);
+    grid-template-columns: minmax(0, 1fr);
+    border-block-start: var(--rule-regular);
+    border-inline-start: var(--rule-regular);
   }
-  article { min-inline-size: 0; container-type: inline-size; }
-  :global(html[data-theme="2"]) .programme {
-    --poster-accent-ink: var(--color-light);
-    --poster-accent-blend: screen;
-  }
-  :global(html[data-theme="3"]) .programme {
-    --poster-base-ink: var(--color-light);
-    --poster-base-blend: screen;
-  }
-  .poster {
-    background: var(--poster-paper, var(--color-fg));
-    color: var(--poster-ink, var(--poster-base-ink, var(--color-ink)));
-    isolation: isolate;
-  }
-  article:last-child {
-    --poster-paper: var(--color-action);
-    --poster-ink: var(--poster-accent-ink, var(--color-ink));
-    --poster-photo-blend: var(--poster-accent-blend, multiply);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .programme:has(> article:hover) > article:last-child:not(:hover) {
-      --poster-paper: var(--color-fg);
-      --poster-ink: var(--poster-base-ink, var(--color-ink));
-      --poster-photo-blend: var(--poster-base-blend, multiply);
-    }
-    article:hover {
-      --poster-paper: var(--color-action);
-      --poster-ink: var(--poster-accent-ink, var(--color-ink));
-      --poster-photo-blend: var(--poster-accent-blend, multiply);
-    }
+  :global(html[data-theme="2"]) .programme { --event-hover-ink: var(--color-light); }
+
+  article {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-content);
+    min-block-size: clamp(12rem, 20vw, 19rem);
+    padding: calc(var(--spacing-small) * 1.2);
+    border-block-end: var(--rule-regular);
+    border-inline-end: var(--rule-regular);
+    background-clip: padding-box;
   }
   h3 {
-    height: 42cqi;
-    padding: 4cqi;
-    font-size: clamp(0.875rem, 7cqi, 1.5rem);
-    line-height: 0.96;
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--spacing-small);
+    font-size: clamp(1.25rem, 1.05rem + 0.72vw, 1.75rem);
+    line-height: 1.05;
     font-weight: 600;
     font-stretch: 105%;
-    overflow-wrap: normal;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
+    text-wrap: balance;
   }
-  .scene { overflow: hidden; aspect-ratio: 1; mix-blend-mode: var(--poster-photo-blend, var(--poster-base-blend, multiply)); }
-  .scene img { width: 100%; height: 100%; transform: scale(2.01); }
-  p { margin-block-start: var(--spacing-small); text-wrap: pretty; }
+  h3::after {
+    content: "";
+    flex: none;
+    inline-size: 0.35em;
+    aspect-ratio: 1;
+    margin-block-start: calc((1lh - 0.35em) / 2);
+    background: currentColor;
+  }
+  p { max-inline-size: var(--reading-width); text-wrap: pretty; }
+  @media (width >= 36rem) {
+    .programme { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (width >= 56rem) {
     .programme { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    article:hover {
+      background-color: var(--color-action);
+      color: var(--event-hover-ink);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    article { transition: background-color 220ms ease-out, color 220ms ease-out; }
   }
 </style>
