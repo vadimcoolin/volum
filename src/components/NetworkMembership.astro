@@ -8,32 +8,36 @@ const benefits = [
   'An early view of partnership and investment opportunities inside the network',
   'Priority access to Volum events',
 ];
-
 ---
 
 <section id="network-membership" aria-labelledby="member-benefits-title">
   <div class="benefits">
     <h2 id="member-benefits-title" class="type-heading-l">What members get</h2>
-    <ul class="type-body-l" role="list" data-scroll-rule="both">
-      {benefits.map(item => <li>{item}</li>)}
+    <ul class="type-body-l" role="list" data-scroll-rule="top">
+      {benefits.map((item, index) => <li data-scroll-rule={index > 0 ? 'top' : undefined}>{item}</li>)}
     </ul>
   </div>
 
   <div class="terms">
-    <h3 class="type-heading-m">Membership</h3>
-    <p class="type-body-m">Membership is by application and approval</p>
-    <div class="pricing type-body-m">
-      <p>Free for approved members until <strong>31 December 2027</strong></p>
-      <p>From 2028, paid membership from <strong>€500 per person per year</strong></p>
+    <div class="terms-heading">
+      <h3 class="type-heading-m">Membership</h3>
+      <p class="type-body-m">Membership is by application and approval</p>
     </div>
-    <p class="renewal type-body-m">Terms are shared in advance, with no automatic paid renewal</p>
-    <ContactLink secondary disabled>Apply for membership</ContactLink>
+    <div class="pricing type-body-m">
+      <p>Free for approved members until{' '}<strong class="type-heading-s">31 December 2027</strong></p>
+      <p>From 2028, paid membership from{' '}<strong class="type-heading-s">€500 per person per year</strong></p>
+    </div>
+    <div class="terms-end">
+      <p class="renewal type-body-m">Terms are shared in advance, with no automatic paid renewal</p>
+      <ContactLink secondary disabled>Apply for membership</ContactLink>
+    </div>
   </div>
 </section>
 
 <style>
   section {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-content);
     margin-inline: var(--spacing-page);
     padding-block: calc(var(--spacing-section) / 2);
@@ -51,20 +55,20 @@ const benefits = [
 
   .benefits ul {
     --scroll-rule-weight: 2px;
-    border-block: var(--rule-strong);
+    border-block-start: var(--rule-strong);
   }
-
-  li {
-    padding-block: var(--spacing-small);
-    text-wrap: pretty;
-  }
-
-  .benefits li + li { border-block-start: var(--rule-subtle); }
 
   .benefits li {
     display: grid;
-    grid-template-columns: 1em minmax(0, var(--reading-width));
+    grid-template-columns: 1em minmax(0, 1fr);
     column-gap: var(--spacing-small);
+    padding-block: calc(var(--spacing-small) * 1.25);
+    text-wrap: pretty;
+  }
+
+  .benefits li + li {
+    --scroll-rule-weight: 1px;
+    border-block-start: var(--rule-subtle);
   }
 
   .benefits li::before {
@@ -75,33 +79,52 @@ const benefits = [
     background: currentColor;
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .benefits li:hover { color: var(--color-fg-soft); }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .benefits li { transition: color 160ms ease-out; }
+  }
+
   .terms {
-    padding: calc(var(--spacing-small) * 1.5) var(--spacing-small);
-    gap: var(--spacing-small);
+    container: membership / inline-size;
+    padding: var(--spacing-content);
+    gap: calc(var(--spacing-content) * 0.65);
     background: var(--color-fill-subtle);
   }
 
   .terms p { max-inline-size: var(--reading-width); text-wrap: pretty; }
+  .terms-heading p { margin-block-start: calc(var(--spacing-small) / 2); }
 
-  .pricing {
+  .pricing, .terms-end {
     display: grid;
-    gap: calc(var(--spacing-small) / 2);
-    margin-block-start: calc(var(--spacing-small) / 2);
+    gap: var(--spacing-small) var(--spacing-content);
   }
 
-  .pricing strong { font-weight: 625; }
+  .pricing strong {
+    display: block;
+    margin-block-start: 0.3em;
+  }
+
   .renewal { color: var(--color-editorial-secondary); }
 
   .terms :global(.cta) {
+    justify-self: start;
     justify-content: center;
-    margin-block-start: calc(var(--spacing-small) / 2);
+    max-inline-size: 100%;
     padding-inline: 1.85em;
     white-space: normal;
     text-align: center;
   }
 
-  @media (width >= 54rem) {
-    section { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-    .terms { align-self: end; }
+  @container membership (width >= 34rem) {
+    .pricing, .terms-end { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .terms-end { align-items: center; }
+    .terms :global(.cta) { justify-self: end; }
+  }
+
+  @media (width >= 64rem) {
+    .terms { margin-inline-start: var(--section-content-start); }
   }
 </style>

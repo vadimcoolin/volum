@@ -2,15 +2,16 @@
 import { Image } from 'astro:assets';
 import networkPhoto from '../assets/network.png';
 import EditorialMark from './EditorialMark.astro';
+import HighlightWords from './HighlightWords.astro';
 ---
 <section id="network" aria-labelledby="network-title" tabindex="-1">
   <p class="type-label type-editorial-label section-label">
     <span class="type-index">(09)</span> Volum Network · a closed members’ club
   </p>
-  <h2 class="type-mission" id="network-title">
-    <span class="lead-pair">Relationships <span class="muted">before</span></span>{' '}
-    <span class="muted"><span class="marked-word">transactions.<EditorialMark /></span> Good business</span>{' '}
-    relationships start <span class="muted">long before a deal.</span>
+  <h2 class="type-mission" id="network-title" data-scroll-highlight>
+    <span class="lead-pair"><HighlightWords text="Relationships before" /></span>{' '}
+    <span class="marked-word"><HighlightWords text="transactions." /><EditorialMark /></span>{' '}
+    <HighlightWords text="Good business relationships start long before a deal." />
   </h2>
   <div class="spread">
     <div class="photograph">
@@ -45,7 +46,6 @@ import EditorialMark from './EditorialMark.astro';
     gap: var(--spacing-content);
   }
   h2 { margin-block-start: var(--spacing-small); }
-  .muted { color: var(--color-fg-soft); }
   .marked-word { white-space: nowrap; }
   .photograph { position: relative; aspect-ratio: 3 / 2; }
   .photograph img {
@@ -70,6 +70,7 @@ import EditorialMark from './EditorialMark.astro';
   @media (width >= 64rem) {
     .spread { grid-template-columns: var(--section-columns); column-gap: var(--section-column-gap); }
     .photograph { aspect-ratio: 4 / 5; }
+    .intro { margin-inline-start: calc((100% + var(--spacing-gutter)) / 8); }
     h2 { text-indent: var(--section-content-start); }
   }
   @media (width >= 90rem) {

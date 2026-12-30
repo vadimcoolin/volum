@@ -7,12 +7,12 @@ import ContactLink from './ContactLink.astro';
   <p class="hero-eyebrow type-body-l">Synergy Orchestration</p>
 
   <h1 id="hero-title" class="type-display">
-    Right connections.<br />
-    <span class="hero-line">Real roles.<span class="hero-mark" aria-hidden="true">(<svg class="hero-arrow" viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="10">
-      <path class="hero-arrow-shaft" d="M8 32h55" />
-      <path d="m45 12 20 20-20 20" />
-    </svg>)</span></span><br />
-    Results delivered.
+    <span class="hero-line"><span class="hero-line-text">Right connections.</span></span>
+    <span class="hero-line"><span class="hero-line-text">Real roles.<span class="hero-mark" aria-hidden="true">(<svg class="hero-arrow" viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="10">
+      <g class="hero-arrow-reveal"><path class="hero-arrow-shaft" d="M8 32h55" /></g>
+      <path class="hero-arrow-tip" d="m45 12 20 20-20 20" />
+    </svg><span class="hero-arrow-close">)</span></span></span></span>
+    <span class="hero-line"><span class="hero-line-text">Results delivered.</span></span>
   </h1>
 
   <p class="hero-description">
@@ -27,18 +27,36 @@ import ContactLink from './ContactLink.astro';
 <style>
   section { container-type: inline-size; }
   .hero-eyebrow { font-weight: 600; font-stretch: 105%; }
-  .hero-line { white-space: nowrap; }
+  .hero-line, .hero-line-text { display: block; }
+  .hero-line:nth-child(2) { white-space: nowrap; }
   .hero-mark {
+    --hero-arrow-width: 0.72em;
+    --hero-close-inset: 0.1;
+    /* Center the tip between the visible Pliant bracket contours. */
+    --hero-tip-inset: 0.1875;
     margin-inline-start: 0.2em;
     opacity: 0.38;
   }
   .hero-arrow {
     display: inline-block;
-    inline-size: 0.72em;
+    inline-size: var(--hero-arrow-width);
+    overflow: visible;
     margin-inline: 0.005em;
     /* The SVG is 0.576em tall. Align its ink with the Pliant parentheses. */
     vertical-align: calc((1cap - 0.576em) / 2 - 0.052em);
     translate: 0.01em 0;
+  }
+  .hero-arrow-reveal {
+    transform-box: view-box;
+    transform-origin: 10% center;
+  }
+  .hero-arrow-tip {
+    transform-box: view-box;
+    --hero-arrow-start: calc(100% * (-0.6875 + var(--hero-tip-inset)));
+  }
+  .hero-arrow-close {
+    display: inline-block;
+    --hero-arrow-start: calc(var(--hero-arrow-width) * (-0.6875 + var(--hero-close-inset)));
   }
   .hero-arrow-shaft {
     transform-box: fill-box;
@@ -49,6 +67,38 @@ import ContactLink from './ContactLink.astro';
     .hero-mark:hover .hero-arrow-shaft { transform: scaleX(1.12); }
   }
   @media (prefers-reduced-motion: no-preference) {
+    h1 {
+      --hero-line-duration: 980ms;
+      --hero-line-stagger: 130ms;
+      --hero-line-ease: cubic-bezier(0.25, 0.65, 0.25, 1);
+    }
+    .hero-line { clip-path: inset(-0.12em -0.12em -0.06em); }
+    .hero-line-text { animation: hero-line-reveal var(--hero-line-duration) var(--hero-line-ease) backwards; }
+    .hero-line:nth-child(2) .hero-line-text { animation-delay: var(--hero-line-stagger); }
+    .hero-line:nth-child(3) .hero-line-text { animation-delay: calc(var(--hero-line-stagger) * 2); }
     .hero-arrow, .hero-arrow-shaft { transition: transform 220ms ease-out; }
+    .hero-arrow-reveal, .hero-arrow-tip, .hero-arrow-close {
+      animation-duration: 460ms;
+      animation-timing-function: var(--hero-line-ease);
+      animation-fill-mode: backwards;
+      animation-delay: calc(var(--hero-line-duration) + var(--hero-line-stagger) * 2);
+    }
+    :global(html[data-home-intro]) :is(.hero-line-text, .hero-arrow-reveal, .hero-arrow-tip, .hero-arrow-close) {
+      animation-play-state: paused;
+    }
+    .hero-arrow-reveal { animation-name: hero-shaft-grow; }
+    .hero-arrow-tip, .hero-arrow-close { animation-name: hero-arrow-extend; }
+  }
+  @keyframes hero-line-reveal {
+    from { transform: translateY(110%); opacity: 0.65; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes hero-shaft-grow {
+    from { scale: 0 1; translate: calc(100% * var(--hero-tip-inset)) 0; }
+    to { scale: 1 1; translate: 0 0; }
+  }
+  @keyframes hero-arrow-extend {
+    from { translate: var(--hero-arrow-start) 0; }
+    to { translate: 0 0; }
   }
 </style>

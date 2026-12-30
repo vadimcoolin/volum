@@ -27,6 +27,7 @@
   font-stretch: 108%;
   letter-spacing: -0.03em;
   line-height: 1.04;
+  text-box: trim-both cap alphabetic;
 }
 
 .type-heading-m {

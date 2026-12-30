@@ -5,8 +5,9 @@ interface Props {
   label: string;
   title: string;
   intro?: string;
+  wideFeatureGap?: boolean;
 }
-const { id, index, label, title, intro } = Astro.props;
+const { id, index, label, title, intro, wideFeatureGap } = Astro.props;
 ---
 <section id={id} aria-labelledby={id + '-title'} tabindex="-1">
   <p class="type-label type-editorial-label section-label"><span class="type-index">({index})</span> {label}</p>
@@ -17,7 +18,7 @@ const { id, index, label, title, intro } = Astro.props;
     <slot />
   </div>
   {Astro.slots.has('feature') && (
-    <div class="section-feature"><slot name="feature" /></div>
+    <div class:list={['section-feature', { 'wide-feature-gap': wideFeatureGap }]}><slot name="feature" /></div>
   )}
 </section>
 
@@ -36,6 +37,7 @@ const { id, index, label, title, intro } = Astro.props;
     margin-block-start: var(--spacing-small);
   }
   .section-feature { min-inline-size: 0; }
+  .wide-feature-gap { margin-block-start: var(--spacing-small); }
   .section-intro {
     max-inline-size: var(--reading-width);
     margin-block-end: var(--spacing-content);

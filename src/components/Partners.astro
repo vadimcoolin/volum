@@ -28,14 +28,14 @@ const cards = preview ? [...demoProfiles, ...existingProfiles, ...demoProfiles.s
 >
   <div slot="feature">
     <div class="gallery-tools">
-      <span class="type-label" id="partner-page" role="status" hidden></span>
+      <span class="type-label" id="partner-range" role="status" hidden></span>
       <SlideControls target="partner-list" label="partners" />
     </div>
-    <div id="partner-list" role="region" aria-label="Partner profiles" tabindex="0" data-demo={preview ? '' : undefined} data-lenis-prevent-horizontal>
+    <div id="partner-list" role="region" aria-label="Partner profiles" tabindex="0" data-lenis-prevent-horizontal>
       {cards.map(({ name, role, country, topics, position, photo }) => (
         <article>
           <div class="portrait">
-            {photo && <Image src={photo} alt="" class:list={{ 'sprite-portrait': photo === portraits }} style={photo === portraits ? { transformOrigin: position } : undefined} />}
+            {photo && <Image src={photo} alt="" draggable="false" class:list={{ 'sprite-portrait': photo === portraits }} style={photo === portraits ? { transformOrigin: position } : undefined} />}
           </div>
           <h3 class="type-heading-s">{portraits ? name : '[Partner name]'}</h3>
           <p class="type-body-m">{portraits ? role + ' · ' + country : '[Role] · [Country]'}</p>
@@ -58,7 +58,7 @@ const cards = preview ? [...demoProfiles, ...existingProfiles, ...demoProfiles.s
     color: var(--color-editorial-secondary);
   }
   .gallery-tools:has(:global(.controls:not([hidden]))) { padding-block-end: var(--spacing-small); }
-  #partner-page { font-variant-numeric: tabular-nums; }
+  #partner-range { font-variant-numeric: tabular-nums; }
   #partner-list {
     --partners-visible: 1;
     display: grid;
@@ -70,6 +70,7 @@ const cards = preview ? [...demoProfiles, ...existingProfiles, ...demoProfiles.s
     scrollbar-width: none;
   }
   #partner-list:focus-visible { outline: 1px solid; outline-offset: 3px; }
+  #partner-list[data-dragging] { scroll-snap-type: none; }
   article { scroll-snap-align: start; }
   .portrait {
     aspect-ratio: 4 / 5;
@@ -83,6 +84,10 @@ const cards = preview ? [...demoProfiles, ...existingProfiles, ...demoProfiles.s
     object-fit: cover;
     filter: grayscale(1);
   }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .portrait img { transition: scale 240ms ease-out; }
+    #partner-list:not([data-dragging]) .portrait:hover img { scale: 1.045; }
+  }
   .portrait :global(.sprite-portrait) { transform: scale(2.01); }
   article p { margin-block-start: 0.3em; color: var(--color-editorial-secondary); }
   ul { display: flex; flex-wrap: wrap; gap: 0.5em; margin-block-start: var(--spacing-small); }
@@ -95,8 +100,6 @@ const cards = preview ? [...demoProfiles, ...existingProfiles, ...demoProfiles.s
   }
   @media (width >= 52rem) {
     #partner-list { --partners-visible: 3; }
-    /* The ten preview cards leave two empty positions on the final page. */
-    #partner-list[data-demo]::after { content: ""; grid-column: span 2; }
   }
   @media (width >= 64rem) {
     #partner-list { --partners-visible: 4; }
@@ -105,45 +108,71 @@ const cards = preview ? [...demoProfiles, ...existingProfiles, ...demoProfiles.s
 </style>
 
 <script>
+  import { bindCarouselDrag, movedToNextSlide } from '../lib/carousel-drag';
+
   const list = document.querySelector<HTMLElement>('#partner-list')!;
   const controls = document.querySelector<HTMLElement>('#partners .controls')!;
-  const counter = document.querySelector<HTMLElement>('#partner-page')!;
+  const counter = document.querySelector<HTMLElement>('#partner-range')!;
   const [previous, next] = controls.querySelectorAll('button');
   const cards = Array.from(list.querySelectorAll('article'));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let stops = [0];
+  let visible = 1;
+  let dragStart = 0;
+  let dragIndex = 0;
 
-  function currentPage() {
+  function currentIndex() {
     return stops.reduce((nearest, stop, index) =>
       Math.abs(stop - list.scrollLeft) < Math.abs(stops[nearest] - list.scrollLeft) ? index : nearest, 0);
   }
 
   function update() {
-    const page = currentPage();
+    const index = currentIndex();
     controls.hidden = counter.hidden = stops.length <= 1;
-    previous.disabled = page === 0;
-    next.disabled = page === stops.length - 1;
-    const label = (page + 1) + ' — ' + stops.length;
+    previous.disabled = index === 0;
+    next.disabled = index === stops.length - 1;
+    const first = index + 1;
+    const last = Math.min(first + visible - 1, cards.length);
+    const format = (n: number) => String(n).padStart(String(cards.length).length, '0');
+    const range = first === last ? format(first) : format(first) + '–' + format(last);
+    const label = range + ' / ' + format(cards.length);
     if (counter.textContent !== label) counter.textContent = label;
   }
 
   function measure() {
-    const perPage = Number(getComputedStyle(list).getPropertyValue('--partners-visible')) || 1;
+    visible = Number(getComputedStyle(list).getPropertyValue('--partners-visible')) || 1;
     const max = Math.max(0, list.scrollWidth - list.clientWidth);
     const start = cards[0].getBoundingClientRect().left;
     stops = cards
-      .filter((_, index) => index % perPage === 0)
       .map(card => Math.min(max, card.getBoundingClientRect().left - start))
       .filter((stop, index, positions) => index === 0 || stop - positions[index - 1] > 1);
+    list.toggleAttribute('data-draggable', stops.length > 1);
     update();
   }
 
-  function step(direction: number) {
-    const target = stops[currentPage() + direction];
+  function goToCard(index: number) {
+    const target = stops[index];
     if (target !== undefined) list.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   }
-  previous.addEventListener('click', () => step(-1));
-  next.addEventListener('click', () => step(1));
+
+  bindCarouselDrag(list, {
+    start() {
+      dragStart = list.scrollLeft;
+      dragIndex = currentIndex();
+    },
+    move(distance) {
+      const min = stops[Math.max(0, dragIndex - 1)];
+      const max = stops[Math.min(stops.length - 1, dragIndex + 1)];
+      list.scrollTo({ left: Math.max(min, Math.min(max, dragStart + distance)), behavior: 'instant' });
+    },
+    end(distance, cancelled) {
+      const neighbor = dragIndex + Math.sign(distance);
+      const step = Math.abs((stops[neighbor] ?? stops[dragIndex]) - stops[dragIndex]);
+      goToCard(!cancelled && movedToNextSlide(distance, step) ? neighbor : dragIndex);
+    },
+  });
+  previous.addEventListener('click', () => goToCard(currentIndex() - 1));
+  next.addEventListener('click', () => goToCard(currentIndex() + 1));
   list.addEventListener('scroll', update);
   new ResizeObserver(measure).observe(list);
   measure();

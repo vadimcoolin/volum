@@ -1,0 +1,101 @@
+---
+const width = 592;
+const segments = [
+  { end: 24.89, points: '0,18.02 15.07,16.43 24.89,92.58 8.41,90.85' },
+  { end: 53.01, points: '24.89,92.58 34.63,14.36 53.01,12.43 42.32,94.42' },
+  { end: 85.78, points: '53.01,12.43 73.29,10.28 85.78,99.01 64.3,96.74' },
+  { end: 124.53, points: '85.78,99.01 99.08,7.56 124.53,4.87 109.68,101.52' },
+  { end: 171.01, points: '124.53,4.87 153.11,1.85 171.01,108 140.39,104.77' },
+  { end: 227, points: '171.01,108 192.5,-2.32 227,-5.98 207.72,111.88' },
+  { end: 294, points: '227,-5.98 268.42,-10.37 294,121.04 249.64,116.32' },
+  { end: 375, points: '294,121.04 326.7,-16.55 375,-21.67 344.98,126.44' },
+  { end: 473, points: '375,-21.67 434.51,-27.98 473,140.06 408.6,133.23' },
+  { end: width, points: '473,140.06 518.55,-36.89 592,-44.68 550.1,148.23' },
+];
+const stops = segments.map(segment => (segment.end / width).toFixed(5));
+---
+
+<div id="home-intro" aria-hidden="true" hidden>
+  <div class="intro-window" data-stops={stops.join(' ')} style={`--intro-progress: ${stops[0]}`}>
+    <svg class="logo" viewBox="0 -45 592 200" width="592" height="200" focusable="false">
+      {segments.map(segment => <polygon points={segment.points} fill="currentColor" />)}
+    </svg>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (motion.matches || location.hash || navigation?.type === 'back_forward' || document.hidden) return;
+
+    const overlay = document.getElementById('home-intro');
+    const track = overlay.querySelector('[data-stops]');
+    const stops = track.dataset.stops.split(' ');
+    const stepDuration = 56;
+    const hold = 100;
+    const fade = 180;
+    const fadeStart = (stops.length - 1) * stepDuration + hold;
+    const root = document.documentElement;
+    let started;
+    let frame;
+    let step = 0;
+
+    function finish() {
+      cancelAnimationFrame(frame);
+      clearTimeout(fallback);
+      overlay.hidden = true;
+      delete root.dataset.homeIntro;
+      window.removeEventListener('keydown', finish);
+      motion.removeEventListener('change', finish);
+    }
+
+    function draw(time) {
+      started ??= time;
+      const elapsed = time - started;
+      const next = Math.min(stops.length - 1, Math.floor(elapsed / stepDuration));
+      if (next !== step) {
+        step = next;
+        track.style.setProperty('--intro-progress', stops[step]);
+      }
+      if (elapsed >= fadeStart + fade) {
+        finish();
+        return;
+      }
+      if (elapsed >= fadeStart) overlay.style.opacity = String(1 - (elapsed - fadeStart) / fade);
+      frame = requestAnimationFrame(draw);
+    }
+
+    root.dataset.homeIntro = '';
+    overlay.hidden = false;
+    frame = requestAnimationFrame(draw);
+    const fallback = setTimeout(finish, fadeStart + fade + 150);
+    window.addEventListener('keydown', finish);
+    motion.addEventListener('change', finish);
+  })();
+</script>
+
+<style>
+  #home-intro {
+    --intro-width: clamp(7rem, 10vw, 9rem);
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    place-items: center;
+    background: var(--color-bg);
+  }
+
+  #home-intro:not([hidden]) { display: grid; }
+
+  .intro-window {
+    inline-size: calc(var(--intro-width) * var(--intro-progress));
+    overflow: hidden;
+  }
+
+  svg {
+    display: block;
+    inline-size: var(--intro-width);
+    max-inline-size: none;
+    block-size: auto;
+  }
+</style>
